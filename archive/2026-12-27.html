@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="js"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070a0f">
@@ -396,9 +397,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
 </style>
 </head>
 <body>
-<div id="progress" style="width: 100%;"></div>
+<div id="progress"></div>
 
-<header class="topbar scrolled" id="topbar">
+<header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#top">
       <span class="brand-mark">A</span>
@@ -408,10 +409,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
       </span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#part1" data-sec="part1" class="">01 昨日盘面</a>
-      <a href="#part2" data-sec="part2" class="">02 跨日情报</a>
-      <a href="#part3" data-sec="part3" class="">03 异动预警</a>
-      <a href="#part4" data-sec="part4" class="active">04 下周日程</a>
+      <a href="#part1" data-sec="part1">01 昨日盘面</a>
+      <a href="#part2" data-sec="part2">02 跨日情报</a>
+      <a href="#part3" data-sec="part3">03 异动预警</a>
+      <a href="#part4" data-sec="part4">04 下周日程</a>
     </nav>
     <div class="status"><i></i>休市 · CLOSED</div>
   </div>
@@ -436,7 +437,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </div>
       </div>
 
-      <aside class="status-card reveal in" style="transition-delay: 0ms;">
+      <aside class="status-card reveal">
         <div class="sc-head">
           <h2>Market Status</h2>
           <span class="mono" style="font-size:11px;color:var(--dim)">12.26 — 12.27</span>
@@ -450,10 +451,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           <div class="lbl">NEXT SESSION</div>
           <div class="date">下一交易日 · 12月28日 星期一 · 09:30 开盘</div>
           <div class="cd" id="countdown" aria-live="off">
-            <div><b data-cd="d">00</b><span>天</span></div>
-            <div><b data-cd="h">21</b><span>时</span></div>
-            <div><b data-cd="m">08</b><span>分</span></div>
-            <div><b data-cd="s">41</b><span>秒</span></div>
+            <div><b data-cd="d">01</b><span>天</span></div>
+            <div><b data-cd="h">00</b><span>时</span></div>
+            <div><b data-cd="m">04</b><span>分</span></div>
+            <div><b data-cd="s">00</b><span>秒</span></div>
           </div>
         </div>
         <p class="sc-foot">
@@ -466,7 +467,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
   <!-- ===== PART 01 ===== -->
   <section class="part" id="part1">
     <div class="wrap">
-      <div class="part-head reveal in" style="transition-delay: 40ms;">
+      <div class="part-head reveal">
         <div class="part-num">01</div>
         <div class="part-title">
           <div class="kicker">Part One / Previous Session</div>
@@ -478,7 +479,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </div>
       </div>
 
-      <div class="closed-panel reveal in" style="transition-delay: 80ms;">
+      <div class="closed-panel reveal">
         <div class="closed-left">
           <div class="stamp">MARKET CLOSED</div>
           <h3>休市</h3>
@@ -517,7 +518,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </div>
       </div>
 
-      <div class="nodata reveal in" style="transition-delay: 120ms;">
+      <div class="nodata reveal">
         <div class="nd"><div class="k">主力资金净流入</div><div class="v">—</div><div class="n">休市无数据</div></div>
         <div class="nd"><div class="k">上涨 / 下跌家数</div><div class="v">—</div><div class="n">休市无数据</div></div>
         <div class="nd"><div class="k">涨停 / 跌停</div><div class="v">—</div><div class="n">休市无数据</div></div>
@@ -526,7 +527,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         <div class="nd"><div class="k">板块涨跌</div><div class="v">—</div><div class="n">休市无数据</div></div>
       </div>
 
-      <div class="ref reveal in" style="transition-delay: 160ms;">
+      <div class="ref reveal">
         <div class="ref-head">
           <h4>仅作参照：上一交易日 12.25（周五）收盘</h4>
           <span class="note">数据为12月25日收盘值，来自新浪行情；不属于本报告统计区间</span>
@@ -561,7 +562,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
   <!-- ===== PART 02 ===== -->
   <section class="part" id="part2">
     <div class="wrap">
-      <div class="part-head reveal in" style="transition-delay: 160ms;">
+      <div class="part-head reveal">
         <div class="part-num">02</div>
         <div class="part-title">
           <div class="kicker">Part Two / News Inventory</div>
@@ -573,14 +574,14 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </div>
       </div>
 
-      <div class="kpi-row reveal in" style="transition-delay: 160ms;">
+      <div class="kpi-row reveal">
         <div class="kpi"><div class="k">7×24 快讯</div><div class="v">213<small>条</small></div><div class="s">东方财富，含标题与摘要</div></div>
         <div class="kpi"><div class="k">新增 A 股公告</div><div class="v">0<small>条</small></div><div class="s">周六交易所无新披露</div></div>
         <div class="kpi"><div class="k">主题簇</div><div class="v">9<small>类</small></div><div class="s">关键词归类，可重复计数</div></div>
         <div class="kpi"><div class="k">下一交易日</div><div class="v">12.28</div><div class="s">周一 09:30 开盘</div></div>
       </div>
 
-      <div class="chart-grid reveal in" style="transition-delay: 160ms;">
+      <div class="chart-grid reveal">
         <div class="chart-card">
           <div class="chart-head">
             <h4>一昼夜的发稿节奏</h4>
@@ -640,7 +641,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
       </div>
 
       <div class="theme-grid">
-        <article class="tcard reveal in" style="--tc: var(--cyan); transition-delay: 160ms;">
+        <article class="tcard reveal" style="--tc:var(--cyan)">
           <div class="tt">POLICY <em>· 两份会议通稿</em></div>
           <h3>一份讲产能，一份讲数据，都是2027年的活</h3>
           <ul>
@@ -652,7 +653,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           <div class="chips"><span class="chip">光伏</span><span class="chip">锂电</span><span class="chip">6G</span><span class="chip">智算集群</span><span class="chip">数据要素</span><span class="chip">消费电子</span></div>
         </article>
 
-        <article class="tcard reveal in" style="--tc: var(--gold); transition-delay: 160ms;">
+        <article class="tcard reveal" style="--tc:var(--gold)">
           <div class="tt">INDUSTRY <em>· 存储与光互连</em></div>
           <h3>供给端在加速，价格端在涨价，公司端在回购</h3>
           <ul>
@@ -664,7 +665,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           <div class="chips"><span class="chip">存储模组</span><span class="chip">HBM</span><span class="chip">先进封装</span><span class="chip">硅光</span><span class="chip">CPO</span></div>
         </article>
 
-        <article class="tcard reveal in" style="--tc: var(--blue, #6aa9ff); transition-delay: 160ms;">
+        <article class="tcard reveal" style="--tc:var(--blue, #6aa9ff)">
           <div class="tt">COMPANY <em>· 三件具体生意</em></div>
           <h3>茅台改佣金，比亚迪铺桩，恩捷谈储能</h3>
           <ul>
@@ -676,7 +677,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           <div class="chips"><span class="chip">白酒渠道</span><span class="chip">高压快充</span><span class="chip">锂电隔膜</span><span class="chip">机器人丝杠</span></div>
         </article>
 
-        <article class="tcard reveal in" style="--tc: var(--red); transition-delay: 160ms;">
+        <article class="tcard reveal" style="--tc:var(--red)">
           <div class="tt">RISK <em>· 四份坏消息</em></div>
           <h3>立案、警示函、破产、退市，周六一天凑齐</h3>
           <ul>
@@ -688,7 +689,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           <div class="chips"><span class="chip">信息披露</span><span class="chip">面值退市</span><span class="chip">控股股东风险</span><span class="chip">壳资源</span></div>
         </article>
 
-        <article class="tcard reveal in" style="--tc: var(--amber); transition-delay: 160ms;">
+        <article class="tcard reveal" style="--tc:var(--amber)">
           <div class="tt">GEOPOLITICS <em>· 一条海峡</em></div>
           <h3>霍尔木兹：一天之内，四艘油轮触雷</h3>
           <ul>
@@ -700,7 +701,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           <div class="chips"><span class="chip">油运</span><span class="chip">原油</span><span class="chip">军工</span><span class="chip">黄金</span><span class="chip">战争险</span></div>
         </article>
 
-        <article class="tcard reveal in" style="--tc: var(--violet, #b794f6); transition-delay: 160ms;">
+        <article class="tcard reveal" style="--tc:var(--violet, #b794f6)">
           <div class="tt">OVERSEAS <em>· 放假的一周</em></div>
           <h3>美股在放假，AI 的融资端开始咳嗽</h3>
           <ul>
@@ -713,7 +714,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </article>
       </div>
 
-      <div class="news-wrap reveal in" style="transition-delay: 160ms;">
+      <div class="news-wrap reveal">
         <div class="news-title">
           <h3>其余快讯，按主题归档</h3>
           <span>时间以 12 月 26 日为准；标“次日”者为 12 月 27 日凌晨至早间发布</span>
@@ -812,7 +813,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
   <!-- ===== PART 03 ===== -->
   <section class="part" id="part3">
     <div class="wrap">
-      <div class="part-head reveal in" style="transition-delay: 160ms;">
+      <div class="part-head reveal">
         <div class="part-num">03</div>
         <div class="part-title">
           <div class="kicker">Part Three / Volatility Watch</div>
@@ -826,7 +827,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
 
       <div class="alerts">
 
-        <article class="alert reveal in" style="--ac: var(--gold); transition-delay: 160ms;">
+        <article class="alert reveal" style="--ac:var(--gold)">
           <div class="alert-inner">
             <div class="a-head">
               <div class="a-rank">01</div>
@@ -848,13 +849,13 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
               <div class="a-side">
                 <div class="lbl">周五收盘（12.25）</div>
                 <table class="tk">
-                  <tbody><tr><td>兆易创新</td><td class="v dn">-3.18%</td></tr>
+                  <tr><td>兆易创新</td><td class="v dn">-3.18%</td></tr>
                   <tr><td>德明利</td><td class="v dn">-5.30%</td></tr>
                   <tr><td>长电科技</td><td class="v dn">-4.32%</td></tr>
                   <tr><td>雅克科技</td><td class="v dn">-4.20%</td></tr>
                   <tr><td>江波龙</td><td class="v dn">-4.04%</td></tr>
                   <tr><td>澜起科技</td><td class="v dn">-2.08%</td></tr>
-                </tbody></table>
+                </table>
                 <div class="lbl" style="margin-top:18px">周一盯什么</div>
                 <ul class="watch">
                   <li>竞价是否出现一字或秒板；只高开、无封单，按“利好兑现”处理。</li>
@@ -866,7 +867,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           </div>
         </article>
 
-        <article class="alert reveal in" style="--ac: var(--cyan); transition-delay: 160ms;">
+        <article class="alert reveal" style="--ac:var(--cyan)">
           <div class="alert-inner">
             <div class="a-head">
               <div class="a-rank">02</div>
@@ -888,13 +889,13 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
               <div class="a-side">
                 <div class="lbl">周五收盘（12.25）</div>
                 <table class="tk">
-                  <tbody><tr><td>钧达股份</td><td class="v dn">-7.15%</td></tr>
+                  <tr><td>钧达股份</td><td class="v dn">-7.15%</td></tr>
                   <tr><td>TCL中环</td><td class="v dn">-2.37%</td></tr>
                   <tr><td>隆基绿能</td><td class="v dn">-2.17%</td></tr>
                   <tr><td>通威股份</td><td class="v dn">-1.65%</td></tr>
                   <tr><td>恩捷股份</td><td class="v dn">-1.70%</td></tr>
                   <tr><td>宁德时代</td><td class="v flat">0.00%</td></tr>
-                </tbody></table>
+                </table>
                 <div class="lbl" style="margin-top:18px">周一盯什么</div>
                 <ul class="watch">
                   <li>是否有部委配套文件：能耗标准、产能置换、收储。</li>
@@ -906,7 +907,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           </div>
         </article>
 
-        <article class="alert reveal in" style="--ac: var(--gold); transition-delay: 160ms;">
+        <article class="alert reveal" style="--ac:var(--gold)">
           <div class="alert-inner">
             <div class="a-head">
               <div class="a-rank">03</div>
@@ -928,13 +929,13 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
               <div class="a-side">
                 <div class="lbl">周五收盘（12.25）</div>
                 <table class="tk">
-                  <tbody><tr><td>工商银行</td><td class="v up">+1.47%</td></tr>
+                  <tr><td>工商银行</td><td class="v up">+1.47%</td></tr>
                   <tr><td>中信证券</td><td class="v up">+1.16%</td></tr>
                   <tr><td>中国平安</td><td class="v up">+1.16%</td></tr>
                   <tr><td>东方财富</td><td class="v up">+0.78%</td></tr>
                   <tr><td>招商银行</td><td class="v up">+0.66%</td></tr>
                   <tr><td>北证50</td><td class="v dn">-3.47%</td></tr>
-                </tbody></table>
+                </table>
                 <div class="lbl" style="margin-top:18px">周一盯什么</div>
                 <ul class="watch">
                   <li>宽基ETF成交额与份额变化（25日股票型ETF净流入198.13亿元）。</li>
@@ -946,7 +947,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           </div>
         </article>
 
-        <article class="alert reveal in" style="--ac: var(--cyan); transition-delay: 160ms;">
+        <article class="alert reveal" style="--ac:var(--cyan)">
           <div class="alert-inner">
             <div class="a-head">
               <div class="a-rank">04</div>
@@ -968,12 +969,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
               <div class="a-side">
                 <div class="lbl">周五收盘（12.25）</div>
                 <table class="tk">
-                  <tbody><tr><td>恒生电子</td><td class="v up">+3.44%</td></tr>
+                  <tr><td>恒生电子</td><td class="v up">+3.44%</td></tr>
                   <tr><td>同花顺</td><td class="v up">+0.72%</td></tr>
                   <tr><td>金山办公</td><td class="v up">+0.52%</td></tr>
                   <tr><td>用友网络</td><td class="v up">+0.41%</td></tr>
                   <tr><td>科大讯飞</td><td class="v dn">-1.06%</td></tr>
-                </tbody></table>
+                </table>
                 <div class="lbl" style="margin-top:18px">周一盯什么</div>
                 <ul class="watch">
                   <li>草案说明中关于分类分级、备案与安全评估、训练数据合规的表述。</li>
@@ -985,7 +986,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           </div>
         </article>
 
-        <article class="alert reveal in" style="--ac: var(--amber); transition-delay: 160ms;">
+        <article class="alert reveal" style="--ac:var(--amber)">
           <div class="alert-inner">
             <div class="a-head">
               <div class="a-rank">05</div>
@@ -1007,12 +1008,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
               <div class="a-side">
                 <div class="lbl">周五收盘（12.25）</div>
                 <table class="tk">
-                  <tbody><tr><td>中国海油</td><td class="v up">+1.31%</td></tr>
+                  <tr><td>中国海油</td><td class="v up">+1.31%</td></tr>
                   <tr><td>中国石油</td><td class="v up">+1.20%</td></tr>
                   <tr><td>招商南油</td><td class="v up">+0.87%</td></tr>
                   <tr><td>中远海能</td><td class="v dn">-0.41%</td></tr>
                   <tr><td>招商轮船</td><td class="v dn">-0.58%</td></tr>
-                </tbody></table>
+                </table>
                 <div class="lbl" style="margin-top:18px">周一盯什么</div>
                 <ul class="watch">
                   <li>布伦特与SC原油开盘涨幅，是否超过2%。</li>
@@ -1024,7 +1025,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           </div>
         </article>
 
-        <article class="alert reveal in" style="--ac: var(--gold); transition-delay: 160ms;">
+        <article class="alert reveal" style="--ac:var(--gold)">
           <div class="alert-inner">
             <div class="a-head">
               <div class="a-rank">06</div>
@@ -1046,12 +1047,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
               <div class="a-side">
                 <div class="lbl">周五收盘（12.25）</div>
                 <table class="tk">
-                  <tbody><tr><td>泸州老窖</td><td class="v up">+2.37%</td></tr>
+                  <tr><td>泸州老窖</td><td class="v up">+2.37%</td></tr>
                   <tr><td>山西汾酒</td><td class="v up">+1.25%</td></tr>
                   <tr><td>贵州茅台</td><td class="v up">+0.31%</td></tr>
                   <tr><td>五粮液</td><td class="v dn">-0.09%</td></tr>
                   <tr><td>古井贡酒</td><td class="v dn">-1.08%</td></tr>
-                </tbody></table>
+                </table>
                 <div class="lbl" style="margin-top:18px">周一盯什么</div>
                 <ul class="watch">
                   <li>飞天散瓶与整箱批价是否止跌。</li>
@@ -1065,7 +1066,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
 
       </div>
 
-      <div class="zone reveal in" style="transition-delay: 160ms;">
+      <div class="zone reveal">
         <div class="zone-head">
           <h3>已经定价的三条线：别把周末利好当新故事</h3>
           <span>周五已出现明显反应，周一更可能是接力或兑现</span>
@@ -1092,7 +1093,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </div>
       </div>
 
-      <div class="riskbox reveal in" style="transition-delay: 160ms;">
+      <div class="riskbox reveal">
         <div class="down-head">
           <h3>向下异动：四份风险公告，一条已进入倒计时</h3>
           <span>周末没有新公告，但存量风险的发酵不会等开盘</span>
@@ -1124,7 +1125,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
         </div>
       </div>
 
-      <div class="matrix reveal in" style="transition-delay: 160ms;">
+      <div class="matrix reveal">
         <div class="mx-head">
           <h3>一图看清：15个板块的周末催化与周五状态</h3>
           <span>方向为编辑判断；涨跌幅为12月25日收盘</span>
@@ -1160,7 +1161,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
   <!-- ===== PART 04 ===== -->
   <section class="part" id="part4">
     <div class="wrap">
-      <div class="part-head reveal in" style="transition-delay: 160ms;">
+      <div class="part-head reveal">
         <div class="part-num">04</div>
         <div class="part-title">
           <div class="kicker">Part Four / Week Ahead</div>
@@ -1173,7 +1174,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
       </div>
 
       <div class="next-wrap">
-        <div class="tl reveal in" style="transition-delay: 160ms;">
+        <div class="tl reveal">
           <div class="tl-item gold">
             <div class="d">12.28 / 周一 / 09:30</div>
             <h4>开盘，也是人大常委会开幕日</h4>
@@ -1201,7 +1202,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
           </div>
         </div>
 
-        <aside class="orderbox reveal in" style="transition-delay: 160ms;">
+        <aside class="orderbox reveal">
           <p class="q">休市不等于静止。没有成交量的两天，信息仍在往价格里走，只是把定价集中到了周一开盘的头半小时。</p>
           <ol>
             <li><span><b>先看外生变量：油价与地缘。</b>霍尔木兹的消息最外生、最容易跳空，油运与油气的开盘价基本由布伦特和SC原油决定。</span></li>
@@ -1312,7 +1313,6 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:36px 0 54px}
   setInterval(tick, 1000);
 })();
 </script>
-
-
 <script src="../assets/calendar.js" defer></script>
-</body></html>
+</body>
+</html>
