@@ -1,4 +1,4 @@
-# Publish the latest A-share brief HTML from Desktop to GitHub Pages.
+﻿# Publish the latest A-share brief HTML from Desktop to GitHub Pages.
 # - cleans local-preview links
 # - archives to archive/YYYY-MM-DD.html
 # - updates index.html (always the latest issue)
@@ -68,7 +68,6 @@ function Publish-ViaApi {
     $bytes = [System.IO.File]::ReadAllBytes($full)
     if ($remote.ContainsKey($rel) -and $remote[$rel] -eq (Get-ContentSha $bytes)) { continue }
     $txt = [System.Text.Encoding]::UTF8.GetString($bytes)
-    if ($txt.Length -gt 0 -and [int]$txt[0] -eq 0xFEFF) { $txt = $txt.Substring(1) }
     $entries += @{ path = $rel; mode = '100644'; type = 'blob'; content = $txt }
   }
   if ($entries.Count -eq 0) { return @{ status = 'NO_CHANGE'; sha = $baseSha } }
