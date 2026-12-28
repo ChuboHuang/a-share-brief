@@ -22,12 +22,13 @@
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --mono:"JetBrains Mono","SFMono-Regular","Cascadia Code","Roboto Mono",Consolas,monospace;
   --radius:18px;
+  --fs:1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:var(--sans);background:var(--bg);color:var(--text);
-  font-size:15px;line-height:1.75;letter-spacing:.005em;
+  font-size:calc(15px * var(--fs));line-height:1.75;letter-spacing:.005em;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
@@ -59,187 +60,198 @@ em{font-style:normal}
 @media (max-width:640px){.wrap{width:calc(100% - 28px)}}
 #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .1s linear}
 
-/* top nav */
-.topnav{position:sticky;top:0;z-index:100;background:rgba(6,10,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
-.nav-inner{display:flex;align-items:center;gap:18px;height:52px;overflow-x:auto;scrollbar-width:none}
+/* top nav · 彩色便签栏 */
+.topnav{position:sticky;top:0;z-index:100;background:rgba(6,10,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav-inner{display:flex;align-items:center;gap:16px;height:56px;overflow-x:auto;scrollbar-width:none}
 .nav-inner::-webkit-scrollbar{display:none}
-.nav-brand{display:flex;align-items:center;gap:8px;flex:none;font-weight:700;font-size:13px;letter-spacing:.04em;color:#f2f7fd}
-.nav-brand i{display:inline-flex;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),#2c8ea8);color:#04141a;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900}
-.nav-links{display:flex;align-items:center;gap:2px;flex:none}
-.nav-links a{flex:none;padding:6px 10px;border-radius:8px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:color .15s,background .15s}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.05)}
-.nav-links a.hot{color:var(--gold);background:var(--gold-soft)}
-.nav-date{margin-left:auto;flex:none;font-size:11.5px;color:var(--dim);font-family:var(--mono);padding-left:14px}
+.nav-brand{display:flex;align-items:center;gap:8px;flex:none;font-weight:700;font-size:calc(13px * var(--fs));letter-spacing:.04em;color:#f2f7fd}
+.nav-brand i{display:inline-flex;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),#2c8ea8);color:#04141a;align-items:center;justify-content:center;font-style:normal;font-size:calc(13px * var(--fs));font-weight:900}
+.nav-links{display:flex;align-items:center;gap:5px;flex:none}
+.nav-links a{
+  --rgb:94,208,230;
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  padding:calc(6px * var(--fs)) calc(10px * var(--fs));border-radius:8px;
+  border:1px solid rgba(var(--rgb),.16);
+  background:rgba(var(--rgb),.055);
+  color:rgba(var(--rgb),.66);
+  font-size:calc(12.5px * var(--fs));white-space:nowrap;
+  transition:color .18s,background .18s,border-color .18s,box-shadow .18s;
+}
+.nav-links a::before{content:"";width:5px;height:5px;border-radius:2px;flex:none;background:rgb(var(--rgb));opacity:.45;transition:opacity .18s,transform .18s}
+.nav-links a:hover{color:rgba(var(--rgb),.92);background:rgba(var(--rgb),.14);border-color:rgba(var(--rgb),.36)}
+.nav-links a.active{color:rgb(var(--rgb));background:rgba(var(--rgb),.25);border-color:rgba(var(--rgb),.62);font-weight:700;box-shadow:0 2px 14px rgba(var(--rgb),.16)}
+.nav-links a.active::before{opacity:1;transform:scale(1.3)}
+.nav-date{margin-left:auto;flex:none;font-size:calc(11.5px * var(--fs));color:var(--dim);font-family:var(--mono);padding-left:14px}
 @media (max-width:820px){.nav-date{display:none}}
 
 /* hero */
 .hero{padding:34px 0 22px;position:relative}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.brandline{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;color:var(--muted)}
+.brandline{display:flex;align-items:center;gap:10px;font-size:calc(12.5px * var(--fs));letter-spacing:.14em;color:var(--muted)}
 .brandline b{color:#f2f7fd;font-weight:700;letter-spacing:.08em}
 .brandline span.dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
-.issue-tag{font-family:var(--mono);font-size:11.5px;color:var(--dim);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.issue-tag{font-family:var(--mono);font-size:calc(11.5px * var(--fs));color:var(--dim);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
-.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eyebrow{font-size:calc(12px * var(--fs));letter-spacing:.08em;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--cyan);display:inline-block}
-h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.18;letter-spacing:-.01em;color:#f5f9fe;margin-bottom:16px}
-h1 .h1-kicker{display:block;font-family:var(--sans);font-size:clamp(12px,1.2vw,14px);font-weight:600;letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:800;font-size:calc(clamp(30px,4.6vw,56px) * var(--fs));line-height:1.18;letter-spacing:-.01em;color:#f5f9fe;margin-bottom:16px}
+h1 .h1-kicker{display:block;font-family:var(--sans);font-size:calc(clamp(12px,1.2vw,14px) * var(--fs));font-weight:600;letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
 h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(232,181,95,.18) 66%);padding:0 4px}
-.dek{color:var(--text-2);font-size:15.5px;line-height:1.85;max-width:720px}
+.dek{color:var(--text-2);font-size:calc(15.5px * var(--fs));line-height:1.85;max-width:720px}
 .dek b{color:#fff}
 .hero-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
-.chip{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(12,20,31,.6);font-size:12.5px;color:var(--text-2);transition:border-color .15s,transform .15s,background .15s;min-width:0}
+.chip{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(12,20,31,.6);font-size:calc(12.5px * var(--fs));color:var(--text-2);transition:border-color .15s,transform .15s,background .15s;min-width:0}
 .chip:hover{border-color:rgba(232,181,95,.45);background:rgba(16,27,41,.9);transform:translateY(-1px)}
-.chip-no{font-family:var(--mono);font-size:11px;color:var(--dim);flex:none}
+.chip-no{font-family:var(--mono);font-size:calc(11px * var(--fs));color:var(--dim);flex:none}
 .chip-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9f0f8}
 .chip-d{width:6px;height:6px;border-radius:50%;flex:none;background:var(--cyan)}
 .chip-d.bull{background:var(--red)}
 .chip-d.mixed{background:var(--gold)}
 .chip-d.event{background:var(--cyan)}
-.chip-s{font-size:10px;color:var(--gold);letter-spacing:-.06em;flex:none}
+.chip-s{font-size:calc(10px * var(--fs));color:var(--gold);letter-spacing:-.06em;flex:none}
 @media (max-width:720px){.hero-chips{grid-template-columns:1fr}}
 
 .hero-side{display:flex;flex-direction:column;gap:12px}
 .status-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(16,27,41,.92),rgba(10,17,27,.92));padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
-.status-card h3{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:600;margin-bottom:12px}
-.status-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:13.5px}
+.status-card h3{font-size:calc(11px * var(--fs));letter-spacing:.16em;color:var(--muted);font-weight:600;margin-bottom:12px}
+.status-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:calc(13.5px * var(--fs))}
 .status-row:last-of-type{border-bottom:0}
 .status-row span:last-child{font-weight:700}
 .status-row .closed{color:var(--gold)}
 .next-box{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--cyan-soft);border:1px solid rgba(94,208,230,.18)}
-.next-box .lbl{font-size:11px;color:var(--cyan);letter-spacing:.08em;margin-bottom:2px}
-.next-box .date{font-size:14px;font-weight:700;color:#f2f7fd}
-.next-box .cd{font-family:var(--mono);font-size:12.5px;color:var(--text-2);margin-top:4px}
+.next-box .lbl{font-size:calc(11px * var(--fs));color:var(--cyan);letter-spacing:.08em;margin-bottom:2px}
+.next-box .date{font-size:calc(14px * var(--fs));font-weight:700;color:#f2f7fd}
+.next-box .cd{font-family:var(--mono);font-size:calc(12.5px * var(--fs));color:var(--text-2);margin-top:4px}
 .next-box .cd b{color:var(--cyan)}
 .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 .stat{border:1px solid var(--line-soft);border-radius:14px;background:rgba(9,15,24,.62);padding:14px 16px}
-.stat .v{font-family:var(--mono);font-size:clamp(22px,2.5vw,30px);font-weight:700;color:#f5f9fe;line-height:1.1;letter-spacing:-.02em}
-.stat .v small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px;letter-spacing:0}
-.stat .k{font-size:11.5px;color:var(--muted);margin-top:5px;letter-spacing:.04em}
+.stat .v{font-family:var(--mono);font-size:calc(clamp(22px,2.5vw,30px) * var(--fs));font-weight:700;color:#f5f9fe;line-height:1.1;letter-spacing:-.02em}
+.stat .v small{font-size:calc(12px * var(--fs));color:var(--muted);font-weight:500;margin-left:3px;letter-spacing:0}
+.stat .k{font-size:calc(11.5px * var(--fs));color:var(--muted);margin-top:5px;letter-spacing:.04em}
 .stat.gold .v{color:var(--gold)} .stat.cyan .v{color:var(--cyan)}
 @media (max-width:920px){.hero-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* sections */
 .section{padding:38px 0 10px}
 .part-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.part-no{font-family:var(--mono);font-size:clamp(34px,4.4vw,54px);line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(232,181,95,.55);letter-spacing:-.04em;flex:none}
+.part-no{font-family:var(--mono);font-size:calc(clamp(34px,4.4vw,54px) * var(--fs));line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(232,181,95,.55);letter-spacing:-.04em;flex:none}
 .part-head .pt{flex:1;min-width:0}
-.part-label{font-size:11px;letter-spacing:.16em;color:var(--cyan);margin-bottom:4px}
-.part-head h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);line-height:1.3;color:#f5f9fe;font-weight:800}
-.part-meta{font-family:var(--mono);font-size:11.5px;color:var(--dim);flex:none;text-align:right;line-height:1.6}
+.part-label{font-size:calc(11px * var(--fs));letter-spacing:.16em;color:var(--cyan);margin-bottom:4px}
+.part-head h2{font-family:var(--serif);font-size:calc(clamp(22px,2.6vw,32px) * var(--fs));line-height:1.3;color:#f5f9fe;font-weight:800}
+.part-meta{font-family:var(--mono);font-size:calc(11.5px * var(--fs));color:var(--dim);flex:none;text-align:right;line-height:1.6}
 @media (max-width:640px){.part-head{gap:10px;flex-wrap:wrap}.part-meta{width:100%;text-align:left;padding-left:0}}
 .sub-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
-.sub-head .sn{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.08em;border:1px solid rgba(232,181,95,.3);padding:2px 8px;border-radius:999px}
-.sub-head h3{font-family:var(--serif);font-size:clamp(19px,2.1vw,25px);color:#f5f9fe;font-weight:800}
-.sub-head p{font-size:12.5px;color:var(--muted);width:100%;margin-top:2px}
-.sec-note{font-size:12px;color:var(--dim);line-height:1.7}
+.sub-head .sn{font-family:var(--mono);font-size:calc(11.5px * var(--fs));color:var(--gold);letter-spacing:.08em;border:1px solid rgba(232,181,95,.3);padding:2px 8px;border-radius:999px}
+.sub-head h3{font-family:var(--serif);font-size:calc(clamp(19px,2.1vw,25px) * var(--fs));color:#f5f9fe;font-weight:800}
+.sub-head p{font-size:calc(12.5px * var(--fs));color:var(--muted);width:100%;margin-top:2px}
+.sec-note{font-size:calc(12px * var(--fs));color:var(--dim);line-height:1.7}
 
 /* part one */
 .closed-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;border:1px solid rgba(232,181,95,.25);border-radius:var(--radius);background:linear-gradient(140deg,rgba(232,181,95,.09),rgba(12,20,31,.86) 46%,rgba(10,17,27,.9));padding:24px;position:relative;overflow:hidden}
 .closed-card::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(232,181,95,.28),transparent 68%);pointer-events:none}
-.closed-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);border:1px solid rgba(232,181,95,.35);padding:4px 9px;border-radius:999px;margin-bottom:12px}
+.closed-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:calc(10.5px * var(--fs));letter-spacing:.18em;color:var(--gold);border:1px solid rgba(232,181,95,.35);padding:4px 9px;border-radius:999px;margin-bottom:12px}
 .closed-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.closed-title{font-family:var(--serif);font-size:clamp(26px,3.3vw,38px);font-weight:800;color:#f5f9fe;line-height:1.25;margin-bottom:10px}
-.closed-card p{font-size:14px;color:var(--text-2);max-width:620px}
+.closed-title{font-family:var(--serif);font-size:calc(clamp(26px,3.3vw,38px) * var(--fs));font-weight:800;color:#f5f9fe;line-height:1.25;margin-bottom:10px}
+.closed-card p{font-size:calc(14px * var(--fs));color:var(--text-2);max-width:620px}
 .closed-right{border-left:1px dashed var(--line);padding-left:22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.closed-right .d{font-family:var(--mono);font-size:13px;color:var(--gold)}
-.closed-right .t{font-size:13px;color:var(--text-2);line-height:1.8}
+.closed-right .d{font-family:var(--mono);font-size:calc(13px * var(--fs));color:var(--gold)}
+.closed-right .t{font-size:calc(13px * var(--fs));color:var(--text-2);line-height:1.8}
 .closed-right b{color:#fff}
 @media (max-width:760px){.closed-card{grid-template-columns:1fr;padding:18px}.closed-right{border-left:0;border-top:1px dashed var(--line);padding-left:0;padding-top:14px}}
 
 .metric-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
 .metric{border:1px solid var(--line-soft);border-radius:12px;background:rgba(10,17,27,.6);padding:11px 12px;min-width:0}
-.metric .mk{font-size:11px;color:var(--muted);line-height:1.4;min-height:31px}
-.metric .mv{font-family:var(--mono);font-size:20px;color:var(--dim);font-weight:700}
-.metric .ms{font-size:10.5px;color:var(--dim)}
+.metric .mk{font-size:calc(11px * var(--fs));color:var(--muted);line-height:1.4;min-height:31px}
+.metric .mv{font-family:var(--mono);font-size:calc(20px * var(--fs));color:var(--dim);font-weight:700}
+.metric .ms{font-size:calc(10.5px * var(--fs));color:var(--dim)}
 @media (max-width:920px){.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:520px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.callout{margin-top:14px;border-left:3px solid var(--cyan);background:var(--cyan-soft);border-radius:0 12px 12px 0;padding:12px 15px;font-size:13px;color:var(--text-2)}
+.callout{margin-top:14px;border-left:3px solid var(--cyan);background:var(--cyan-soft);border-radius:0 12px 12px 0;padding:12px 15px;font-size:calc(13px * var(--fs));color:var(--text-2)}
 .callout b{color:#fff}
 .callout .hl{color:var(--gold);font-weight:700}
 .day-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
 .day{border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;background:rgba(9,15,24,.55)}
-.day .dw{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.08em}
-.day .dd{font-family:var(--mono);font-size:16px;font-weight:700;color:#f2f7fd}
-.day .ds{font-size:11.5px;color:var(--muted)}
+.day .dw{font-family:var(--mono);font-size:calc(10.5px * var(--fs));color:var(--dim);letter-spacing:.08em}
+.day .dd{font-family:var(--mono);font-size:calc(16px * var(--fs));font-weight:700;color:#f2f7fd}
+.day .ds{font-size:calc(11.5px * var(--fs));color:var(--muted)}
 .day.closed .ds{color:var(--gold)} .day.today{border-color:rgba(232,181,95,.35);background:rgba(232,181,95,.06)} .day.open .ds{color:var(--cyan)}
 @media (max-width:520px){.day-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.ref-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;font-family:var(--serif);font-size:19px;font-weight:800;color:#f5f9fe}
-.ref-head span{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(232,181,95,.3);padding:3px 8px;border-radius:999px}
+.ref-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;font-family:var(--serif);font-size:calc(19px * var(--fs));font-weight:800;color:#f5f9fe}
+.ref-head span{font-family:var(--sans);font-size:calc(11px * var(--fs));font-weight:600;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(232,181,95,.3);padding:3px 8px;border-radius:999px}
 .ref-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
 .panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(14,23,36,.82),rgba(9,15,24,.82));padding:18px}
-.panel h4{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.panel h4 span{font-weight:500;color:var(--dim);font-size:11px}
+.panel h4{font-size:calc(12px * var(--fs));letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel h4 span{font-weight:500;color:var(--dim);font-size:calc(11px * var(--fs))}
 .idx-row{display:grid;grid-template-columns:minmax(0,86px) minmax(0,1fr) 68px;gap:10px;align-items:center;padding:5px 0}
-.idx-name{font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.idx-name{font-size:calc(12.5px * var(--fs));color:var(--text-2);white-space:nowrap}
 .idx-track{height:10px;border-radius:4px;background:rgba(255,255,255,.045);overflow:hidden}
 .idx-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(39,203,144,.45),var(--green))}
-.idx-val{text-align:right;font-size:12px;color:var(--green)}
-.ref-note{font-size:11.5px;color:var(--dim);margin-top:10px;line-height:1.65}
+.idx-val{text-align:right;font-size:calc(12px * var(--fs));color:var(--green)}
+.ref-note{font-size:calc(11.5px * var(--fs));color:var(--dim);margin-top:10px;line-height:1.65}
 .ref-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kv{border:1px solid var(--line-soft);border-radius:11px;padding:10px 12px;background:rgba(8,13,21,.5)}
-.kv .kk{font-size:11px;color:var(--muted)}
-.kv .vv{font-family:var(--mono);font-size:18px;font-weight:700;color:#f2f7fd;line-height:1.35}
-.kv .vv small{font-size:11px;font-weight:500;color:var(--muted);font-family:var(--sans)}
-.kv .ks{font-size:10.5px;color:var(--dim);line-height:1.5}
+.kv .kk{font-size:calc(11px * var(--fs));color:var(--muted)}
+.kv .vv{font-family:var(--mono);font-size:calc(18px * var(--fs));font-weight:700;color:#f2f7fd;line-height:1.35}
+.kv .vv small{font-size:calc(11px * var(--fs));font-weight:500;color:var(--muted);font-family:var(--sans)}
+.kv .ks{font-size:calc(10.5px * var(--fs));color:var(--dim);line-height:1.5}
 @media (max-width:860px){.ref-grid{grid-template-columns:1fr}}
 
 /* lead cards */
-.lead-intro{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.8}
+.lead-intro{font-size:calc(13px * var(--fs));color:var(--muted);margin-bottom:14px;line-height:1.8}
 .lead{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,rgba(15,25,39,.94),rgba(9,15,24,.94));padding:20px 22px;margin-bottom:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.22)}
 .lead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
 .lead.bull::before{background:linear-gradient(180deg,var(--red),rgba(255,95,110,.25))}
 .lead.mixed::before{background:linear-gradient(180deg,var(--gold),rgba(232,181,95,.25))}
 .lead.event::before{background:linear-gradient(180deg,var(--cyan),rgba(94,208,230,.25))}
 .lead-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.lead-rank{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid transparent;line-height:1.4;white-space:nowrap}
+.lead-rank{font-family:var(--mono);font-size:calc(11px * var(--fs));color:var(--dim);letter-spacing:.08em}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:calc(11px * var(--fs));font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid transparent;line-height:1.4;white-space:nowrap}
 .tag-bull{color:var(--red);background:var(--red-soft);border-color:rgba(255,95,110,.25)}
-.tag-bull::before{content:"▲";font-size:8px}
+.tag-bull::before{content:"▲";font-size:calc(8px * var(--fs))}
 .tag-mixed{color:var(--gold);background:var(--gold-soft);border-color:rgba(232,181,95,.25)}
-.tag-mixed::before{content:"◆";font-size:8px}
+.tag-mixed::before{content:"◆";font-size:calc(8px * var(--fs))}
 .tag-event{color:var(--cyan);background:var(--cyan-soft);border-color:rgba(94,208,230,.25)}
-.tag-event::before{content:"●";font-size:8px}
+.tag-event::before{content:"●";font-size:calc(8px * var(--fs))}
 .tag-state{color:var(--text-2);background:rgba(255,255,255,.04);border-color:var(--line-soft);font-weight:500}
-.stars{color:var(--gold);font-size:13px;letter-spacing:.04em}
-.lead h3{font-family:var(--serif);font-size:clamp(19px,2.05vw,24px);line-height:1.4;color:#f7fafd;margin:2px 0 4px;font-weight:800;padding-right:34px}
-.lead-kicker{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:14px}
+.stars{color:var(--gold);font-size:calc(13px * var(--fs));letter-spacing:.04em}
+.lead h3{font-family:var(--serif);font-size:calc(clamp(19px,2.05vw,24px) * var(--fs));line-height:1.4;color:#f7fafd;margin:2px 0 4px;font-weight:800;padding-right:34px}
+.lead-kicker{font-size:calc(13px * var(--fs));color:var(--muted);line-height:1.75;margin-bottom:14px}
 .lead-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:22px;align-items:start}
-.field{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px dashed var(--line-soft);font-size:13.2px;line-height:1.78;color:var(--text-2)}
+.field{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px dashed var(--line-soft);font-size:calc(13.2px * var(--fs));line-height:1.78;color:var(--text-2)}
 .field:first-child{border-top:0;padding-top:0}
-.fl{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--gold);padding-top:3px}
+.fl{font-size:calc(11px * var(--fs));font-weight:700;letter-spacing:.04em;color:var(--gold);padding-top:3px}
 .field.risk .fl{color:var(--green)}
 .field.logic .fl{color:var(--cyan)}
-.lead-pricing{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);font-size:12px;color:var(--muted)}
+.lead-pricing{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);font-size:calc(12px * var(--fs));color:var(--muted)}
 .lead-pricing b{color:var(--text-2);font-weight:600}
 .lead-side{min-width:0}
 .stk-box{border:1px solid var(--line-soft);border-radius:12px;background:rgba(7,12,19,.55);padding:11px 12px}
-.stk-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:11px;color:var(--muted);margin-bottom:4px}
-.stk-head .mono{font-size:10.5px;color:var(--dim)}
-.stk-cols{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px;font-size:10.5px;color:var(--dim);padding:4px 0 6px;border-bottom:1px solid var(--line-soft)}
+.stk-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:calc(11px * var(--fs));color:var(--muted);margin-bottom:4px}
+.stk-head .mono{font-size:calc(10.5px * var(--fs));color:var(--dim)}
+.stk-cols{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px;font-size:calc(10.5px * var(--fs));color:var(--dim);padding:4px 0 6px;border-bottom:1px solid var(--line-soft)}
 .stk-cols span:nth-child(2),.stk-cols span:nth-child(3){text-align:right}
-.stk-row{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.045);font-size:12.5px}
+.stk-row{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.045);font-size:calc(12.5px * var(--fs))}
 .stk-row:last-child{border-bottom:0;padding-bottom:0}
 .stk-nm{min-width:0;line-height:1.35}
-.stk-nm b{display:block;font-size:12.5px;color:#e9f0f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stk-nm span{display:block;font-family:var(--mono);font-size:10px;color:var(--dim)}
-.stk-px,.stk-ch{text-align:right;font-size:12px}
+.stk-nm b{display:block;font-size:calc(12.5px * var(--fs));color:#e9f0f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-nm span{display:block;font-family:var(--mono);font-size:calc(10px * var(--fs));color:var(--dim)}
+.stk-px,.stk-ch{text-align:right;font-size:calc(12px * var(--fs))}
 @media (max-width:920px){.lead-grid{grid-template-columns:1fr;gap:14px}}
-@media (max-width:460px){.lead{padding:16px}.lead h3{padding-right:0}.stk-cols,.stk-row{grid-template-columns:minmax(0,1fr) 64px 64px}.field{grid-template-columns:38px minmax(0,1fr);gap:8px;font-size:13px}}
+@media (max-width:460px){.lead{padding:16px}.lead h3{padding-right:0}.stk-cols,.stk-row{grid-template-columns:minmax(0,1fr) 64px 64px}.field{grid-template-columns:38px minmax(0,1fr);gap:8px;font-size:calc(13px * var(--fs))}}
 
 /* news overview */
 .overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .ost{border:1px solid var(--line-soft);border-radius:12px;background:rgba(10,17,27,.6);padding:12px 14px}
-.ost .v{font-family:var(--mono);font-size:25px;font-weight:700;color:#f2f7fd;line-height:1.2}
-.ost .k{font-size:11px;color:var(--muted)}
+.ost .v{font-family:var(--mono);font-size:calc(25px * var(--fs));font-weight:700;color:#f2f7fd;line-height:1.2}
+.ost .k{font-size:calc(11px * var(--fs));color:var(--muted)}
 .ost.g .v{color:var(--gold)} .ost.c .v{color:var(--cyan)}
 @media (max-width:760px){.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chart-box{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(14,23,36,.82),rgba(9,15,24,.82));padding:18px}
 .chart-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
-.chart-head h4{font-family:var(--serif);font-size:18px;color:#f4f8fd;font-weight:800}
-.chart-head span{font-size:11.5px;color:var(--dim)}
-.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:8px}
+.chart-head h4{font-family:var(--serif);font-size:calc(18px * var(--fs));color:#f4f8fd;font-weight:800}
+.chart-head span{font-size:calc(11.5px * var(--fs));color:var(--dim)}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:calc(11px * var(--fs));color:var(--muted);margin-bottom:8px}
 .chart-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .hourly-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 .hourly{min-width:760px}
@@ -248,21 +260,21 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
 .hb{width:100%;min-height:3px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,rgba(94,208,230,.95),rgba(94,208,230,.3))}
 .hb.peak{background:linear-gradient(180deg,var(--gold),rgba(232,181,95,.35));box-shadow:0 0 16px rgba(232,181,95,.25)}
 .hb.hi{background:linear-gradient(180deg,rgba(168,150,255,.95),rgba(168,150,255,.3))}
-.bval{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.bval{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:calc(10px * var(--fs));color:var(--gold);white-space:nowrap}
 .xlabs{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;margin-top:7px}
-.xlab{font-family:var(--mono);font-size:9.5px;color:var(--dim);text-align:center;white-space:nowrap}
-.hourly-note{font-size:11.5px;color:var(--dim);margin-top:10px;line-height:1.65}
+.xlab{font-family:var(--mono);font-size:calc(9.5px * var(--fs));color:var(--dim);text-align:center;white-space:nowrap}
+.hourly-note{font-size:calc(11.5px * var(--fs));color:var(--dim);margin-top:10px;line-height:1.65}
 .cluster-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 .cl-list{display:flex;flex-direction:column;gap:10px}
 .cl-row{display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr) 34px;gap:10px;align-items:center}
-.cl-name{font-size:12px;color:var(--text-2);line-height:1.35}
+.cl-name{font-size:calc(12px * var(--fs));color:var(--text-2);line-height:1.35}
 .cl-track{height:10px;background:rgba(255,255,255,.045);border-radius:4px;overflow:hidden}
 .cl-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(94,208,230,.45),var(--cyan))}
 .cl-row:nth-child(1) .cl-fill,.cl-row:nth-child(2) .cl-fill{background:linear-gradient(90deg,rgba(232,181,95,.45),var(--gold))}
-.cl-n{font-family:var(--mono);font-size:12px;color:var(--text-2);text-align:right}
+.cl-n{font-family:var(--mono);font-size:calc(12px * var(--fs));color:var(--text-2);text-align:right}
 .cl-side{border:1px solid var(--line-soft);border-radius:14px;background:rgba(8,13,21,.45);padding:15px}
-.cl-side h5{font-size:12px;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
-.cl-side p{font-size:12.3px;color:var(--muted);line-height:1.8;margin-bottom:8px}
+.cl-side h5{font-size:calc(12px * var(--fs));color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+.cl-side p{font-size:calc(12.3px * var(--fs));color:var(--muted);line-height:1.8;margin-bottom:8px}
 .cl-side p:last-child{margin-bottom:0}
 @media (max-width:860px){.cluster-grid{grid-template-columns:1fr}.cl-row{grid-template-columns:minmax(0,120px) minmax(0,1fr) 30px}}
 
@@ -271,29 +283,29 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
 .dgroup{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(14,23,36,.8),rgba(9,15,24,.8));padding:16px 17px}
 .dgroup.wide{grid-column:1/-1}
 .dg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:9px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
-.dg-title{font-family:var(--serif);font-size:17px;font-weight:800;color:#f4f8fd;display:flex;align-items:center;gap:8px}
+.dg-title{font-family:var(--serif);font-size:calc(17px * var(--fs));font-weight:800;color:#f4f8fd;display:flex;align-items:center;gap:8px}
 .dg-title i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);font-style:normal}
-.dg-en{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+.dg-en{font-family:var(--mono);font-size:calc(10px * var(--fs));color:var(--dim);letter-spacing:.08em;white-space:nowrap}
 .d-item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:9px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.055)}
 .d-item:last-child{border-bottom:0;padding-bottom:0}
-.d-time{font-family:var(--mono);font-size:10.5px;color:var(--dim);padding-top:3px}
-.d-title{font-size:13px;font-weight:600;color:#e9f0f8;line-height:1.65}
-.d-body{font-size:12px;color:var(--muted);line-height:1.72;margin-top:2px}
-.d-src{font-size:10.5px;color:var(--dim);margin-top:3px}
+.d-time{font-family:var(--mono);font-size:calc(10.5px * var(--fs));color:var(--dim);padding-top:3px}
+.d-title{font-size:calc(13px * var(--fs));font-weight:600;color:#e9f0f8;line-height:1.65}
+.d-body{font-size:calc(12px * var(--fs));color:var(--muted);line-height:1.72;margin-top:2px}
+.d-src{font-size:calc(10.5px * var(--fs));color:var(--dim);margin-top:3px}
 @media (max-width:860px){.digest-grid{grid-template-columns:1fr}}
 
 /* tables */
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:rgba(9,15,24,.55)}
-.tscroll table{border-collapse:collapse;width:100%;min-width:760px;font-size:12.5px}
-.tscroll th{font-size:11px;font-weight:600;color:var(--muted);text-align:left;padding:11px 12px;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line-soft);white-space:nowrap;letter-spacing:.03em}
+.tscroll table{border-collapse:collapse;width:100%;min-width:760px;font-size:calc(12.5px * var(--fs))}
+.tscroll th{font-size:calc(11px * var(--fs));font-weight:600;color:var(--muted);text-align:left;padding:11px 12px;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line-soft);white-space:nowrap;letter-spacing:.03em}
 .tscroll td{padding:10px 12px;border-bottom:1px dashed rgba(255,255,255,.055);vertical-align:top;color:var(--text-2);line-height:1.65}
 .tscroll tr:last-child td{border-bottom:0}
 .tscroll .num{text-align:right;font-family:var(--mono);white-space:nowrap}
-.tscroll .nm b{display:block;color:#f2f7fd;font-size:12.5px;white-space:nowrap}
-.tscroll .nm span{font-family:var(--mono);font-size:10px;color:var(--dim)}
-.scroll-hint{display:none;font-size:11px;color:var(--dim);margin-top:6px}
+.tscroll .nm b{display:block;color:#f2f7fd;font-size:calc(12.5px * var(--fs));white-space:nowrap}
+.tscroll .nm span{font-family:var(--mono);font-size:calc(10px * var(--fs));color:var(--dim)}
+.scroll-hint{display:none;font-size:calc(11px * var(--fs));color:var(--dim);margin-top:6px}
 @media (max-width:760px){.scroll-hint{display:block}}
-.heat{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.heat{display:inline-block;padding:2px 8px;border-radius:999px;font-size:calc(11px * var(--fs));font-weight:600;white-space:nowrap;border:1px solid transparent}
 .heat.high{color:var(--gold);background:var(--gold-soft);border-color:rgba(232,181,95,.28)}
 .heat.mid{color:var(--cyan);background:var(--cyan-soft);border-color:rgba(94,208,230,.25)}
 .heat.low{color:var(--muted);background:rgba(255,255,255,.04);border-color:var(--line-soft)}
@@ -304,15 +316,15 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
 .priced-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pcard{border:1px solid var(--line);border-radius:14px;background:rgba(10,17,27,.62);padding:15px 16px}
 .pcard-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-.pcard .pn{font-family:var(--mono);font-size:11px;color:var(--dim)}
-.pcard .pw{font-size:10.5px;color:var(--gold);border:1px solid rgba(232,181,95,.25);border-radius:999px;padding:1px 7px}
-.pcard h4{font-family:var(--serif);font-size:16.5px;line-height:1.5;color:#f4f8fd;margin-bottom:6px;font-weight:800}
-.pcard p{font-size:12.3px;color:var(--muted);line-height:1.76;margin-bottom:6px}
+.pcard .pn{font-family:var(--mono);font-size:calc(11px * var(--fs));color:var(--dim)}
+.pcard .pw{font-size:calc(10.5px * var(--fs));color:var(--gold);border:1px solid rgba(232,181,95,.25);border-radius:999px;padding:1px 7px}
+.pcard h4{font-family:var(--serif);font-size:calc(16.5px * var(--fs));line-height:1.5;color:#f4f8fd;margin-bottom:6px;font-weight:800}
+.pcard p{font-size:calc(12.3px * var(--fs));color:var(--muted);line-height:1.76;margin-bottom:6px}
 .pcard p b{color:var(--text-2)}
 .pcard .why b{color:var(--gold)} .pcard .left b{color:var(--cyan)}
 .pcard .pstk{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.smini{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-soft);border-radius:8px;padding:3px 7px;font-size:11px;background:rgba(255,255,255,.025)}
-.smini span{font-family:var(--mono);font-size:10.5px}
+.smini{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-soft);border-radius:8px;padding:3px 7px;font-size:calc(11px * var(--fs));background:rgba(255,255,255,.025)}
+.smini span{font-family:var(--mono);font-size:calc(10.5px * var(--fs))}
 @media (max-width:860px){.priced-grid{grid-template-columns:1fr}}
 
 /* schedule */
@@ -320,22 +332,42 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
 .tl-item{position:relative;padding:11px 0 11px;border-bottom:1px dashed rgba(255,255,255,.055);display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px}
 .tl-item:last-child{border-bottom:0}
 .tl-item::before{content:"";position:absolute;left:-25px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
-.tl-when{font-family:var(--mono);font-size:11px;color:var(--gold);line-height:1.6;padding-top:1px}
-.tl-when b{display:block;font-size:12.5px;color:#f2f7fd;font-weight:700}
-.tl-body{font-size:13px;color:var(--text-2);line-height:1.7}
-.tl-body .imp{font-size:10.5px;color:var(--cyan);border:1px solid rgba(94,208,230,.22);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.tl-when{font-family:var(--mono);font-size:calc(11px * var(--fs));color:var(--gold);line-height:1.6;padding-top:1px}
+.tl-when b{display:block;font-size:calc(12.5px * var(--fs));color:#f2f7fd;font-weight:700}
+.tl-body{font-size:calc(13px * var(--fs));color:var(--text-2);line-height:1.7}
+.tl-body .imp{font-size:calc(10.5px * var(--fs));color:var(--cyan);border:1px solid rgba(94,208,230,.22);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
 @media (max-width:520px){.tl-item{grid-template-columns:78px minmax(0,1fr);gap:9px}}
 
 /* footer */
-.footer{margin-top:34px;border-top:1px solid var(--line);padding:26px 0 46px;color:var(--dim);font-size:12px;line-height:1.85}
-.footer h4{font-size:12px;color:var(--text-2);letter-spacing:.08em;margin-bottom:8px;font-weight:600}
+.footer{margin-top:34px;border-top:1px solid var(--line);padding:26px 0 46px;color:var(--dim);font-size:calc(12px * var(--fs));line-height:1.85}
+.footer h4{font-size:calc(12px * var(--fs));color:var(--text-2);letter-spacing:.08em;margin-bottom:8px;font-weight:600}
 .footer .fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
 .footer p{margin-bottom:7px}
 .footer b{color:var(--muted);font-weight:600}
-.footer .tagline{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em;margin-top:14px}
+.footer .tagline{font-family:var(--mono);font-size:calc(10.5px * var(--fs));color:var(--dim);letter-spacing:.06em;margin-top:14px}
 @media (max-width:760px){.footer .fgrid{grid-template-columns:1fr}}
-.totop{display:inline-flex;align-items:center;gap:7px;margin-top:16px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:12px}
+.totop{display:inline-flex;align-items:center;gap:7px;margin-top:16px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:calc(12px * var(--fs))}
 .totop:hover{color:#fff;border-color:rgba(232,181,95,.4)}
+
+/* 异动股双向分组 */
+.mover-group{margin-bottom:18px}
+.mover-group:last-child{margin-bottom:0}
+.mover-bar{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:calc(14px * var(--fs));font-weight:700;letter-spacing:.04em}
+.mover-bar em{font-style:normal;font-size:calc(11.5px * var(--fs));font-weight:400;color:var(--muted)}
+.up-bar span{color:var(--red)}
+.down-bar span{color:var(--green)}
+.heat.bull{background:rgba(255,95,110,.14);color:#ff8a95;border-color:rgba(255,95,110,.30)}
+
+/* 桌面端放大字号，移动端保持原尺度 */
+@media (min-width:900px) and (max-width:1023px){:root{--fs:1.08}}
+@media (min-width:1024px){
+  :root{--fs:1.16}
+  .wrap{width:min(1280px,calc(100% - 72px))}
+  .nav-inner{height:62px}
+  .stk-cols,.stk-row{grid-template-columns:minmax(0,1fr) 84px 84px}
+  .field{grid-template-columns:52px minmax(0,1fr)}
+  .cl-row{grid-template-columns:minmax(0,180px) minmax(0,1fr) 40px}
+}
 </style>
 </head>
 <body>
@@ -343,16 +375,16 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
 <nav class="topnav"><div class="wrap nav-inner">
   <a class="nav-brand" href="#top"><i>A</i><span>A股简报</span></a>
   <div class="nav-links">
-    <a href="#part1">01 昨日盘面</a>
-    <a class="hot" href="#signals">02.1 重点线索</a>
-    <a href="#inventory">02.2 新闻总览</a>
-    <a href="#digests">02.3 分组摘编</a>
-    <a href="#announcements">02.4 公告</a>
-    <a href="#priced">02.5 已定价</a>
-    <a href="#downside">02.6 异动股</a>
-    <a href="#matrix">02.7 矩阵</a>
-    <a href="#schedule">02.8 日程</a>
-    <a href="#method">03 口径</a>
+    <a href="#part1" style="--rgb:94,208,230">01 昨日盘面</a>
+    <a href="#signals" style="--rgb:232,181,95">02 重点线索</a>
+    <a href="#inventory" style="--rgb:110,168,255">03 新闻总览</a>
+    <a href="#digests" style="--rgb:168,150,255">04 分组摘编</a>
+    <a href="#announcements" style="--rgb:255,143,177">05 公告</a>
+    <a href="#priced" style="--rgb:143,182,201">06 已定价</a>
+    <a href="#downside" style="--rgb:255,95,110">07 异动股</a>
+    <a href="#matrix" style="--rgb:79,209,176">08 矩阵</a>
+    <a href="#schedule" style="--rgb:240,163,94">09 日程</a>
+    <a href="#method" style="--rgb:148,168,189">10 口径</a>
   </div>
   <div class="nav-date">2026.12.27 · 16:12 GMT+8</div>
 </div></nav>
@@ -420,7 +452,7 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
     <div class="metric"><div class="mk">龙虎榜</div><div class="mv">—</div><div class="ms">休市无数据</div></div>
   </div>
 
-  <div class="callout"><b>公告口径：</b>12 月 26 日（周六）交易所新增 A 股公告 <b>0 条</b>；但截至 12 月 27 日 16:12，窗口内新增公告 <span class="hl">109 条</span>——全部披露于 <b>12 月 27 日 15:30–16:12</b>，公告日期均标注为 <b>12 月 28 日</b>。其中 15:30–15:34 集中披露 100 条，15:54 披露 1 条，16:11–16:12 披露 8 条；涉及 62 家公司。详见 <a href="#announcements" style="color:var(--cyan)">02.4 公告速览</a>。</div>
+  <div class="callout"><b>公告口径：</b>12 月 26 日（周六）交易所新增 A 股公告 <b>0 条</b>；但截至 12 月 27 日 16:12，窗口内新增公告 <span class="hl">109 条</span>——全部披露于 <b>12 月 27 日 15:30–16:12</b>，公告日期均标注为 <b>12 月 28 日</b>。其中 15:30–15:34 集中披露 100 条，15:54 披露 1 条，16:11–16:12 披露 8 条；涉及 62 家公司。详见 <a href="#announcements" style="color:var(--cyan)">05 公告速览</a>。</div>
 
   <div class="day-strip">
     <div class="day"><div class="dw">FRI</div><div class="dd">12.25</div><div class="ds">已收盘 · 参照日</div></div>
@@ -456,8 +488,8 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
     <div class="pt"><div class="part-label">PART TWO / NEWS &amp; SIGNALS</div><h2>跨日新闻：31 小时，308 条快讯与 109 条公告</h2></div>
     <div class="part-meta">12.26 09:00 → 12.27 16:12<br>按实际运行时刻截窗</div>
   </div>
-  <p class="lead-intro">本部分先给出最可能引发个股异动的六条线索（02.1），再交代窗口内的总量、节奏与主题结构（02.2），随后是五组摘编（02.3）、周日晚间公告速览（02.4），以及已定价线索、向下异动股、板块关注度矩阵与次日日程（02.5–02.8）。所有个股价格均来自新浪行情接口，为 <b>2026-12-25 收盘</b>，不是昨日价格。</p>
-<div class="sub-head" id="signals"><span class="sn">02.1</span><h3>重点标记：六条最可能引发异动的线索</h3><p>排序口径：事件确定性 × 传导强度 × 尚未定价的空间；星级 5 星最高。价格均为 12 月 25 日收盘，周一开盘前请自行核对。</p></div>
+  <p class="lead-intro">本部分先给出最可能引发个股异动的六条线索（02），再交代窗口内的总量、节奏与主题结构（03），随后是五组摘编（04）、周日晚间公告速览（05），以及已定价线索、向上 / 向下异动股、板块关注度矩阵与次日日程（06–09）。所有个股价格均来自新浪行情接口，为 <b>2026-12-25 收盘</b>，不是昨日价格。</p>
+<div class="sub-head" id="signals"><span class="sn">02</span><h3>重点标记：六条最可能引发异动的线索</h3><p>排序口径：事件确定性 × 传导强度 × 尚未定价的空间；星级 5 星最高。价格均为 12 月 25 日收盘，周一开盘前请自行核对。</p></div>
 <article class="lead bull" id="lead-1">
   <div class="lead-top"><span class="lead-rank">LEAD 01 / 06</span><span class="tag tag-bull">偏多</span><span class="stars" aria-label="星级">★★★★☆</span><span class="tag tag-state">部分定价</span></div>
   <h3>存储 / HBM：涨价从“预期”变成“报价单”</h3>
@@ -538,7 +570,7 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
   </div>
 </article>
 <div id="inventory">
-  <div class="sub-head"><span class="sn">02.2</span><h3>新闻总览：一昼夜 31 小时，308 条快讯</h3><p>窗口 2026-12-26 09:00 → 2026-12-27 16:12；东方财富 7×24 接口逐页回溯后按 showTime 过滤。</p></div>
+  <div class="sub-head"><span class="sn">03</span><h3>新闻总览：一昼夜 31 小时，308 条快讯</h3><p>窗口 2026-12-26 09:00 → 2026-12-27 16:12；东方财富 7×24 接口逐页回溯后按 showTime 过滤。</p></div>
   <div class="overview-stats">
     <div class="ost c"><div class="v">308</div><div class="k">窗口内快讯（12-26：182 / 12-27：126）</div></div>
     <div class="ost g"><div class="v">109</div><div class="k">窗口内新增公告（全部为 12-27 15:30 后披露）</div></div>
@@ -575,11 +607,11 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
   </div>
 </div>
 <div id="digests">
-  <div class="sub-head"><span class="sn">02.3</span><h3>分组摘编：五个方向，把 308 条压成可读的十屏</h3><p>按“政策·部委 / 产业·公司 / 市场·机构 / 海外·地缘 / 风险·监管”分组，时间均为北京时间；来源标注原始机构或权威媒体。</p></div>
+  <div class="sub-head"><span class="sn">04</span><h3>分组摘编：五个方向，把 308 条压成可读的十屏</h3><p>按“政策·部委 / 产业·公司 / 市场·机构 / 海外·地缘 / 风险·监管”分组，时间均为北京时间；来源标注原始机构或权威媒体。</p></div>
   <div class="digest-grid"><div class="dgroup wide"><div class="dg-head"><div class="dg-title"><i></i>政策·部委</div><div class="dg-en">POLICY</div></div><div class="d-item"><div class="d-time">12-27<br>09:31</div><div><div class="d-title">统计局：1—11 月规模以上工业企业利润同比 +14.8%</div><div class="d-body">11 月单月 +4.9%；采矿业 +38.3%、制造业 +16.4%、电力热力燃气及水 −17.6%。有色冶炼 +62.4%、煤炭开采 +61.0%、电子 +1.0 倍、汽车 −28.5%、非金属矿物 −44.5%；光纤制造 +6.6 倍、光缆 +1.7 倍。</div><div class="d-src">来源：国家统计局 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-25<br>18:14</div><div><div class="d-title">证监会与央行、国资委、金融监管总局交流：谋划更多增量政策</div><div class="d-body">证监会主席吴清带队分别与央行行长潘功胜、国资委主任程福波、金融监管总局局长丁向群交流；提出实施好存量政策、谋划出台更多增量政策，加力发挥“国家队”稳市作用，优化中央汇金类“平准基金”功能，完善保险资金、年金入市政策。12-27 14:00 周末要闻汇总再次置顶。</div><div class="d-src">来源：证监会发布 · 12-25（12-27 二次发酵）</div></div></div><div class="d-item"><div class="d-time">12-27<br>08:50</div><div><div class="d-title">中证协《传导》：国家队 ETF 持仓约 1.53 万亿元</div><div class="d-body">《平准基金与央行协同稳市机制研究》披露：截至 2025 年底，国家队 ETF 持仓合计约 1.53 万亿元、直接持股前十大合计约 3.95 万亿元、央行支持资本市场的两项创新工具总额度 8000 亿元；建议建立预期管理、平准基金入市、央行工具支持三层响应机制。</div><div class="d-src">来源：证券时报 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-25<br>18:14</div><div><div class="d-title">央行货币政策委员会四季度例会：继续实施适度宽松的货币政策</div><div class="d-body">会议于 12 月 19 日召开，12 月 25 日发布：保持流动性充裕，保持社会综合融资成本低位运行，从宏观审慎角度关注债市运行、密切关注主要投资者非理性交易行为。</div><div class="d-src">来源：中国人民银行 · 12-25 发布</div></div></div><div class="d-item"><div class="d-time">12-26<br>10:59</div><div><div class="d-title">全国工业和信息化工作会议：2027 年做好光伏、锂电池产能调控</div><div class="d-body">12 月 25—26 日在京召开：综合整治无序非理性竞争，做好光伏、锂电池等的产能调控；推进 6G、超大规模智算集群、人工智能终端消费、“人工智能 + 制造”与智能工厂梯度培育。</div><div class="d-src">来源：工信部 / 新华社 · 12-26</div></div></div><div class="d-item"><div class="d-time">12-26<br>10:13</div><div><div class="d-title">全国数据工作会议：2027 年深化数据市场，研究词元政策</div><div class="d-body">12 月 25 日召开：2027 年定为“数智驱动 数据要素价值释放提升年”；深化全国一体化数据市场建设，面向重点行业研究数据产权、收益分配、安全治理细化指引；研究出台政策促进词元生产供给。</div><div class="d-src">来源：国家数据局 · 12-25（12-26 发布）</div></div></div></div><div class="dgroup "><div class="dg-head"><div class="dg-title"><i></i>产业·公司</div><div class="dg-en">INDUSTRY</div></div><div class="d-item"><div class="d-time">12-26<br>11:53</div><div><div class="d-title">蚂蚁 Ling-3.3-flash 开源并适配平头哥，Flash 模型价格战开打</div><div class="d-body">蚂蚁百灵发布 Ling-3.3-flash：560B 总参 / 25B 激活、1M Token 上下文，输入 2.2 元、输出 8.8 元 / 百万 Token，已完成对平头哥真武 AI 芯片适配。12-27 09:11 报道腾讯、月之暗面在 Flash 模型上开打“月度战”。</div><div class="d-src">来源：科创板日报 / 东方财富 · 12-26—27</div></div></div><div class="d-item"><div class="d-time">12-26<br>13:02</div><div><div class="d-title">长鑫科技首次回购 1352.04 万股，耗资 5 亿元</div><div class="d-body">12 月 25 日盘后公告，当日通过上交所集中竞价首次回购 1352.04 万股，支付金额 5 亿元（不含费用）。存储涨价周期中，龙头用真金白银托底。</div><div class="d-src">来源：公司公告 / 7×24 · 12-26</div></div></div><div class="d-item"><div class="d-time">12-26<br>13:30</div><div><div class="d-title">星钥光子 8 英寸硅光量产线苏州通线；江城实验室先进封装主厂房封顶</div><div class="d-body">星钥光子 8 英寸硅光量产线 12 月 26 日在苏州高新区通线，一期规划年产 6 万片晶圆，从 3 月开工到通线 9 个月；12-27 12:16 江城实验室先进封装产业化基地主厂房在武汉光谷封顶，一期投资 100 亿元，计划 2027 年 9 月底前通线。</div><div class="d-src">来源：新华日报 / 7×24 · 12-26—27</div></div></div><div class="d-item"><div class="d-time">12-26<br>20:09</div><div><div class="d-title">优必选工业人形机器人累计下线 5000 台；中国人形机器人出货占全球九成以上</div><div class="d-body">优必选 Walker S3 等工业人形机器人累计下线突破 5000 台；中国电子信息产业发展研究院称 2026 年我国人形机器人出货量占全球九成以上；智元在横琴长隆部署机器人超 600 台。</div><div class="d-src">来源：公司 / 新华社 · 12-26</div></div></div><div class="d-item"><div class="d-time">12-27<br>10:57</div><div><div class="d-title">比亚迪将发布智能化成果，天神之眼 C 推送 OTA</div><div class="d-body">消息人士称比亚迪 12 月 27 日发布智能化领域重要成果，搭载天神之眼 C 的车辆已超 300 万辆，将分批次推送 OTA 升级；12-26 第 3000 座闪充高速站在吉林查干湖服务区落成，从第 1 座到第 3000 座用时 9 个月。</div><div class="d-src">来源：财联社 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-27<br>12:16</div><div><div class="d-title">恩捷/比亚迪/光伏链：储能与产能调控仍是主线</div><div class="d-body">恩捷股份称明年订单预计保持较高增长，最大增长空间或是储能，扩产非常谨慎；比亚迪第 3000 座闪充站落成；工信部会议提出光伏、锂电池产能调控；我国锂电池储能柜首次实现铁路运输（12-26 16:25）。</div><div class="d-src">来源：公司 / 7×24 · 12-26—27</div></div></div></div><div class="dgroup "><div class="dg-head"><div class="dg-title"><i></i>市场·机构</div><div class="dg-en">MARKET</div></div><div class="d-item"><div class="d-time">12-27<br>13:11</div><div><div class="d-title">银河证券：A 股跨年“躁动”概率提升，关注杠铃策略</div><div class="d-body">短期下方有政策机制托底、ETF 持续承接，指数下行空间有限；上方受制于增量资金不足、主线共识未形成与外部扰动。港股建议关注物理 AI 与机器人、AI 应用端、算力硬件。</div><div class="d-src">来源：银河证券 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-27<br>10:13</div><div><div class="d-title">中信建投：固态电池 2027H1 设备招标；化纤供需修复</div><div class="d-body">固态电池政策脉络逐步清晰，预计 2027 年上半年规模化全固态产线有望启动设备招标，下半年头部企业小批量车规交付；化纤扩产放缓、需求有韧性，盈利中枢系统性上移。</div><div class="d-src">来源：中信建投 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-26<br>14:10</div><div><div class="d-title">中信证券：AI 驱动网安扩容；餐饮迎盈利估值双修复</div><div class="d-body">AI 加速攻防迭代，催生身份管理、网络访问、应用防护、安全运营新增需求，头部平台受益；餐饮供给出清、格局改善，2027 年有望盈利与估值双修复；社保基金新规短期不改大类资产配置格局。</div><div class="d-src">来源：中信证券 · 12-26</div></div></div><div class="d-item"><div class="d-time">12-26<br>22:01</div><div><div class="d-title">推理市场爆发式增长，算力需求“换挡”</div><div class="d-body">推理需求爆发带动算力结构从训练向推理迁移；12-27 14:13 Omdia 预计明年 HBM 供应价较今年高 50%–90%，英伟达 HBM 份额明年降至 43%。12-26 15:37 本周中际旭创获 127 家机构调研，居首。</div><div class="d-src">来源：7×24 / Omdia · 12-26—27</div></div></div><div class="d-item"><div class="d-time">12-27<br>09:42</div><div><div class="d-title">量化私募“超额”褪色：中证 500 / 1000 指增分化</div><div class="d-body">截至 12 月 18 日，中证 500 指增管理人累计超额较好的在 7%—8%，部分出现 5%—7% 负超额；中证 1000 指增头部 12%—15%，部分仍为负。上半年扩张、下半年回吐，筹码结构不稳。</div><div class="d-src">来源：7×24 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-26<br>14:23</div><div><div class="d-title">A 股 2026 盘点：最牛股涨超 900%，也有人从 9 倍跌去七成</div><div class="d-body">2026 年市场以年中为界，上半年主升、下半年调整；中船特气曾 9 倍、如今跌七成；比音勒芬、吉林高速等穿越波动。仅剩几个交易日，机构调仓与排名战进入尾声。</div><div class="d-src">来源：7×24 · 12-26</div></div></div></div><div class="dgroup "><div class="dg-head"><div class="dg-title"><i></i>海外·地缘</div><div class="dg-en">GLOBAL</div></div><div class="d-item"><div class="d-time">12-26<br>18:51</div><div><div class="d-title">霍尔木兹：伊朗称 4 艘油轮触雷起火，胡塞打击沙特电站</div><div class="d-body">伊朗革命卫队称 2 艘油轮在海峡以西触雷爆炸，称其试图在美军战机护航下秘密运油；伊朗军方称当天共 4 艘油轮在海峡附近触雷起火。12-26 22:22 胡塞武装称打击沙特电站和雷达；12-27 伊拉克巴格达安保升级、中使馆发布提醒。</div><div class="d-src">来源：7×24 · 12-26—27</div></div></div><div class="d-item"><div class="d-time">12-26<br>13:06</div><div><div class="d-title">俄乌停火结束；韩国启动核潜艇；波兰称领空遭无人机侵犯</div><div class="d-body">首轮 48 小时节日停火结束，俄称对乌实施集群打击；韩国总统李在明宣布启动核动力潜艇建造程序；丹麦国防部称组建新巡逻部队加强格陵兰防务；波兰武装部队称领空遭无人机侵犯。</div><div class="d-src">来源：7×24 · 12-26—27</div></div></div><div class="d-item"><div class="d-time">12-27<br>10:29</div><div><div class="d-title">特斯拉-SpaceX 合并谈判或重启，特斯拉本周涨 9%</div><div class="d-body">未来基金管理合伙人 Gary Black 称当前转换比率约 2.5 倍，3 倍是合理水平（SpaceX 以 20% 溢价换股），预期新年前后可能看到谈判重启。15:26 再次报道。</div><div class="d-src">来源：7×24 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-26<br>13:50</div><div><div class="d-title">黄金年内跌约 16%，金饰较高点回落约 35%</div><div class="d-body">国际金价年内跌约 16%，华尔街机构看多明年新一轮上涨；深圳水贝市场称金饰价格较年内高位回落约 35%，元旦春节前婚庆、礼赠需求集中释放，岁末迎“添金热”。国内品牌足金饰品 12-26 报 1095—1098 元 / 克，单日小幅上调。</div><div class="d-src">来源：7×24 · 12-26—27</div></div></div><div class="d-item"><div class="d-time">12-27<br>11:37</div><div><div class="d-title">全球房价连跌 16 个季度，为 2008 年以来最长；AI 美元强势</div><div class="d-body">全球房价连续 16 个季度下跌，为 2008 年以来最长连续跌幅；01:20 “AI 美元”强势崛起，欧元明年或再测平价；12-26 20:34 德国工业联合会预计 2026 年德国工业产出连续第五年下降。</div><div class="d-src">来源：7×24 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-25<br>—</div><div><div class="d-title">美股圣诞休市 + 周末：A 股周一开盘只有 12 月 24 日的美股价格</div><div class="d-body">12 月 25 日美股圣诞休市，26—27 日为周末，最近一次美股收盘停留在 12 月 24 日。12-26 18:08 AI 狂飙引发离职潮，OpenAI 等三巨头至少 16 人出走；12-27 02:20 苹果携手伯克希尔成为今年 AI 交易的意外对冲标的；12-27 00:20 多家中国公司宣布抵制 Anthropic。</div><div class="d-src">来源：7×24 · 12-25—27</div></div></div></div><div class="dgroup "><div class="dg-head"><div class="dg-title"><i></i>风险·监管</div><div class="dg-en">RISK</div></div><div class="d-item"><div class="d-time">12-26<br>09:44</div><div><div class="d-title">精艺股份被证监会立案；敦煌种业收警示函</div><div class="d-body">精艺股份（002295）12 月 25 日晚公告收到证监会《立案告知书》，涉嫌信息披露违法违规，12 月 26 日 09:44 发酵；敦煌种业及董事长周彪等 3 人收到甘肃证监局警示函（09:52）。</div><div class="d-src">来源：公司公告 / 7×24 · 12-26</div></div></div><div class="d-item"><div class="d-time">12-26<br>10:46</div><div><div class="d-title">ST 如意控股股东被申请破产；*ST 航图年内跌超 98%</div><div class="d-body">ST 如意（002193）控股股东被申请破产；*ST 航图（688066）连续 3 个交易日收盘价低于 1 元、市值低于 3 亿元，年内跌幅超 98%，实控人已被立案。</div><div class="d-src">来源：公司公告 / 7×24 · 12-26</div></div></div><div class="d-item"><div class="d-time">12-27<br>15:32</div><div><div class="d-title">荣盛发展、*ST 发展、*ST 利源、*ST 动力密集提示面值退市风险</div><div class="d-body">荣盛发展（002146）连续 14 个交易日收盘低于 1 元，存在面值退市风险；*ST 发展（000838）第四次风险提示，控股股东部分股份司法拍卖流拍；*ST 利源、*ST 动力分别发布第六次、第三次面值退市风险提示。</div><div class="d-src">来源：公司公告 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-27<br>16:12</div><div><div class="d-title">通灵股份、中公教育发布股票交易异常波动公告</div><div class="d-body">通灵股份（301168）周五 −13.44% 后披露股价异动公告；中公教育（002607）周五 −9.73% 后披露交易异常波动公告；广东鸿图（002101）周五涨停后披露董事会决议与财务总监代行人员变更。</div><div class="d-src">来源：公司公告 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-27<br>11:52</div><div><div class="d-title">法国雷诺因起火风险要求逾千辆电动车停驶；勒索病毒高发</div><div class="d-body">雷诺因起火风险要求逾千辆电动汽车停驶；多所高校发布勒索病毒紧急通知，称当前勒索病毒与 AI 攻击叠加，形势严峻（详见重点线索 03）。</div><div class="d-src">来源：7×24 · 12-27</div></div></div><div class="d-item"><div class="d-time">12-26<br>09:08</div><div><div class="d-title">多国政府网站被入侵，上百万人信息或泄露</div><div class="d-body">日本、韩国政府网站遭入侵；日本政务平台约 30 万人信息或外泄；意大利支付机构证实交易数据被盗，涉及 CVV 安全码；罗杰斯公司、Coinbase、韩国延世大学等相继披露网络安全事件。</div><div class="d-src">来源：7×24 · 12-26—27</div></div></div></div></div>
 </div>
 <div id="announcements">
-  <div class="sub-head"><span class="sn">02.4</span><h3>周日晚间公告：15:30–16:12，109 条集中落地</h3><p>东方财富公告接口按披露时间过滤；公告日期均标注 12 月 28 日。以下为与股价关联度较高的节选，价格为 12-25 收盘。</p></div>
+  <div class="sub-head"><span class="sn">05</span><h3>周日晚间公告：15:30–16:12，109 条集中落地</h3><p>东方财富公告接口按披露时间过滤；公告日期均标注 12 月 28 日。以下为与股价关联度较高的节选，价格为 12-25 收盘。</p></div>
   <div class="tscroll"><table>
     <thead><tr><th>公司 / 代码</th><th>公告要点</th><th>类型</th><th class="num">12-25 收盘</th><th class="num">涨跌</th></tr></thead>
     <tbody><tr><td class="nm"><b>视涯科技</b><span>688781</span></td><td>实际控制人、董事长顾铁提议回购 1–2 亿元，用于员工持股/股权激励</td><td><span class="heat low">回购</span></td><td class="num">33.25</td><td class="num"><span class="down mono">−16.92%</span></td></tr><tr><td class="nm"><b>兴发集团</b><span>600141</span></td><td>持股 5% 以上股东浙江金帆达拟增持 2–3.5 亿元（含专项贷款）</td><td><span class="heat low">增持</span></td><td class="num">20.37</td><td class="num"><span class="down mono">−1.21%</span></td></tr><tr><td class="nm"><b>平高电气</b><span>600312</span></td><td>中标国家电网 2026 年输变电项目合计约 9.84 亿元，占 2025 年营收 7.86%</td><td><span class="heat low">中标</span></td><td class="num">23.81</td><td class="num"><span class="down mono">−0.17%</span></td></tr><tr><td class="nm"><b>中国化学</b><span>601117</span></td><td>2026 年 1—11 月签订合同 4963 个，金额合计 3741.52 亿元</td><td><span class="heat low">经营</span></td><td class="num">7.29</td><td class="num"><span class="down mono">−0.55%</span></td></tr><tr><td class="nm"><b>ST棕榈</b><span>002431</span></td><td>中豫产投拟以 1.30 元/股部分要约收购 5% 股份，总额不超 1.17 亿元</td><td><span class="heat low">要约收购</span></td><td class="num">1.04</td><td class="num"><span class="up mono">+4.00%</span></td></tr><tr><td class="nm"><b>荣丰控股</b><span>000668</span></td><td>收到广州昕图企业发展有限公司要约收购报告书</td><td><span class="heat low">要约收购</span></td><td class="num">14.51</td><td class="num"><span class="down mono">−3.59%</span></td></tr><tr><td class="nm"><b>*ST西旅</b><span>000610</span></td><td>重整计划资本公积金转增股本（每 10 股转增 14.6 股）实施完成，12-28 复牌</td><td><span class="heat low">复牌</span></td><td class="num">停牌</td><td class="num"><span class="flat mono">—</span></td></tr><tr><td class="nm"><b>好上好</b><span>001298</span></td><td>向特定对象发行 1193.88 万股（13.09 元/股），12-29 上市</td><td><span class="heat low">定增</span></td><td class="num">14.28</td><td class="num"><span class="down mono">−4.23%</span></td></tr></tbody>
@@ -588,20 +620,45 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
   <div class="sec-note" style="margin-top:8px">其余集中披露：*ST 冀凯 13 条（董事会换届、独董候选人、制度修订）；和远气体 10 条（定增股份上市、收购报告书）；迪安诊断 6 条（拟更名为“迪安健康”、章程与议事规则）；好上好 5 条（定增 1193.88 万股、12-29 上市）；荣丰控股 5 条（广州昕图要约收购报告书）；海思科 4 条（拟不超 11 亿元购上海房产用于创新药研发）；金时科技 4 条（房屋租赁、担保、内审负责人离职）；*ST 西旅 3 条（重整转增实施完成、12-28 复牌）。</div>
 </div>
 <div id="priced">
-  <div class="sub-head"><span class="sn">02.5</span><h3>已定价线索：五件“大家都知道”的事，别在周一追高</h3><p>判定标准：事件在 12-25 盘后或 12-26 早间已公开，且相关板块周五已有价格反应。</p></div>
+  <div class="sub-head"><span class="sn">06</span><h3>已定价线索：五件“大家都知道”的事，别在周一追高</h3><p>判定标准：事件在 12-25 盘后或 12-26 早间已公开，且相关板块周五已有价格反应。</p></div>
   <div class="priced-grid"><div class="pcard"><div class="pcard-top"><span class="pn">01</span><span class="pw">12-25 发布 · 12-27 重提</span></div><h4>稳市与增量政策：周末二次发酵，周五已用上涨投票</h4><p>证监会主席吴清带队分别与央行、国资委、金融监管总局交流，提出“实施好存量政策，谋划出台更多增量政策”，加力发挥“国家队”稳市作用、优化中央汇金类“平准基金”功能、完善保险资金和年金入市政策。12-27 08:50 中证协《传导》披露国家队 ETF 持仓约 1.53 万亿元、直接持股前十大 3.95 万亿元、央行两项工具额度 8000 亿元，建议建立“预期管理—平准基金入市—央行工具支持”三层响应。</p><p class="why"><b>为何已定价：</b>12-25 盘后已发布；周五券商、保险、银行普涨（中信证券 +1.16%、中国平安 +1.16%、招商银行 +0.66%）。</p><p class="left"><b>残余影响：</b>方向仍是托底而非拉升，缺少新的增量数字；关注后续政策落地，不宜追高。</p><div class="pstk"><span class="smini">中信证券 <span class="up">+1.16%</span></span><span class="smini">中国平安 <span class="up">+1.16%</span></span><span class="smini">招商银行 <span class="up">+0.66%</span></span><span class="smini">东方财富 <span class="up">+0.78%</span></span></div></div><div class="pcard"><div class="pcard-top"><span class="pn">02</span><span class="pw">12-25 通知 · 12-29 生效</span></div><h4>五大期货交易所降本：手续费归零、国债折扣升至 90%</h4><p>上期所及上期能源、郑商所、大商所、中金所、广期所同步通知：自 12 月 29 日起，标准仓单和国债充抵保证金手续费调整为 0；同日结算时起国债折扣比率由 80% 升至 90%，标准仓单维持 80%。按三季度末 1104.62 亿元担保品余额测算，理论释放约 110 亿元保证金空间。</p><p class="why"><b>为何已定价：</b>12-25 已发布，周五期货概念、券商未明显异动（永安期货 +0.77%、南华期货 +0.34%）；属期货市场制度降本，对 A 股直接弹性有限。</p><p class="left"><b>残余影响：</b>利好期货公司、套保产业客户与国债期货流动性，属低弹性、慢变量。</p><div class="pstk"><span class="smini">永安期货 <span class="up">+0.77%</span></span><span class="smini">南华期货 <span class="up">+0.34%</span></span></div></div><div class="pcard"><div class="pcard-top"><span class="pn">03</span><span class="pw">12-25~26 会议 · 12-26 报道</span></div><h4>光伏 / 锂电产能调控：政策底已知，等执行细则</h4><p>全国工业和信息化工作会议提出 2027 年“综合整治无序非理性竞争，做好光伏、锂电池等的产能调控”，同时推进 6G、超大规模智算集群、人工智能终端消费与“人工智能 + 制造”。</p><p class="why"><b>为何已定价：</b>12-26 上午已广泛传播；周五光伏、锂电走弱（隆基 −2.17%、通威 −1.65%、宁德时代持平），市场把它当“政策底”而非“涨价催化”。</p><p class="left"><b>残余影响：</b>产能调控细则、配额与价格止跌信号才是下一催化；短线弹性有限。</p><div class="pstk"><span class="smini">隆基绿能 <span class="down">−2.17%</span></span><span class="smini">宁德时代 <span class="flat">0.00%</span></span></div></div><div class="pcard"><div class="pcard-top"><span class="pn">04</span><span class="pw">12-26 17:50 · 12-27 12:43</span></div><h4>茅台 2027 代售制：佣金最高 8%，渠道利润再分配</h4><p>2027 年贵州茅台酒全国渠道商会明确代售制“赛马”机制：渠道商佣金最高提至 8%，按超额累进分档。段永平评论称机制“可能有 bug”，5%–8% 差别不大。</p><p class="why"><b>为何已定价：</b>12-26 傍晚已发酵；周五茅台 +0.31%，白酒板块缺乏整体催化。</p><p class="left"><b>残余影响：</b>对茅台报表影响有限，更多是渠道利润再分配；观察 2027 年配额与批价。</p><div class="pstk"><span class="smini">贵州茅台 <span class="up">+0.31%</span></span></div></div><div class="pcard"><div class="pcard-top"><span class="pn">05</span><span class="pw">12-25 外交部 · 12-27 周末汇总</span></div><h4>美国芯片法案：签署时点才是新变量</h4><p>外交部回应特朗普称将签署芯片出口管制法案：有关法案严重冲击全球半导体产供链稳定，中方敦促美方不得推动落地，否则“必将坚决反制”。12-27 周末要闻汇总再次置顶。</p><p class="why"><b>为何已定价：</b>12-25 记者会已公开；周五半导体、算力硬件走弱（兆易 −3.18%、中际旭创 −4.20%），属已知尾部风险。</p><p class="left"><b>残余影响：</b>若真签署，关注国产替代、半导体设备与稀土反制；周一未必有新催化。</p><div class="pstk"><span class="smini">兆易创新 <span class="down">−3.18%</span></span><span class="smini">中际旭创 <span class="down">−4.20%</span></span></div></div></div>
 </div>
 <div id="downside">
-  <div class="sub-head"><span class="sn">02.6</span><h3>向下异动股：公告与监管风险清单</h3><p>筛选标准：窗口内出现立案、警示函、破产、面值退市、交易异动或重大风险提示；价格为 12-25 收盘，不代表周一开盘价。</p></div>
+  <div class="sub-head"><span class="sn">07</span><h3>异动股：向上与向下双向清单</h3><p>筛选标准：向上为窗口内出现明确利好催化或周五已现显著上涨的个股，向下为出现立案、警示函、破产、面值退市、交易异动或重大风险提示的个股；价格为 12-25 收盘，不代表周一开盘价。</p></div>
+  <div class="mover-group"><div class="mover-bar up-bar"><span>▲ 向上异动</span><em>周五已现上涨 / 窗口利好待发酵</em></div>
+  <div class="tscroll"><table>
+    <thead><tr><th>公司 / 代码</th><th class="num">12-25 收盘</th><th class="num">涨跌</th><th>触发事件</th><th>状态 / 风险</th><th>类型</th></tr></thead>
+    <tbody>
+    <tr><td class="nm"><b>格尔软件</b><span>603232</span></td><td class="num">24.62</td><td class="num"><span class="up mono">+10.01%</span></td><td>中信证券 12-26 14:10 研报：AI 驱动网安扩容；勒索病毒与 AI 攻击叠加（12-27 13:49 高校紧急通知）</td><td><span class="heat done">已部分定价 · 追高分歧</span></td><td><span class="heat bull">网安涨停</span></td></tr>
+    <tr><td class="nm"><b>天融信</b><span>002212</span></td><td class="num">8.47</td><td class="num"><span class="up mono">+10.00%</span></td><td>同上：网安头部平台受益 AI 攻防与自动化处置需求</td><td><span class="heat done">已部分定价 · 分歧</span></td><td><span class="heat bull">网安涨停</span></td></tr>
+    <tr><td class="nm"><b>恒宝股份</b><span>002104</span></td><td class="num">13.43</td><td class="num"><span class="up mono">+9.99%</span></td><td>同上：身份管理与网络访问需求扩容</td><td><span class="heat done">已部分定价 · 分歧</span></td><td><span class="heat bull">网安涨停</span></td></tr>
+    <tr><td class="nm"><b>启明星辰</b><span>002439</span></td><td class="num">17.41</td><td class="num"><span class="up mono">+9.98%</span></td><td>同上：安全产品矩阵与模型合作能力受关注</td><td><span class="heat done">已部分定价 · 分歧</span></td><td><span class="heat bull">网安涨停</span></td></tr>
+    <tr><td class="nm"><b>安恒信息</b><span>688023</span></td><td class="num">59.37</td><td class="num"><span class="up mono">+5.08%</span></td><td>同上：AI 安全运营与持续防护主线跟涨</td><td><span class="heat done">已部分定价</span></td><td><span class="heat mid">网安跟涨</span></td></tr>
+    <tr><td class="nm"><b>奇安信</b><span>688561</span></td><td class="num">31.29</td><td class="num"><span class="up mono">+4.96%</span></td><td>同上：头部安全平台核心受益</td><td><span class="heat done">已部分定价</span></td><td><span class="heat mid">网安跟涨</span></td></tr>
+    <tr><td class="nm"><b>中国海油</b><span>600938</span></td><td class="num">30.83</td><td class="num"><span class="up mono">+1.31%</span></td><td>霍尔木兹海峡地缘风险升温（地缘·能源簇 55 条），油价中枢受支撑</td><td><span class="heat mid">部分定价 · 事件驱动</span></td><td><span class="heat mid">油气</span></td></tr>
+    <tr><td class="nm"><b>中国石油</b><span>601857</span></td><td class="num">12.66</td><td class="num"><span class="up mono">+1.20%</span></td><td>同上：油气链周五同步走强</td><td><span class="heat mid">部分定价 · 事件驱动</span></td><td><span class="heat mid">油气</span></td></tr>
+    <tr><td class="nm"><b>陕西煤业</b><span>601225</span></td><td class="num">28.92</td><td class="num"><span class="up mono">+0.84%</span></td><td>截至 12-23 秦皇岛 5500 大卡动力煤 1099 元/吨，较年初涨 61.14% 创三年新高</td><td><span class="heat mid">部分定价 · 寒潮驱动难持久</span></td><td><span class="heat mid">煤炭</span></td></tr>
+    <tr><td class="nm"><b>中信证券</b><span>600030</span></td><td class="num">25.38</td><td class="num"><span class="up mono">+1.16%</span></td><td>证监会 12-25 稳市表态、12-27 中证协披露国家队持仓，增量政策预期</td><td><span class="heat done">已定价 · 托底非拉升</span></td><td><span class="heat done">券商</span></td></tr>
+    <tr><td class="nm"><b>ST棕榈</b><span>002431</span></td><td class="num">1.04</td><td class="num"><span class="up mono">+4.00%</span></td><td>12-27 15:32 披露要约收购报告书摘要</td><td><span class="heat high">未定价 · 低价股波动大</span></td><td><span class="heat bull">要约收购</span></td></tr>
+    <tr><td class="nm"><b>平高电气</b><span>600312</span></td><td class="num">23.81</td><td class="num"><span class="down mono">−0.17%</span></td><td>12-27 15:30 发布中标公告</td><td><span class="heat high">未定价 · 关注订单金额</span></td><td><span class="heat mid">中标</span></td></tr>
+    <tr><td class="nm"><b>长高电气</b><span>002452</span></td><td class="num">11.25</td><td class="num"><span class="down mono">−0.44%</span></td><td>12-27 16:11 全资子公司在国家电网中标</td><td><span class="heat high">未定价 · 关注中标规模</span></td><td><span class="heat mid">中标</span></td></tr>
+    <tr><td class="nm"><b>兴发集团</b><span>600141</span></td><td class="num">20.37</td><td class="num"><span class="down mono">−1.21%</span></td><td>12-27 15:54 持股 5% 以上股东以专项贷款及自有资金增持计划</td><td><span class="heat high">未定价 · 增持待落地</span></td><td><span class="heat mid">增持</span></td></tr>
+    <tr><td class="nm"><b>视涯科技</b><span>688781</span></td><td class="num">33.25</td><td class="num"><span class="down mono">−16.92%</span></td><td>12-27 15:30 实控人、董事长提议回购公司股份</td><td><span class="heat high">未定价 · 超跌回购对冲，波动大</span></td><td><span class="heat mid">回购</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll-hint">左右滑动查看完整表格</div>
+  </div>
+  <div class="mover-group"><div class="mover-bar down-bar"><span>▼ 向下异动</span><em>公告与监管风险清单</em></div>
   <div class="tscroll"><table>
     <thead><tr><th>公司 / 代码</th><th class="num">12-25 收盘</th><th class="num">涨跌</th><th>触发事件</th><th>风险</th><th>类型</th></tr></thead>
     <tbody><tr><td class="nm"><b>精艺股份</b><span>002295</span></td><td class="num">6.55</td><td class="num"><span class="down mono">−5.07%</span></td><td>12-25 晚公告证监会立案（涉嫌信披违法违规），12-26 09:44 发酵</td><td><span class="heat bear">公告后首个交易日，补跌风险</span></td><td><span class="heat low">立案调查</span></td></tr><tr><td class="nm"><b>荣盛发展</b><span>002146</span></td><td class="num">0.41</td><td class="num"><span class="down mono">−8.89%</span></td><td>连续 14 个交易日收盘低于 1 元；12-14 至 12-25 跌幅偏离值累计超 50%，触发严重异常波动</td><td><span class="heat bear">面值退市风险（第六次提示）</span></td><td><span class="heat low">面值退市</span></td></tr><tr><td class="nm"><b>*ST航图</b><span>688066</span></td><td class="num">0.56</td><td class="num"><span class="down mono">−20.00%</span></td><td>连续 3 个交易日收盘低于 1 元、市值低于 3 亿元；年内跌超 98%，实控人已被立案</td><td><span class="heat bear">退市边缘，流动性风险</span></td><td><span class="heat low">退市风险</span></td></tr><tr><td class="nm"><b>ST如意</b><span>002193</span></td><td class="num">2.83</td><td class="num"><span class="up mono">+10.12%</span></td><td>控股股东被申请破产（12-26 10:46）</td><td><span class="heat bear">周五涨停后消息落地，周一波动放大</span></td><td><span class="heat low">破产风险</span></td></tr><tr><td class="nm"><b>通灵股份</b><span>301168</span></td><td class="num">31.16</td><td class="num"><span class="down mono">−13.44%</span></td><td>12-27 16:12 发布股价异动公告；周五单日 −13.44%</td><td><span class="heat bear">连续大跌后的异动核查</span></td><td><span class="heat low">交易异动</span></td></tr><tr><td class="nm"><b>*ST发展</b><span>000838</span></td><td class="num">0.32</td><td class="num"><span class="down mono">−8.57%</span></td><td>面值退市第四次风险提示；控股股东部分股份司法拍卖流拍</td><td><span class="heat bear">0.32 元，面值退市边缘</span></td><td><span class="heat low">面值退市</span></td></tr><tr><td class="nm"><b>中公教育</b><span>002607</span></td><td class="num">1.02</td><td class="num"><span class="down mono">−9.73%</span></td><td>12-27 15:32 股票交易异常波动公告；周五 −9.73%</td><td><span class="heat bear">1.02 元低价股，基本面偏弱</span></td><td><span class="heat low">交易异动</span></td></tr><tr><td class="nm"><b>敦煌种业</b><span>600354</span></td><td class="num">6.70</td><td class="num"><span class="down mono">−4.01%</span></td><td>公司及董事长周彪等 3 人收到甘肃证监局警示函（12-26 09:52）</td><td><span class="heat bear">监管处罚后的情绪冲击</span></td><td><span class="heat low">监管处罚</span></td></tr></tbody>
   </table></div>
   <div class="scroll-hint">左右滑动查看完整表格</div>
   <div class="sec-note" style="margin-top:8px">另有 *ST 利源（002501，0.77 元，−10.47%）、*ST 动力（300152，0.88 元，−7.37%）发布面值退市风险提示；*ST 步森（002569）披露重大诉讼进展；*ST 冀凯（002691）连发 13 条公告，治理结构大幅调整。</div>
+  </div>
 </div>
 <div id="matrix">
-  <div class="sub-head"><span class="sn">02.7</span><h3>板块关注度矩阵：消息热度 × 周五定价 × 周一关注</h3><p>“窗口热度”来自 308 条快讯的关键词密度与事件强度；“周五表现”为 12-25 收盘（新浪行情）或前日简报口径；矩阵是编辑判断，不是买卖建议。</p></div>
+  <div class="sub-head"><span class="sn">08</span><h3>板块关注度矩阵：消息热度 × 周五定价 × 周一关注</h3><p>“窗口热度”来自 308 条快讯的关键词密度与事件强度；“周五表现”为 12-25 收盘（新浪行情）或前日简报口径；矩阵是编辑判断，不是买卖建议。</p></div>
   <div class="tscroll"><table>
     <thead><tr><th>板块 / 主题</th><th>窗口热度</th><th>消息面依据</th><th>12-25 表现</th><th>定价状态</th><th>周一关注</th></tr></thead>
     <tbody><tr><td><b>存储 / HBM / 封测</b></td><td><span class="heat high">高</span></td><td>半导体簇 21 条 + AI 42 条</td><td>普跌 1.2%–5.5%</td><td><span class="heat mid">部分定价</span></td><td>高 · 偏多</td></tr><tr><td><b>光纤 / 光通信 / 硅光</b></td><td><span class="heat high">高</span></td><td>利润数据 + 硅光通线</td><td>跌 3.4%–4.7%</td><td><span class="heat high">未定价</span></td><td>高 · 偏多</td></tr><tr><td><b>网络安全 / 数据安全</b></td><td><span class="heat high">中高</span></td><td>网安簇 10 条 + 中信证券研报</td><td>涨停潮 +5%–+10%</td><td><span class="heat done">已部分定价</span></td><td>高 · 分歧</td></tr><tr><td><b>油气 / 油运 / 煤炭</b></td><td><span class="heat high">中高</span></td><td>地缘簇 55 条 + 煤价 1099</td><td>油气 +1.2%–1.3%；油运 −0.4%–−0.6%</td><td><span class="heat mid">部分定价</span></td><td>高 · 偏多</td></tr><tr><td><b>有色 / 煤炭（利润线）</b></td><td><span class="heat mid">中高</span></td><td>有色 +62.4%、煤炭 +61.0%</td><td>有色小跌、煤炭小涨</td><td><span class="heat mid">部分定价</span></td><td>中高 · 偏多</td></tr><tr><td><b>商业航天 / 卫星互联网</b></td><td><span class="heat mid">中</span></td><td>72 星组网 + 遥感发射</td><td>跌 1.3%–4.2%</td><td><span class="heat high">未定价</span></td><td>中高 · 事件</td></tr><tr><td><b>人形机器人 / 具身智能</b></td><td><span class="heat mid">中</span></td><td>5000 台下线 + 九成份额</td><td>分化，拓普 −4.87%</td><td><span class="heat mid">部分定价</span></td><td>中 · 超跌反弹</td></tr><tr><td><b>券商 / 保险 / 期货</b></td><td><span class="heat done">中</span></td><td>政策簇 54 条 + 期货降本</td><td>券商保险 +0.7%–1.2%</td><td><span class="heat done">已定价</span></td><td>中 · 托底</td></tr><tr><td><b>光伏 / 锂电 / 储能</b></td><td><span class="heat low">中低</span></td><td>新能源簇 19 条 + 产能调控</td><td>跌 1.7%–2.3%，宁德持平</td><td><span class="heat done">已定价</span></td><td>低 · 等细则</td></tr><tr><td><b>汽车 / 零部件</b></td><td><span class="heat bear">中</span></td><td>汽车利润 −28.5%</td><td>比亚迪 +0.62%</td><td><span class="heat high">利空未定价</span></td><td>中 · 偏空</td></tr><tr><td><b>白酒 / 消费 / 医药</b></td><td><span class="heat low">中低</span></td><td>消费簇 41 条 + 茅台代售制</td><td>茅台 +0.31%</td><td><span class="heat done">已定价</span></td><td>低 · 缺催化</td></tr></tbody>
@@ -609,7 +666,7 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
   <div class="scroll-hint">左右滑动查看完整表格</div>
 </div>
 <div id="schedule">
-  <div class="sub-head"><span class="sn">02.8</span><h3>次日日程：12 月 28 日（周一）及节前关键节点</h3><p>仅列与交易、公告、政策发布会相关的公开安排；时间为北京时间。</p></div>
+  <div class="sub-head"><span class="sn">09</span><h3>次日日程：12 月 28 日（周一）及节前关键节点</h3><p>仅列与交易、公告、政策发布会相关的公开安排；时间为北京时间。</p></div>
   <div class="tl">
     <div class="tl-item"><div class="tl-when"><b>12-28</b>09:30</div><div class="tl-body">A 股开盘；港股在圣诞休市后恢复交易，沪深港通北向交易同步恢复。<span class="imp">情绪</span></div></div>
     <div class="tl-item"><div class="tl-when"><b>12-28</b>10:00</div><div class="tl-body">生态环境部例行新闻发布会，主题为“深入打好净土保卫战，加快推进美丽乡村建设”。<span class="imp">环保</span></div></div>
@@ -681,6 +738,26 @@ h1 em{color:var(--gold);background:linear-gradient(180deg,transparent 66%,rgba(2
     tick();
     window.setInterval(tick,1000);
   }
+  var navLinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var targets=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function setActive(id){
+    navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+  }
+  navLinks.forEach(function(a){
+    a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});
+  });
+  function onScrollNav(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var cur=targets[0]?targets[0].id:'';
+    targets.forEach(function(el){
+      if(!el)return;
+      var top=el.getBoundingClientRect().top+y;
+      if(top<=y+140)cur=el.id;
+    });
+    setActive(cur);
+  }
+  window.addEventListener('scroll',onScrollNav,{passive:true});
+  onScrollNav();
 })();
 </script>
 <script src="../assets/calendar.js" defer></script>
