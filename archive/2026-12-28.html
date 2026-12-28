@@ -71,12 +71,22 @@ h1{font-size:clamp(26px,3.4vw,44px);line-height:1.28;letter-spacing:-.01em;margi
 .sec-note{font-size:12px;color:var(--dim)}
 .lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .lead-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.lead-card:nth-child(1),.lead-card:nth-child(2){border-color:rgba(232,181,95,.34);box-shadow:0 0 0 1px rgba(232,181,95,.08) inset}
+.lead-card.side-up{border-top:3px solid var(--red)}
+.lead-card.side-down{border-top:3px solid var(--green)}
 .lead-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lead-no{font-size:12px;color:var(--gold);border:1px solid rgba(232,181,95,.4);border-radius:6px;padding:1px 7px}
+.lead-card.side-down .lead-no{color:var(--green);border-color:rgba(39,203,144,.4)}
 .lead-tag{font-size:11px;color:var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:999px}
+.lead-card.side-down .lead-tag{color:var(--green);background:var(--green-soft)}
 .lead-dir{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
 .lead-dir.up{background:var(--red-soft);border-color:rgba(255,100,114,.26)}
+.lead-dir.down{background:var(--green-soft);border-color:rgba(39,203,144,.3)}
+.lead-group-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;margin:2px 0 12px;flex-wrap:wrap}
+.lead-group-title i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.lead-group-title.up{color:var(--red)} .lead-group-title.up i{background:var(--red)}
+.lead-group-title.down{color:var(--green)} .lead-group-title.down i{background:var(--green)}
+.lead-group-title small{font-weight:400;color:var(--muted);font-size:12px}
+.secondary-note{margin-top:14px;background:var(--panel-3);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:12.5px;color:var(--text-2);overflow-wrap:anywhere}
 .stars{margin-left:auto;color:var(--gold);letter-spacing:.06em;font-size:13px;white-space:nowrap}
 .lead-card h3{font-size:17px;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
 .lead-body{display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--text-2)}
@@ -196,14 +206,15 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
     <div class="kpi"><div class="kpi-l">昨日盘面（12-27）</div><div class="kpi-v">休市</div><div class="kpi-s">周日非交易时段，指标留“—”</div></div>
     <div class="kpi"><div class="kpi-l">窗口快讯</div><div class="kpi-v">350 <small>条</small></div><div class="kpi-s">07时53条、08时55条为发布高峰</div></div>
     <div class="kpi"><div class="kpi-l">窗口公告（接口口径）</div><div class="kpi-v">146 <small>条</small></div><div class="kpi-s">12-27 144条 / 12-28 2条；休市口径 0 条</div></div>
-    <div class="kpi"><div class="kpi-l">重点异动线索</div><div class="kpi-v">6 <small>条</small></div><div class="kpi-s">政策控产能 · 稳市 · 智驾 · 算力 · 网安 · 电网</div></div>
+    <div class="kpi"><div class="kpi-l">重点异动线索</div><div class="kpi-v">6 <small>条</small></div><div class="kpi-s">向上 4 · 向下 2（红涨绿跌双向监测）</div></div>
   </div>
 </header>
 
 <main class="wrap">
 <section class="sec" id="leads">
-  <div class="sec-head"><h2><span>00</span>重点标记 · 最可能引发异动的 6 条线索</h2><div class="sec-note">按事件强度与传导确定性排序，个股为 12-25 收盘核对值</div></div>
-  <div class="lead-grid"><article class="lead-card">
+  <div class="sec-head"><h2><span>00</span>重点标记 · 双向异动 6 条线索</h2><div class="sec-note">向上 4 条 / 向下 2 条 · 同组按强度排序 · 个股为 12-25 收盘核对值</div></div>
+  <div class="lead-group-title up"><i></i>向上异动线索<small>政策与产业催化，按红涨方向标注</small></div>
+  <div class="lead-grid"><article class="lead-card side-up">
   <div class="lead-top">
     <span class="lead-no mono">01</span>
     <span class="lead-tag">供给收缩 · 弹性最高</span>
@@ -220,7 +231,7 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
     <div class="stock-lab">相关个股 <small>（2026-12-25 收盘 / 涨跌幅，非昨日）</small></div>
     <div class="chips"><span class="chip"><b>通威股份</b> <span class="mono">600438</span> <span class="mono">¥11.35</span> <span class="mono down">-1.65%</span></span><span class="chip"><b>大全能源</b> <span class="mono">688303</span> <span class="mono">¥17.30</span> <span class="mono down">-0.06%</span></span><span class="chip"><b>福莱特</b> <span class="mono">601865</span> <span class="mono">¥7.81</span> <span class="mono down">-1.39%</span></span><span class="chip"><b>隆基绿能</b> <span class="mono">601012</span> <span class="mono">¥9.93</span> <span class="mono down">-2.17%</span></span><span class="chip"><b>宁德时代</b> <span class="mono">300750</span> <span class="mono">¥206.40</span> <span class="mono flat">-0.00%</span></span></div>
   </div>
-</article><article class="lead-card">
+</article><article class="lead-card side-up">
   <div class="lead-top">
     <span class="lead-no mono">02</span>
     <span class="lead-tag">增量政策 · 稳市组合</span>
@@ -237,7 +248,7 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
     <div class="stock-lab">相关个股 <small>（2026-12-25 收盘 / 涨跌幅，非昨日）</small></div>
     <div class="chips"><span class="chip"><b>中信证券</b> <span class="mono">600030</span> <span class="mono">¥25.38</span> <span class="mono up">+1.16%</span></span><span class="chip"><b>东方财富</b> <span class="mono">300059</span> <span class="mono">¥17.98</span> <span class="mono up">+0.78%</span></span><span class="chip"><b>工商银行</b> <span class="mono">601398</span> <span class="mono">¥8.96</span> <span class="mono up">+1.47%</span></span><span class="chip"><b>长江电力</b> <span class="mono">600900</span> <span class="mono">¥30.91</span> <span class="mono down">-0.03%</span></span><span class="chip"><b>沪深300ETF华泰柏瑞</b> <span class="mono">510300</span> <span class="mono">¥3.98</span> <span class="mono down">-0.70%</span></span></div>
   </div>
-</article><article class="lead-card">
+</article><article class="lead-card side-up">
   <div class="lead-top">
     <span class="lead-no mono">03</span>
     <span class="lead-tag">产业催化 · 智驾升级</span>
@@ -254,7 +265,7 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
     <div class="stock-lab">相关个股 <small>（2026-12-25 收盘 / 涨跌幅，非昨日）</small></div>
     <div class="chips"><span class="chip"><b>比亚迪</b> <span class="mono">002594</span> <span class="mono">¥74.70</span> <span class="mono up">+0.62%</span></span><span class="chip"><b>德赛西威</b> <span class="mono">002920</span> <span class="mono">¥78.21</span> <span class="mono down">-1.73%</span></span><span class="chip"><b>均胜电子</b> <span class="mono">600699</span> <span class="mono">¥19.43</span> <span class="mono down">-6.23%</span></span><span class="chip"><b>经纬恒润-W</b> <span class="mono">688326</span> <span class="mono">¥48.93</span> <span class="mono down">-5.99%</span></span><span class="chip"><b>四维图新</b> <span class="mono">002405</span> <span class="mono">¥5.35</span> <span class="mono down">-2.73%</span></span></div>
   </div>
-</article><article class="lead-card">
+</article><article class="lead-card side-up">
   <div class="lead-top">
     <span class="lead-no mono">04</span>
     <span class="lead-tag">外部博弈 · 自主可控</span>
@@ -271,41 +282,44 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
     <div class="stock-lab">相关个股 <small>（2026-12-25 收盘 / 涨跌幅，非昨日）</small></div>
     <div class="chips"><span class="chip"><b>海光信息</b> <span class="mono">688041</span> <span class="mono">¥181.00</span> <span class="mono down">-1.00%</span></span><span class="chip"><b>寒武纪</b> <span class="mono">688256</span> <span class="mono">¥854.00</span> <span class="mono down">-3.92%</span></span><span class="chip"><b>中科曙光</b> <span class="mono">603019</span> <span class="mono">¥76.90</span> <span class="mono down">-1.67%</span></span><span class="chip"><b>中际旭创</b> <span class="mono">300308</span> <span class="mono">¥361.74</span> <span class="mono down">-4.20%</span></span><span class="chip"><b>中国移动</b> <span class="mono">600941</span> <span class="mono">¥104.65</span> <span class="mono up">+0.36%</span></span><span class="chip"><b>亨通光电</b> <span class="mono">600487</span> <span class="mono">¥33.39</span> <span class="mono down">-4.24%</span></span></div>
   </div>
-</article><article class="lead-card">
+</article></div>
+  <div class="lead-group-title down" style="margin-top:22px"><i></i>向下异动线索<small>退市、立案与解禁压力，按绿跌方向标注</small></div>
+  <div class="lead-grid"><article class="lead-card side-down">
   <div class="lead-top">
     <span class="lead-no mono">05</span>
-    <span class="lead-tag">安全事件 · 需求陡升</span>
-    <span class="lead-dir up">偏多 · 网络安全（高位）</span>
+    <span class="lead-tag">向下异动 · 退市与立案</span>
+    <span class="lead-dir down">偏空 · 低价股/ST/信披风险</span>
     <span class="stars" aria-label="强度 4 星">★★★★☆</span>
   </div>
-  <h3>AI黑客攻击席卷支付机构与全球政企，网安投入有望上台阶</h3>
+  <h3>面值退市与立案监管风险集中爆发，多只低价股连续跌停</h3>
   <div class="lead-body">
-    <p><span class="k k-ev">事件</span>窗口内披露AI黑客绕开银行防火墙攻击超50家支付机构，沃达丰、Mistral、韩国海关、日本数字厅等相继遭入侵，2026年AI网络攻击近千起、2027年全球网安支出预计860亿美元。</p>
-    <p><span class="k k-lg">传导逻辑</span>攻击面从传统IT扩展到银企直联、支付与AI工作空间，倒逼身份认证、数据防泄漏与威胁检测预算前置，订单与政策合规需求同步抬升。</p>
-    <p><span class="k k-rk">风险</span>该主线已在12月25日大幅定价（启明星辰+9.98%、电科网安+5.16%、奇安信-U+4.96%、深信服+4.96%），追高风险显著，需防利好兑现后回撤。</p>
+    <p><span class="k k-ev">事件</span>中公教育12月23—25日三连跌停、累计偏离-23.23%并提示退市风险；ST合力泰12月25日收0.91元首次跌破1元面值；*ST赛为连续7个交易日低于1元且首次触及总市值低于3亿元；丰原药业、精艺股份涉嫌信披违法违规遭证监会立案，荣盛发展连续14日低于1元。</p>
+    <p><span class="k k-lg">传导逻辑</span>年报披露季临近，面值退市与强监管形成“估值出清—流动性枯竭—被动卖出”负反馈，风险溢价向低价股、ST板块与信披瑕疵股快速扩散，资金进一步向主板龙头与红利资产集中。</p>
+    <p><span class="k k-rk">反向风险</span>反向风险：若稳市政策或重整预期升温（*ST西旅复牌、ST棕榈要约收购、ST龙元高管增持），超跌低价股易出现短线反抽，需防情绪性空头回补。</p>
   </div>
   <div class="lead-stocks">
     <div class="stock-lab">相关个股 <small>（2026-12-25 收盘 / 涨跌幅，非昨日）</small></div>
-    <div class="chips"><span class="chip"><b>启明星辰</b> <span class="mono">002439</span> <span class="mono">¥17.41</span> <span class="mono up">+9.98%</span></span><span class="chip"><b>电科网安</b> <span class="mono">002268</span> <span class="mono">¥28.55</span> <span class="mono up">+5.16%</span></span><span class="chip"><b>奇安信-U</b> <span class="mono">688561</span> <span class="mono">¥31.29</span> <span class="mono up">+4.96%</span></span><span class="chip"><b>深信服</b> <span class="mono">300454</span> <span class="mono">¥164.01</span> <span class="mono up">+4.96%</span></span><span class="chip"><b>紫光股份</b> <span class="mono">000938</span> <span class="mono">¥22.78</span> <span class="mono down">-2.27%</span></span></div>
+    <div class="chips"><span class="chip"><b>中公教育</b> <span class="mono">002607</span> <span class="mono">¥1.02</span> <span class="mono down">-9.73%</span></span><span class="chip"><b>ST合力泰</b> <span class="mono">002217</span> <span class="mono">¥0.91</span> <span class="mono down">-9.90%</span></span><span class="chip"><b>*ST赛为</b> <span class="mono">300044</span> <span class="mono">¥0.38</span> <span class="mono down">-20.83%</span></span><span class="chip"><b>丰原药业</b> <span class="mono">000153</span> <span class="mono">¥4.64</span> <span class="mono down">-2.93%</span></span><span class="chip"><b>精艺股份</b> <span class="mono">002295</span> <span class="mono">¥6.55</span> <span class="mono down">-5.07%</span></span><span class="chip"><b>荣盛发展</b> <span class="mono">002146</span> <span class="mono">¥0.41</span> <span class="mono down">-8.89%</span></span></div>
   </div>
-</article><article class="lead-card">
+</article><article class="lead-card side-down">
   <div class="lead-top">
     <span class="lead-no mono">06</span>
-    <span class="lead-tag">订单兑现 · 电网红利</span>
-    <span class="lead-dir up">偏多 · 特高压/电网设备</span>
-    <span class="stars" aria-label="强度 3 星">★★★☆☆</span>
+    <span class="lead-tag">向下异动 · 解禁与缩量</span>
+    <span class="lead-dir down">偏空 · 解禁个股/高估值次新</span>
+    <span class="stars" aria-label="强度 4 星">★★★★☆</span>
   </div>
-  <h3>平高电气、长高电气同日披露国网大单，特高压进入兑现行情</h3>
+  <h3>575.88亿元限售股今日解禁，视涯科技解禁日大跌16.92%</h3>
   <div class="lead-body">
-    <p><span class="k k-ev">事件</span>12月27日平高电气及子公司等中标国家电网项目约9.84亿元（占2025年营收7.86%），长高电气四家全资子公司合计中标2.71亿元（占2025年营收16.26%）；中信建投称电网资产盈利确定性强，特高压核心设备订单与业绩进入兑现期。</p>
-    <p><span class="k k-lg">传导逻辑</span>电网投资具备现金流与红利属性，招标份额向头部设备商集中，中标金额占营收比例较高者业绩弹性更直接，适合震荡市中的确定性配置。</p>
-    <p><span class="k k-rk">风险</span>中标到收入确认周期较长，毛利率受招标价格竞争影响；两股12月25日均小幅收跌，资金反应平淡，需观察开盘量能配合。</p>
+    <p><span class="k k-ev">事件</span>12月28日15家公司限售股解禁合计575.88亿元（国际复材359.0亿元、川宁生物108.02亿元、鼎龙科技31.0亿元）；视涯科技-UW于12月25日解禁3200万股当日大跌16.92%，实控人紧急提议1亿—2亿元回购；截至12月25日两市融资余额减少199.61亿元，12月24日成交额1.20万亿元创年内新低。</p>
+    <p><span class="k k-lg">传导逻辑</span>大额解禁叠加地量与融资资金净偿还，筹码供给冲击被流动性放大；高估值次新与解禁占比高的个股承压最直接，回购提议更多缓和情绪而难改短期供需。</p>
+    <p><span class="k k-rk">反向风险</span>反向风险：实际减持规模通常低于解禁总量，若大盘在稳市增量政策下放量反弹或产业资本承诺延长锁定，解禁压力可能被市场消化。</p>
   </div>
   <div class="lead-stocks">
     <div class="stock-lab">相关个股 <small>（2026-12-25 收盘 / 涨跌幅，非昨日）</small></div>
-    <div class="chips"><span class="chip"><b>平高电气</b> <span class="mono">600312</span> <span class="mono">¥23.81</span> <span class="mono down">-0.17%</span></span><span class="chip"><b>长高电气</b> <span class="mono">002452</span> <span class="mono">¥11.25</span> <span class="mono down">-0.44%</span></span><span class="chip"><b>国电南瑞</b> <span class="mono">600406</span> <span class="mono">¥24.53</span> <span class="mono down">-0.69%</span></span><span class="chip"><b>许继电气</b> <span class="mono">000400</span> <span class="mono">¥25.49</span> <span class="mono down">-0.47%</span></span></div>
+    <div class="chips"><span class="chip"><b>视涯科技-UW</b> <span class="mono">688781</span> <span class="mono">¥33.25</span> <span class="mono down">-16.92%</span></span><span class="chip"><b>国际复材</b> <span class="mono">301526</span> <span class="mono">¥15.17</span> <span class="mono down">-2.63%</span></span><span class="chip"><b>川宁生物</b> <span class="mono">301301</span> <span class="mono">¥6.71</span> <span class="mono down">-1.61%</span></span><span class="chip"><b>鼎龙科技</b> <span class="mono">603004</span> <span class="mono">¥17.55</span> <span class="mono down">-0.34%</span></span></div>
   </div>
 </article></div>
+  <div class="secondary-note">次级线索：<b>网络安全</b>（AI黑客攻击超50家支付机构，但上周五已大幅定价，启明星辰+9.98%、电科网安+5.16%）；<b>特高压订单兑现</b>（平高电气中标9.84亿元、长高电气中标2.71亿元）。详见“已定价线索”“公告速览”与“板块关注度矩阵”。</div>
 </section>
 
 <section class="sec" id="market">
