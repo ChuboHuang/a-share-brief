@@ -18,6 +18,9 @@
   --red:#ff6472; --red-soft:rgba(255,100,114,.12);
   --green:#27cb90; --green-soft:rgba(39,203,144,.12);
   --violet:#a896ff; --violet-soft:rgba(168,150,255,.12);
+  --blue:#5aa9ff; --blue-soft:rgba(90,169,255,.12);
+  --orange:#f59a5b; --orange-soft:rgba(245,154,91,.12);
+  --rose:#f07fa8; --rose-soft:rgba(240,127,168,.12);
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
   --radius:16px;
@@ -32,6 +35,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 a{color:var(--cyan);text-decoration:none}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .up{color:var(--red)} .down{color:var(--green)} .flat{color:var(--muted)}
+.mono.up,.mono.down,.mono.flat{font-weight:700}
+.dir.up{color:var(--red)} .dir.down{color:var(--green)}
+/* 主题聚类配色：名称、条形、摘编板块三处一一对应 */
+.c-0{--cc:var(--gold);--cs:var(--gold-soft)}
+.c-1{--cc:var(--cyan);--cs:var(--cyan-soft)}
+.c-2{--cc:var(--violet);--cs:var(--violet-soft)}
+.c-3{--cc:var(--blue);--cs:var(--blue-soft)}
+.c-4{--cc:var(--orange);--cs:var(--orange-soft)}
+.c-5{--cc:var(--rose);--cs:var(--rose-soft)}
+.c-6{--cc:var(--muted);--cs:rgba(142,163,185,.12)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
 .nav{border-bottom:1px solid var(--line-soft);background:rgba(6,10,16,.86)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;flex-wrap:wrap}
@@ -78,7 +91,8 @@ h1{font-size:clamp(26px,3.4vw,44px);line-height:1.28;letter-spacing:-.01em;margi
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:11.5px;background:var(--panel-3);border:1px solid var(--line-soft);border-radius:7px;padding:4px 8px;white-space:nowrap}
 .chip b{font-weight:600;color:var(--text)}
-.chip .mono{color:var(--muted);font-size:11px}
+.chip .mono{font-size:11px}
+.chip .mono:not(.up):not(.down):not(.flat){color:var(--muted)}
 .closed-banner{background:linear-gradient(120deg,rgba(94,208,230,.10),rgba(168,150,255,.07));border:1px solid rgba(94,208,230,.28);border-radius:var(--radius);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .closed-big{font-size:clamp(20px,2.4vw,28px);font-weight:800;color:var(--cyan)}
 .closed-sub{font-size:13px;color:var(--text-2);margin-top:4px}
@@ -109,18 +123,24 @@ tr:last-child td{border-bottom:none}
 .cluster-grid{display:flex;flex-direction:column;gap:10px}
 .hbar{display:flex;align-items:center;gap:10px;min-width:0}
 .hlab{width:52px;flex:0 0 52px;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
-.hlab.c-lab{width:104px;flex:0 0 104px;font-family:var(--sans);font-size:12.5px;color:var(--text-2)}
+.hlab.c-lab{width:118px;flex:0 0 118px;font-family:var(--sans);font-size:12.5px;color:var(--cc);font-weight:600;display:flex;align-items:center;gap:6px}
+.hlab.c-lab::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cc);flex:0 0 7px}
 .htrack{flex:1;min-width:0;height:9px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden}
 .hfill{display:block;height:100%;background:linear-gradient(90deg,rgba(94,208,230,.45),var(--cyan));border-radius:99px}
 .hfill.hi{background:linear-gradient(90deg,rgba(232,181,95,.55),var(--gold))}
-.hfill.cfill{background:linear-gradient(90deg,rgba(168,150,255,.45),var(--violet))}
+.hfill.cfill{background:linear-gradient(90deg,var(--cs),var(--cc))}
 .hval{width:56px;flex:0 0 56px;text-align:right;font-size:11.5px;color:var(--text-2)}
 .hval small{color:var(--dim);font-size:10px}
 .digest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.dgroup{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.dgroup{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.dhead h3{font-size:15px;font-weight:700}
-.pill{font-size:11px;color:var(--cyan);background:var(--cyan-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.dhead h3{font-size:15px;font-weight:700;color:var(--cc);display:flex;align-items:center;gap:7px}
+.dhead h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cc);flex:0 0 8px}
+.pill{font-size:11px;color:var(--cc);background:var(--cs);border:1px solid var(--cc);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--text-2)}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.color-note{font-size:11.5px;color:var(--muted);margin-bottom:10px}
 .dlist{list-style:none;display:flex;flex-direction:column;gap:10px}
 .dlist li{display:flex;gap:10px;font-size:12.5px;color:var(--text-2);padding-bottom:9px;border-bottom:1px dashed var(--line-soft)}
 .dlist li:last-child{border-bottom:none;padding-bottom:0}
@@ -151,7 +171,7 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
   .hero{padding:28px 0 20px}
   .kpis,.metric-grid,.schedule{grid-template-columns:1fr}
   .hour-grid{grid-template-columns:1fr}
-  .hlab.c-lab{width:90px;flex:0 0 90px}
+  .hlab.c-lab{width:118px;flex:0 0 118px}
   .lead-card,.dgroup,.info-card{padding:15px}
   .chip{font-size:11px}
   .closed-banner{padding:16px}
@@ -319,28 +339,28 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
     <div class="hour-grid"><div class="hbar"><span class="hlab">27日09时</span><span class="htrack"><span class="hfill" style="width:32.3%"></span></span><span class="hval mono">10</span></div><div class="hbar"><span class="hlab">27日10时</span><span class="htrack"><span class="hfill" style="width:41.9%"></span></span><span class="hval mono">13</span></div><div class="hbar"><span class="hlab">27日11时</span><span class="htrack"><span class="hfill" style="width:25.8%"></span></span><span class="hval mono">8</span></div><div class="hbar"><span class="hlab">27日12时</span><span class="htrack"><span class="hfill" style="width:29.0%"></span></span><span class="hval mono">9</span></div><div class="hbar"><span class="hlab">27日13时</span><span class="htrack"><span class="hfill" style="width:19.4%"></span></span><span class="hval mono">6</span></div><div class="hbar"><span class="hlab">27日14时</span><span class="htrack"><span class="hfill" style="width:25.8%"></span></span><span class="hval mono">8</span></div><div class="hbar"><span class="hlab">27日15时</span><span class="htrack"><span class="hfill hi" style="width:100.0%"></span></span><span class="hval mono">31</span></div><div class="hbar"><span class="hlab">27日16时</span><span class="htrack"><span class="hfill" style="width:41.9%"></span></span><span class="hval mono">13</span></div><div class="hbar"><span class="hlab">27日17时</span><span class="htrack"><span class="hfill" style="width:41.9%"></span></span><span class="hval mono">13</span></div><div class="hbar"><span class="hlab">27日18时</span><span class="htrack"><span class="hfill" style="width:9.7%"></span></span><span class="hval mono">3</span></div><div class="hbar"><span class="hlab">27日19时</span><span class="htrack"><span class="hfill" style="width:25.8%"></span></span><span class="hval mono">8</span></div><div class="hbar"><span class="hlab">27日20时</span><span class="htrack"><span class="hfill" style="width:19.4%"></span></span><span class="hval mono">6</span></div><div class="hbar"><span class="hlab">27日21时</span><span class="htrack"><span class="hfill" style="width:22.6%"></span></span><span class="hval mono">7</span></div><div class="hbar"><span class="hlab">27日22时</span><span class="htrack"><span class="hfill" style="width:38.7%"></span></span><span class="hval mono">12</span></div><div class="hbar"><span class="hlab">27日23时</span><span class="htrack"><span class="hfill" style="width:29.0%"></span></span><span class="hval mono">9</span></div><div class="hbar"><span class="hlab">28日09时</span><span class="htrack"><span class="hfill" style="width:71.0%"></span></span><span class="hval mono">22</span></div></div>
   </div>
   <div class="chart-box">
-    <h3>主题聚类（单条按首命中关键词归入一类）</h3><div class="sub">科技与成长、资金与策略合计占 45.4%</div>
-    <div class="cluster-grid"><div class="hbar"><span class="hlab c-lab">政策与监管</span><span class="htrack"><span class="hfill cfill" style="width:54.9%"></span></span><span class="hval mono">45 <small>12.9%</small></span></div><div class="hbar"><span class="hlab c-lab">资金与策略</span><span class="htrack"><span class="hfill cfill" style="width:93.9%"></span></span><span class="hval mono">77 <small>22.0%</small></span></div><div class="hbar"><span class="hlab c-lab">科技与成长</span><span class="htrack"><span class="hfill cfill" style="width:100.0%"></span></span><span class="hval mono">82 <small>23.4%</small></span></div><div class="hbar"><span class="hlab c-lab">公司动态</span><span class="htrack"><span class="hfill cfill" style="width:51.2%"></span></span><span class="hval mono">42 <small>12.0%</small></span></div><div class="hbar"><span class="hlab c-lab">大宗与周期</span><span class="htrack"><span class="hfill cfill" style="width:19.5%"></span></span><span class="hval mono">16 <small>4.6%</small></span></div><div class="hbar"><span class="hlab c-lab">海外与地缘</span><span class="htrack"><span class="hfill cfill" style="width:74.4%"></span></span><span class="hval mono">61 <small>17.4%</small></span></div><div class="hbar"><span class="hlab c-lab">其他财经与社会</span><span class="htrack"><span class="hfill cfill" style="width:32.9%"></span></span><span class="hval mono">27 <small>7.7%</small></span></div></div>
+    <h3>主题聚类（单条按首命中关键词归入一类）</h3><div class="sub">科技与成长、资金与策略合计占 45.4% · 七类颜色与下方摘编板块顶边、标题、计数徽章一一对应 · 涨跌幅按红涨绿跌标注</div>
+    <div class="legend"><span class="c-0"><i></i>政策与监管</span><span class="c-1"><i></i>资金与策略</span><span class="c-2"><i></i>科技与成长</span><span class="c-3"><i></i>公司动态</span><span class="c-4"><i></i>大宗与周期</span><span class="c-5"><i></i>海外与地缘</span><span class="c-6"><i></i>其他财经与社会</span></div><div class="cluster-grid"><div class="hbar c-0"><span class="hlab c-lab">政策与监管</span><span class="htrack"><span class="hfill cfill" style="width:54.9%"></span></span><span class="hval mono">45 <small>12.9%</small></span></div><div class="hbar c-1"><span class="hlab c-lab">资金与策略</span><span class="htrack"><span class="hfill cfill" style="width:93.9%"></span></span><span class="hval mono">77 <small>22.0%</small></span></div><div class="hbar c-2"><span class="hlab c-lab">科技与成长</span><span class="htrack"><span class="hfill cfill" style="width:100.0%"></span></span><span class="hval mono">82 <small>23.4%</small></span></div><div class="hbar c-3"><span class="hlab c-lab">公司动态</span><span class="htrack"><span class="hfill cfill" style="width:51.2%"></span></span><span class="hval mono">42 <small>12.0%</small></span></div><div class="hbar c-4"><span class="hlab c-lab">大宗与周期</span><span class="htrack"><span class="hfill cfill" style="width:19.5%"></span></span><span class="hval mono">16 <small>4.6%</small></span></div><div class="hbar c-5"><span class="hlab c-lab">海外与地缘</span><span class="htrack"><span class="hfill cfill" style="width:74.4%"></span></span><span class="hval mono">61 <small>17.4%</small></span></div><div class="hbar c-6"><span class="hlab c-lab">其他财经与社会</span><span class="htrack"><span class="hfill cfill" style="width:32.9%"></span></span><span class="hval mono">27 <small>7.7%</small></span></div></div>
   </div>
-  <div class="digest-grid"><section class="dgroup">
+  <div class="digest-grid"><section class="dgroup c-0">
   <div class="dhead"><h3>政策与监管</h3><span class="pill mono">45 条 · 12.9%</span></div>
   <ul class="dlist"><li><span class="mono t">12-27 14:00</span><div><b>周末要闻汇总：证监会与央行、国资委等交流 谋划出台更多增量政策</b><span class="sm">【周末要闻汇总】1、证监会与央行、国资委等交流，加力发挥“国家队”稳市作用，谋划出台更多增量政策；2、外交部称中方已敦促美方不得推动芯片法案落地生效，否则中方必将坚决反制；3、统计局：1至11月份全国规模以上工业企业利润增长14.8%。</span></div></li><li><span class="mono t">12-27 17:00</span><div><b>商务部就对美两起贸易壁垒调查有关情况答记者问</b><span class="sm">【商务部新闻发言人就对美两起贸易壁垒调查有关情况答记者问】答：依据《中华人民共和国对外贸易法》和《对外贸易壁垒调查规则》有关规定，针对美相关对华两起301调查，商务部于今年3月27日宣布对等发起两起贸易壁垒调查，并于9月27日延期3个月至12月27日。立案后，商务部依照有关法律规定，公平、公正、公开</span></div></li><li><span class="mono t">12-27 11:24</span><div><b>有价证券充抵保证金“制度性降本”：五大交易所同步归零手续费、国债折扣升至90%</b><span class="sm">【有价证券充抵保证金“制度性降本”：五大交易所同步归零手续费、国债折扣升至90%】当期货市场为实体减负从“逐年续期的优惠”走向“写进规则的安排”，有价证券充抵保证金这项看似技术性的业务，便不再只是一笔费用的增减，而成为观察交易所治理逻辑从“做减法”转向“建规则”的一扇窗口。</span></div></li><li><span class="mono t">12-28 05:14</span><div><b>事关医保、税费、汽车 这些新规1月1日起实施</b><span class="sm">【事关医保、税费、汽车 这些新规1月1日起实施】2027年1月1日起，一批重要法律法规将正式施行，涉及社会民生等多个领域。</span></div></li><li><span class="mono t">12-28 07:11</span><div><b>公募REITs岁末迎“大礼包” 市场流动性和定价效率有望提升</b><span class="sm">【公募REITs岁末迎“大礼包” 市场流动性和定价效率有望提升】上周，沪深交易所发布《关于进一步优化不动产投资信托基金（REITs）发行交易机制有关事项的通知》，完善REITs发展机制。记者多方采访发现，《通知》最受市场关注之处，在于公募REITs二级市场流动性问题得到多个配套政策支持：鼓励原始权益</span></div></li><li><span class="mono t">12-28 08:08</span><div><b>工信部强调做好光伏产能调控 行业出清有望持续推进</b><span class="sm">【工信部强调做好光伏产能调控 行业出清有望持续推进】12月25日至26日，全国工业和信息化工作会议在京召开。会议强调，2027年，要加强和改进行业治理。健全规划政策落实机制，增强政策实施效果。综合整治无序非理性竞争，做好光伏、锂电池等的产能调控。围绕培育全国一体化技术市场等改革任务推出一系列政策举措</span></div></li><li><span class="mono t">12-28 08:56</span><div><b>国家数据集团同日成立5家公司 注册资本合计110亿</b><span class="sm">【国家数据集团同日成立5家公司 注册资本合计110亿】企查查APP显示，12月25日，国家数据集团投资有限公司、国家数据集团共享服务有限公司、国家数据集团数据开发有限公司、国家数据集团数据服务有限公司、国家数据集团数据基础设施有限公司在河北雄安注册成立。</span></div></li><li><span class="mono t">12-28 09:21</span><div><b>央行今日进行560亿元人民币隔夜逆回购操作</b><span class="sm">央行今日进行560亿元人民币隔夜逆回购操作，操作利率为1.25%。</span></div></li></ul>
-</section><section class="dgroup">
+</section><section class="dgroup c-1">
   <div class="dhead"><h3>资金与策略</h3><span class="pill mono">77 条 · 22.0%</span></div>
   <ul class="dlist"><li><span class="mono t">12-27 17:30</span><div><b>十大机构论市：市场蓄势筑底 静待春季攻势</b><span class="sm">【十大机构论市：市场蓄势筑底 静待春季攻势】本周沪指下跌1.71%，深证成指下跌3.85%，创业板指下跌6.37%。下周A股将如何运行？我们汇总了各大机构的最新投资策略，供投资者参考。</span></div></li><li><span class="mono t">12-28 00:10</span><div><b>十大券商策略：跨年筑底蓄势 春季修复逐步酝酿！先守底仓 再候成长</b><span class="sm">【十大券商策略：跨年筑底蓄势 春季修复逐步酝酿！先守底仓 再候成长】广发证券：春节前的1-2周很可能是“春季躁动”启动点；申万宏源：岁末年初大概率有一波有效反弹；国联民生：港股有望成为中国资产修复的先行者；国金证券：关注非AI相关资产的机遇；中国银河证券：跨年躁动概率提升。</span></div></li><li><span class="mono t">12-28 06:23</span><div><b>私募MOM备案重启 中长期资金入市渠道进一步拓宽</b><span class="sm">【私募MOM备案重启 中长期资金入市渠道进一步拓宽】时隔逾一年，私募MOM（管理人中管理人）产品新增备案重启。近日，中国证券投资基金业协会备案信息显示，4只私募MOM产品集中完成备案，涉及华鑫证券、上海证券、国金资管等3家机构。记者采访获悉，随着机构资金多元化配置需求持续释放，兼具策略组合灵活、资金</span></div></li><li><span class="mono t">12-28 07:32</span><div><b>A股限售股解禁一览：575.88亿元市值限售股今日解禁</b><span class="sm">【A股限售股解禁一览：575.88亿元市值限售股今日解禁】数据显示，周一（12月28日），共有15家公司限售股解禁，合计解禁量为44.83亿股，按最新收盘价计算，合计解禁市值为575.88亿元。从解禁市值来看，10家公司解禁市值超亿元。国际复材、川宁生物、鼎龙科技解禁市值居前，解禁市值分别为359.</span></div></li><li><span class="mono t">12-28 07:54</span><div><b>华泰证券：春季行情大概率不会缺席 1月下旬或是重要启动窗口</b><span class="sm">【华泰证券：春季行情大概率不会缺席，1月下旬或是重要启动窗口】华泰证券研报称，上周A股缩量回调，中证全指下跌3.0%，科技硬件领跌，银行、红利相对抗跌。临近年末，市场关注春季行情何时启动、力度如何。华泰证券认为春季行情大概率不会缺席，1月下旬或是重要的启动窗口。</span></div></li><li><span class="mono t">12-28 08:16</span><div><b>A股成交额创新低 地量之后是地价吗？卖方：阶段性底部或已不远</b><span class="sm">【A股成交额创新低 地量之后是地价吗？卖方：阶段性底部或已不远】12月24日，A股成交额萎缩。数据显示，沪深两市A股当日成交额1.20万亿元，创2026年内单日新低，较1月14日的年内高点3.94万亿元缩量近七成。“地量之后是否见地价”的老问题再度受到市场热议。据招商证券、中金公司等卖方机构的复盘，</span></div></li><li><span class="mono t">12-28 08:30</span><div><b>上周ETF资金整体净流入848.61亿元</b><span class="sm">【上周ETF资金整体净流入848.61亿元】12月21日-12月25日，ETF资金整体净流入848.61亿元，股票型净流入797.79亿元，宽基型净流入789.74亿元。当周ETF资金净流入榜单排名前3依次为：华泰柏瑞沪深300ETF（510300）净流入188.07亿元，易方达沪深300ETF（5</span></div></li><li><span class="mono t">12-28 08:49</span><div><b>两市融资余额减少199.61亿元</b><span class="sm">【两市融资余额减少199.61亿元】截至12月25日，上交所融资余额报11355.25亿元，较前一交易日减少110.77亿元；深交所融资余额报10218.4亿元，较前一交易日减少88.84亿元；两市合计21573.65亿元，较前一交易日减少199.61亿元。</span></div></li></ul>
-</section><section class="dgroup">
+</section><section class="dgroup c-2">
   <div class="dhead"><h3>科技与成长</h3><span class="pill mono">82 条 · 23.4%</span></div>
   <ul class="dlist"><li><span class="mono t">12-27 21:14</span><div><b>中信建投：算力网是当前“六张网”中景气最强的建设方向</b><span class="sm">【中信建投：算力网是当前“六张网”中景气最强的建设方向】中信建投研报认为，算力网是当前“六张网”中景气最强的建设方向，市场定价正由政策与资本开支预期转向订单、盈利和现金流兑现。</span></div></li><li><span class="mono t">12-28 00:20</span><div><b>天神之眼C“少赚150亿”、L3级自动驾驶2028年全面就绪 比亚迪智驾分步推进中</b><span class="sm">【天神之眼C“少赚150亿”、L3级自动驾驶2028年全面就绪 比亚迪智驾分步推进中】12月27日，比亚迪举行智能化发布会，宣布面向天神之眼C用户开放城市领航功能，并同步披露OTA升级安排以及L3准入进展。当晚，比亚迪推出天神之眼C全域城市领航（视觉版），全国范围可用，不依赖高精地图。系统采用纯视觉</span></div></li><li><span class="mono t">12-28 06:07</span><div><b>AI黑客“抄后门”！超50家支付机构遭攻击 多股获融资净买入(名单)</b><span class="sm">【AI黑客&quot;抄后门&quot;！超50家支付机构遭攻击 多股获融资净买入(名单)】AI黑客绕开银行防火墙，转攻企业银企直联与第三方支付机构。机构认为，资金安全与身份认证需求升温，网络安全投入持续增长。</span></div></li><li><span class="mono t">12-28 07:48</span><div><b>中国移动：加快建强算力网能力，推进算力服务商业闭环，强化全流程降本提效</b><span class="sm">【中国移动：加快建强算力网能力，推进算力服务商业闭环，强化全流程降本提效】12月26日至27日，中国移动召开2027年工作会议。会议要求，稳固通信服务基本盘，深化推进落实流量经营、智家融合、要客139增收工程，强化网络支撑保障，推动行业高质量发展。壮大算力服务新动能，加快建强算力网能力，推进算力服务</span></div></li><li><span class="mono t">12-28 08:08</span><div><b>人形机器人产业高速发展 谐波减速器需求持续提升</b><span class="sm">【人形机器人产业高速发展 谐波减速器需求持续提升】据媒体报道，从多家机器人公司获悉，近半年来，由于人形机器人和AI需求快速增长，带动整个上游需求增加，包括谐波减速器在内的自动化供应链的货期和价格都较为紧张，谐波减速器已涨价。</span></div></li><li><span class="mono t">12-28 09:16</span><div><b>中信证券：预计四季度电子行业整体景气度维持但预期开始有所分化</b><span class="sm">【中信证券：预计四季度电子行业整体景气度维持但预期开始有所分化】中信证券预计2026年四季度电子行业整体景气度维持但预期开始有所分化，其中海外AI涨价链景气度最高，国产算力业绩释放强劲，半导体扩产链业绩受限于交付瓶颈、但订单景气度进一步增强，消费电子上中下游则在存储价格预期分化下开始从备库周期转向去</span></div></li></ul>
-</section><section class="dgroup">
+</section><section class="dgroup c-3">
   <div class="dhead"><h3>公司动态</h3><span class="pill mono">42 条 · 12.0%</span></div>
   <ul class="dlist"><li><span class="mono t">12-28 08:46</span><div><b>神州细胞：控股子公司与云顶新耀签署授权许可协议</b><span class="sm">【神州细胞：控股子公司与云顶新耀签署授权许可协议】神州细胞(688520)12月28日早间公告，公司控股子公司神州细胞工程25日与云顶新耀医药科技有限公司（简称“云顶新耀”）签署《合作与许可协议》。协议约定，神州细胞工程将其自主研发且具有自主知识产权的产品SCT650C在大中华地区及所有人用和/或非</span></div></li><li><span class="mono t">12-28 09:15</span><div><b>先声药业与益方生物就银屑病候选新药诺美昔替尼达成独家合作</b><span class="sm">【先声药业与益方生物就银屑病候选新药诺美昔替尼达成独家合作】12月28日，先声药业（02096.HK）宣布，已与益方生物科技（上海）股份有限公司（下称“益方生物”）于近日就一款处于临床研究阶段的银屑病候选药物，口服选择性酪氨酸激酶2（TYK2）抑制剂诺美昔替尼（Nomelcitinib，D-2570</span></div></li></ul>
-</section><section class="dgroup">
+</section><section class="dgroup c-4">
   <div class="dhead"><h3>大宗与周期</h3><span class="pill mono">16 条 · 4.6%</span></div>
   <ul class="dlist"><li><span class="mono t">12-27 15:32</span><div><b>金饰价格跌了约35% 水贝市场岁末迎“添金热”</b><span class="sm">【金饰价格跌了约35% 水贝市场岁末迎“添金热”】广东深圳水贝市场是我国最大的黄金珠宝集散地。元旦、春节双节临近，婚庆、礼赠等需求集中释放，叠加金价从高位回落，这里的金饰柜台前人气旺盛。有商户表示，忙起来时早餐和午餐都没时间吃。</span></div></li><li><span class="mono t">12-28 08:36</span><div><b>金价大幅回落 水贝柜台前人挤人！商户：忙到没空吃饭</b><span class="sm">【金价大幅回落 水贝柜台前人挤人！商户：忙到没空吃饭】广东深圳水贝市场是我国最大的黄金珠宝集散地。元旦、春节双节临近，婚庆、礼赠等需求集中释放，叠加金价从高位回落，金饰柜台前人气旺盛。有商户表示，忙起来时早餐和午餐都没时间吃。</span></div></li><li><span class="mono t">12-28 09:00</span><div><b>国内商品期货早盘开盘 主力合约涨多跌少</b><span class="sm">国内商品期货早盘开盘，主力合约涨多跌少。涨幅方面，丁二烯胶涨超3%，多晶硅、沥青、丙烯涨超2%，聚乙烯月均、菜油、20号胶、国际铜、橡胶等涨超1%；跌幅方面，棉花跌近2%，瓦楞原纸、烧碱、棉纱、氢氧化锂、苹果等跌超1%。</span></div></li></ul>
-</section><section class="dgroup">
+</section><section class="dgroup c-5">
   <div class="dhead"><h3>海外与地缘</h3><span class="pill mono">61 条 · 17.4%</span></div>
   <ul class="dlist"><li><span class="mono t">12-27 23:36</span><div><b>美媒曝美国准备攻打古巴 古巴国家主席：不会投降！一直在为此做准备</b><span class="sm">【美媒曝美国准备攻打古巴 古巴国家主席：不会投降！一直在为此做准备】据多名美国官员近日透露，美军高层正在为针对古巴的潜在行动进行筹划。本周，美防长赫格塞思的幕僚长主持会议，讨论可能采取的军事行动方案。目前，相关筹划较多涉及特种作战力量。有媒体披露，军事计划已经拟定，正等待美国总统和美国务卿批准。古巴</span></div></li><li><span class="mono t">12-28 06:02</span><div><b>美联储明年1月加息25个基点的概率为85%</b><span class="sm">【美联储明年1月加息25个基点的概率为85%】据CME“美联储观察”：美联储明年1月维持利率不变的概率为15%，加息25个基点的概率为85%。美联储到明年3月维持利率不变的概率为4%，累计加息25个基点的概率为33.5%，累计加息50个基点的概率为62.5%。</span></div></li><li><span class="mono t">12-28 07:19</span><div><b>76年来最强厄尔尼诺预计明年1月达峰</b><span class="sm">【76年来最强厄尔尼诺预计明年1月达峰】世界气象组织12月22日发布最新季节性气候预测称，本轮厄尔尼诺事件预计将于2027年1月前后达到峰值，随后逐渐减弱。这是自1950年有现代观测记录以来最强的一次厄尔尼诺事件。受其影响，明年第一季度，全球几乎所有陆地地区气温预计都将高于常年同期，东亚等地尤为明显</span></div></li><li><span class="mono t">12-28 07:56</span><div><b>以军空袭贝鲁特南郊</b><span class="sm">【以军空袭贝鲁特南郊】据路透社援引黎巴嫩安全人士消息报道，当地时间今天（12月28日）凌晨，以军对黎巴嫩首都贝鲁特南郊进行多次空袭，当地传出巨大爆炸声。</span></div></li><li><span class="mono t">12-28 08:58</span><div><b>“炮轰”力度升级！特朗普：美联储是美国“最大且最危险的敌人”</b><span class="sm">【“炮轰”力度升级！特朗普：美联储是美国“最大且最危险的敌人”】当地时间周日，美国总统特朗普进一步升级了对美联储的施压，对联储进行了非同寻常的猛烈抨击。他在“真实社交”平台上发文称，美联储是美国“最大、最危险的敌人”，并重申美国应该拥有世界上最低的利率。</span></div></li></ul>
-</section><section class="dgroup">
+</section><section class="dgroup c-6">
   <div class="dhead"><h3>其他财经与社会</h3><span class="pill mono">27 条 · 7.7%</span></div>
   <ul class="dlist"><li><span class="mono t">12-27 09:31</span><div><b>长三角铁路元旦假期预计发送旅客超1650万人次</b><span class="sm">【长三角铁路元旦假期预计发送旅客超1650万人次】元旦假期临近，铁路出行持续升温。据国铁上海局消息，长三角铁路2027年元旦假期运输期限自2026年12月31日起至2027年1月4日止，共5天。这期间长三角铁路预计发送旅客超1650万人次，日均发送旅客超330万人次。</span></div></li><li><span class="mono t">12-27 10:33</span><div><b>湖北足协就伪造赛事公文报案</b><span class="sm">【湖北足协就伪造赛事公文报案】湖北省足球协会12月26日发布声明：近日，我协会发现网传一份标注为《第四届中国青少年足球联赛男子甲组（湖北赛区）预赛暨湖北省足球协会青少年男子足球联赛男子甲组比赛补充通知》的文件。该文件称上述赛事将于2027年1月24日至31日在宜昌市体育中心举行，并载明报到安排、食宿</span></div></li><li><span class="mono t">12-27 10:46</span><div><b>中远两湾城业委会诉物业案重审 “负900万”更值得追问</b><span class="sm">【中远两湾城业委会诉物业案重审 “负900万”更值得追问】近日，上海市普陀区人民法院对这起备受瞩目的业委会诉物业案作出重审判决：中远物业返还全体业主约2300万元。与一审的4000万元相比，金额缩水近半。对此，业委会明确表示异议，将继续上诉。</span></div></li><li><span class="mono t">12-27 12:11</span><div><b>银川至巴彦浩特铁路明日建成通车</b><span class="sm">【银川至巴彦浩特铁路明日建成通车】据国铁兰州局消息，银川至巴彦浩特铁路将于12月28日建成通车，阿拉善盟盟府巴彦浩特接入全国快速铁路网，为边疆地区高质量发展注入新动能。</span></div></li><li><span class="mono t">12-27 13:14</span><div><b>人民银行上海总部：11月末长三角地区本外币各项存款余额93.1万亿元 同比增长7.9%</b><span class="sm">【人民银行上海总部：11月末长三角地区本外币各项存款余额93.1万亿元 同比增长7.9%】中国人民银行上海总部发布2026年11月长三角地区货币信贷运行情况。11月末，长三角地区本外币各项存款余额93.1万亿元，同比增长7.9%。其中，人民币存款余额90.03万亿元，同比增长8%；外币存款余额458</span></div></li></ul>
 </section></div>
@@ -410,6 +430,7 @@ footer p{margin-bottom:6px;overflow-wrap:anywhere}
 <footer class="wrap">
   <p><b>数据与口径</b>：快讯取自东方财富 7×24 接口（向前翻页至窗口起点前再按窗口过滤，共 350 条）；公告取自东方财富公告接口 begin_time=2026-12-27、end_time=2026-12-28（接口命中 146 条）；政策经央行、证监会、工信部、商务部、国家统计局官网/权威媒体交叉核对并标注日期。</p>
   <p><b>行情说明与假设</b>：D=2026-12-28（周一），按交易日历 D-1=2026-12-27（周日）休市；上一交易日为 2026-12-25（周五）。新浪行情接口 hq.sinajs.cn 返回 403、东方财富 push2.eastmoney.com 返回 502，故改用腾讯行情 qt.gtimg.cn 与 proxy.finance.qq.com 日K接口核对所有指数与个股代码、名称、收盘价及涨跌幅，并以实时行情“昨收”与日K收盘交叉校验一致。文中个股收盘与涨跌均为 2026-12-25 数据，仅作参照，非昨日收盘；集合竞价数据未纳入。</p>
+  <p><b>配色约定</b>：涨跌幅与方向指标按 A 股习惯以红色表示上涨/偏多、绿色表示下跌/偏空；主题聚类以七种颜色区分，名称、条形图与摘编板块一一对应。</p>
   <p><b>免责声明</b>：本简报为公开信息整理与结构化分析，不构成任何投资建议。市场有风险，决策需谨慎。</p>
 </footer>
 <script src="assets/calendar.js" defer></script>
