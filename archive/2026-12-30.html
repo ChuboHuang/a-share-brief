@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a11">
+<link rel="icon" href="data:,">
+<title>A股简报 · 2026.12.30｜稳市加码与两新上新，网安主线直面事件检验</title>
+<meta name="description" content="2026年12月29日A股收盘复盘与2026-12-29 09:00至12-30 09:22跨日快讯汇总：共811条快讯、2389条窗口内新增公告，重点标记6条双向异动线索。">
+<style>
+:root{
+ --bg:#060a11; --panel:#0d1522; --panel2:#111d2d; --panel3:#0a111b;
+ --line:rgba(150,172,200,.16); --line2:rgba(255,255,255,.07);
+ --text:#eaf1f9; --text2:#c6d4e4; --muted:#90a5bb; --dim:#657b93;
+ --cyan:#5ed0e6; --gold:#e8b55f; --red:#ff6472; --green:#27cb90;
+ --violet:#a896ff; --blue:#5aa9ff; --orange:#f59a5b; --rose:#f07fa8; --gray:#9db0c4;
+ --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+ --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.72 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(900px 520px at 6% -8%,rgba(94,208,230,.12),transparent 62%),
+            radial-gradient(820px 520px at 96% -2%,rgba(232,181,95,.09),transparent 60%),
+            linear-gradient(180deg,#060a11 0%,#080f18 50%,#060a11 100%)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--red)} .down{color:var(--green)} .flat{color:var(--muted)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(6,10,17,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+.brand em{font-style:normal;color:var(--cyan)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:12.5px;color:var(--muted);padding:5px 10px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--text);background:var(--panel2);border-color:var(--line);text-decoration:none}
+.hero{padding:46px 0 30px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--cyan);border:1px solid rgba(94,208,230,.28);background:rgba(94,208,230,.08);padding:5px 12px;border-radius:99px}
+.hero h1{font-size:clamp(27px,3.6vw,44px);line-height:1.28;font-weight:850;letter-spacing:-.02em;margin:16px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero .sub{color:var(--muted);font-size:14px;max-width:960px}
+.hero .sub b{color:var(--text2);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:26px}
+.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 15px;min-width:0}
+.kpi .lab{font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+.kpi .val{font-size:20px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .note{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.sec-head h2{font-size:21px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.sec-head h2 span{font:700 12px var(--mono);color:var(--bg);background:var(--cyan);border-radius:6px;padding:2px 7px}
+.sec-note{font-size:12px;color:var(--dim)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.panel h3{font-size:15px;font-weight:750;margin-bottom:10px;color:var(--text)}
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lead-card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:15px;padding:17px 18px;min-width:0}
+.lead-card.side-up{border-left-color:var(--red)}
+.lead-card.side-down{border-left-color:var(--green)}
+.lead-card.side-mix{border-left-color:var(--gold)}
+.lead-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.lead-no{font:800 11px var(--mono);color:var(--cyan);background:rgba(94,208,230,.11);border-radius:6px;padding:2px 7px}
+.lead-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.lead-dir{font-size:11px;font-weight:750;border-radius:6px;padding:2px 8px}
+.lead-dir.up{background:rgba(255,100,114,.13);color:var(--red)}
+.lead-dir.down{background:rgba(39,203,144,.13);color:var(--green)}
+.lead-dir.mix{background:rgba(232,181,95,.13);color:var(--gold)}
+.stars{margin-left:auto;color:var(--gold);font-size:12px;letter-spacing:1px}
+.lead-card h3{font-size:16px;line-height:1.45;font-weight:780;margin-bottom:10px}
+.lead-body p{font-size:13.2px;color:var(--text2);margin-bottom:7px;line-height:1.68;overflow-wrap:anywhere}
+.lead-body p:last-child{margin-bottom:0}
+.k{display:inline-block;font-size:11px;font-weight:750;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.k-ev{background:rgba(94,208,230,.14);color:var(--cyan)}
+.k-lg{background:rgba(168,150,255,.14);color:var(--violet)}
+.k-rk{background:rgba(245,154,91,.14);color:var(--orange)}
+.k-st{background:rgba(232,181,95,.14);color:var(--gold)}
+.stocks-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;background:var(--panel3);border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:var(--text2);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--panel3)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12.8px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{color:var(--muted);font-weight:650;background:rgba(255,255,255,.025);font-size:11.5px;letter-spacing:.03em}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(94,208,230,.04)}
+td.wrapcell{white-space:normal;min-width:260px}
+.bar-wrap{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;min-width:70px}
+.bar{height:100%;border-radius:99px;background:var(--cyan)}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;height:118px;padding:10px 6px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel3)}
+.hcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.hbar{width:100%;max-width:24px;background:linear-gradient(180deg,var(--cyan),rgba(94,208,230,.35));border-radius:4px 4px 0 0;min-height:3px}
+.hbar.peak{background:linear-gradient(180deg,var(--gold),rgba(232,181,95,.4))}
+.hval{font:600 9.5px var(--mono);color:var(--muted);margin-bottom:3px}
+.hlab{font:600 9px var(--mono);color:var(--dim);margin-top:5px;transform:rotate(-45deg);white-space:nowrap;transform-origin:center}
+.hours-box{overflow-x:auto;padding-bottom:16px}
+.hours-inner{min-width:720px}
+.cluster-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;min-width:0}
+.cluster-name{width:168px;flex:none;font-size:12.5px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cluster-bar{flex:1;height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;min-width:40px}
+.cluster-fill{height:100%;border-radius:99px;background:var(--cc,var(--cyan))}
+.cluster-num{width:74px;flex:none;text-align:right;font:700 12px var(--mono);color:var(--muted)}
+.c-0{--cc:var(--gold);--cs:rgba(232,181,95,.12)}
+.c-1{--cc:var(--cyan);--cs:rgba(94,208,230,.12)}
+.c-2{--cc:var(--violet);--cs:rgba(168,150,255,.12)}
+.c-3{--cc:var(--blue);--cs:rgba(90,169,255,.12)}
+.c-4{--cc:var(--red);--cs:rgba(255,100,114,.12)}
+.c-5{--cc:var(--green);--cs:rgba(39,203,144,.12)}
+.c-6{--cc:var(--orange);--cs:rgba(245,154,91,.12)}
+.c-7{--cc:var(--rose);--cs:rgba(240,127,168,.12)}
+.c-8{--cc:var(--gray);--cs:rgba(157,176,196,.12)}
+.note-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.note-card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--cc,var(--cyan));border-radius:13px;padding:15px 17px;min-width:0}
+.note-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.note-head h3{font-size:14.5px;font-weight:780;color:var(--cc,var(--text))}
+.note-head .cnt{font:700 11px var(--mono);color:var(--muted);background:var(--cs,rgba(255,255,255,.06));border-radius:99px;padding:2px 8px}
+.news-list{list-style:none}
+.news-list li{font-size:12.8px;color:var(--text2);padding:6px 0 6px 0;border-top:1px dashed var(--line2);line-height:1.62;overflow-wrap:anywhere}
+.news-list li:first-child{border-top:none}
+.news-list .t{font:600 11px var(--mono);color:var(--dim);margin-right:7px}
+.news-list .ttl{font-weight:700;color:var(--text)}
+.news-list .sm{color:var(--muted);font-size:12px}
+.pol-table td{white-space:normal}
+.tag{display:inline-block;font-size:10.5px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--muted);background:var(--panel3)}
+.sch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sch-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sch-date{font-size:13px;font-weight:780;color:var(--gold);margin-bottom:9px}
+.sch-card ul{list-style:none}
+.sch-card li{font-size:12.8px;color:var(--text2);padding:5px 0 5px 14px;position:relative;line-height:1.6}
+.sch-card li::before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;border-radius:50%;background:var(--cyan)}
+footer{margin-top:42px;border-top:1px solid var(--line);padding:22px 0 38px;font-size:11.8px;color:var(--dim)}
+footer p{margin-bottom:5px;overflow-wrap:anywhere}
+@media(max-width:1080px){
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lead-grid,.grid2{grid-template-columns:minmax(0,1fr)}
+ .grid3,.sch-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .wrap{padding:0 14px}
+ .topbar .wrap{min-height:48px}
+ .nav{display:none}
+ .hero{padding:28px 0 20px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .kpi{padding:11px 12px}
+ .kpi .val{font-size:16px}
+ .sec{margin-top:24px}
+ .sec-head h2{font-size:17px}
+ .panel{padding:14px}
+ .lead-card{padding:14px}
+ .cluster-name{width:104px;font-size:11.5px}
+ .cluster-num{width:58px;font-size:11px}
+}
+</style></head><body>
+<div class="topbar"><div class="wrap"><div class="brand">A股简报 <em>·</em> 2026.12.30</div>
+<nav class="nav"><a href="#leads">重点标记</a><a href="#market">昨日盘面</a><a href="#news">跨日新闻</a><a href="#extra">已定价与向下异动</a><a href="#schedule">次日日程</a></nav></div></div>
+<div class="wrap">
+<header class="hero"><div class="kicker">DAILY A-SHARE BRIEF · 交易日盘前</div>
+<h1>A股简报 · <span>2026.12.30</span><br>稳市加码与两新上新，网安主线直面事件检验</h1>
+<p class="sub">第一部分复盘 <b>2026年12月29日（周二，开市）</b> 收盘盘面；第二部分汇总 <b>2026-12-29 09:00 → 2026-12-30 09:22</b> 跨日快讯 <b>811 条</b>、窗口内新增公告 <b>2389 条</b>。个股名称、代码、收盘价与涨跌幅均经行情接口核对。</p>
+<div class="kpis">
+<div class="kpi"><div class="lab">上证指数 12-29</div><div class="val mono up">3562.50</div><div class="note">+0.25%</div></div>
+<div class="kpi"><div class="lab">深证成指 12-29</div><div class="val mono up">10317.81</div><div class="note">+0.42%</div></div>
+<div class="kpi"><div class="lab">创业板指 12-29</div><div class="val mono up">2199.48</div><div class="note">+0.23%</div></div>
+<div class="kpi"><div class="lab">沪深两市成交额</div><div class="val mono ">1.1644万亿</div><div class="note">三市不足1.2万亿</div></div>
+<div class="kpi"><div class="lab">主力资金净流入</div><div class="val mono up">+96.08亿</div><div class="note">计算机+52.21亿居首</div></div>
+<div class="kpi"><div class="lab">窗口快讯 / 公告</div><div class="val mono ">811 / 2389</div><div class="note">24小时跨日统计</div></div>
+</div></header>
+<section class="sec" id="leads"><div class="sec-head"><h2><span>00</span>重点标记 · 最可能引发异动的 6 条线索</h2><span class="sec-note">置于最醒目处 · 逐条拆解「事件 / 传导逻辑 / 风险 / 相关个股 / 方向 / 星级」</span></div>
+<div class="lead-grid">
+<article class="lead-card side-up"><div class="lead-top"><span class="lead-no">01</span><span class="lead-tag">政策 · 稳市与增量资金</span><span class="lead-dir up">向上 · 偏多</span><span class="stars" aria-label="强度★★★★☆">★★★★☆</span></div>
+<h3>央企常态化稳市机制落地＋创业板做市商制度实施，央行2000亿逆回购呵护跨年</h3><div class="lead-body">
+<p><span class="k k-ev">事件</span>12-29 18:30 国务院国资委就健全中央企业常态化稳市机制答记者问，明确指导中国诚通、中国国新及具备条件的央企用好用足股票回购增持贷款，对稳市成效在考核中加分；2024年以来央企累计增持控股上市公司股票超400亿元。同日深交所发布创业板股票做市交易业务细则与指南，科创板做市指南修订；央行12-29开展2000亿元7天期逆回购＋1030亿元隔夜逆回购（当日净回笼1530亿元）。证监会研究推出主动ETF联接基金及第二批主动ETF；四季度以来宽基ETF累计净流入10144.80亿元。</p>
+<p><span class="k k-lg">传导逻辑</span>制度端“稳市力量”由点及面（央企回购增持＋做市商流动性＋ETF长钱），直接改善年末风险偏好与大盘蓝筹/宽基成分股的边际买盘；跨年流动性呵护降低资金面扰动，若ETF延续净申购，利于指数震荡区间下沿抬升。</p>
+<p><span class="k k-rk">风险</span>政策偏中长期托底而非单点刺激，净回笼1530亿元显示流动性投放并非大水漫灌；中央企业回购增持受考核与资金约束，短期对指数弹性有限；若外部风险发酵，做市商制度难以完全对冲波动。</p>
+<p><span class="k k-st">相关个股</span><br><div class="stocks-line"><span class="chip">招商银行（600036）44.75元 <span class="mono up">+1.20%</span></span><span class="chip">中信证券（600030）25.59元 <span class="mono up">+0.47%</span></span><span class="chip">农业银行（601288）7.74元 <span class="mono up">+1.44%</span></span><span class="chip">中国平安（601318）55.33元 <span class="mono up">+0.42%</span></span><span class="chip">紫光股份（000938）24.26元 <span class="mono up">+7.16%</span></span></div><span style="font-size:11.5px;color:var(--dim)">（以上为 2026-12-29 收盘价与涨跌幅，非今日实时价；相关宽基ETF与央企控股上市公司为主要承接方向）</span></p>
+</div></article>
+<article class="lead-card side-mix"><div class="lead-top"><span class="lead-no">02</span><span class="lead-tag">政策 · 2027“两新”国补</span><span class="lead-dir mix">分化 · 结构偏多</span><span class="stars" aria-label="强度★★★★★">★★★★★</span></div>
+<h3>2027年“两新”政策发布：新购新能源乘用车与家庭清洁机器人入补，手机退出全国统一支持</h3><div class="lead-body">
+<p><span class="k k-ev">事件</span>12-29 国家发改委、财政部印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》，由超长期特别国债支持；维持新能源汽车报废及置换更新补贴并新增新购补贴（单车最高1.3万元），消费品以旧换新聚焦3类：家庭安全节能适老更新改造、家庭清洁机器人购置等。手机、冰箱、电视等不再进入全国统一补贴范围。六部门同步将四类贷款贴息政策延至2027年底。</p>
+<p><span class="k k-lg">传导逻辑</span>补贴由“广撒网家电换新”转向“精准安全/适老/智能刚需”，新增新能源乘用车首购与扫地机器人直接扩大潜在需求池，利好整车、清洁电器与上游零部件；手机及传统大家电退出全国统一补贴则形成预期差，需警惕相关消费电子承压。</p>
+<p><span class="k k-rk">风险</span>补贴细则、地方配套与资金拨付节奏尚待落地；乘用车内需修复仍受价格竞争与居民收入预期制约；扫地机器人渗透率提升伴随竞争加剧，政策红利可能部分被促销折扣抵消。</p>
+<p><span class="k k-st">相关个股</span><br><div class="stocks-line"><span class="chip">比亚迪（002594）74.01元 <span class="mono up">+0.90%</span></span><span class="chip">石头科技（688169）160.00元 <span class="mono up">+0.19%</span></span><span class="chip">科沃斯（603486）53.43元 <span class="mono up">+0.09%</span></span><span class="chip">美的集团（000333）95.16元 <span class="mono down">-0.08%</span></span><span class="chip">宁德时代（300750）206.71元 <span class="mono down">-1.04%</span></span></div><span style="font-size:11.5px;color:var(--dim)">（以上为 2026-12-29 收盘价与涨跌幅，非今日实时价；清洁机器人与整车受益，传统家电/手机链存在分化）</span></p>
+</div></article>
+<article class="lead-card side-up"><div class="lead-top"><span class="lead-no">03</span><span class="lead-tag">事件 · AI安全与网安主线</span><span class="lead-dir up">向上 · 高拥挤</span><span class="stars" aria-label="强度★★★★★">★★★★★</span></div>
+<h3>公安部通报银企直联遭AI攻击＋谷歌Gemini代码失窃，网安主线再获强催化</h3><div class="lead-body">
+<p><span class="k k-ev">事件</span>12-29 15:53 公安部刑侦局通报黑客借助AI批量扫描企业OA/ERP、伪造付款指令盗窃银企直联账户资金，要求企事业单位立即排查；深圳市地方金融管理局同步发布风险提示。12-30早间谷歌披露两款Gemini 4模型测试环境遭入侵、代码失窃，FBI介入调查；周鸿祎称AI攻击已基本全自动。12-29 A股网络安全掀涨停潮，永信至诚、奇安信、飞天诚信、盛邦安全等20cm涨停，天融信10天6板。</p>
+<p><span class="k k-lg">传导逻辑</span>国家级安全通报与全球头部AI厂商入侵事件叠加，把“AI攻防”从题材预期推向合规与预算刚性支出，金融、政企安全应急采购及抗量子密码/身份认证方向有望获得订单增量；但板块已连续放量大涨，短线更考验承接与分化。</p>
+<p><span class="k k-rk">风险</span>拥挤度极高，多家连板股已澄清AI安全业务收入占比小（天融信称暂未形成后量子密码收入、通鼎互联称不涉及AI网安）；永信至诚实控人被留置叠加高位筹码，可能触发板块情绪退潮与获利回吐。</p>
+<p><span class="k k-st">相关个股</span><br><div class="stocks-line"><span class="chip">奇安信（688561）37.62元 <span class="mono up">+20.00%</span></span><span class="chip">天融信（002212）10.25元 <span class="mono up">+9.98%</span></span><span class="chip">启明星辰（002439）19.36元 <span class="mono up">+10.00%</span></span><span class="chip">深信服（300454）177.62元 <span class="mono up">+6.36%</span></span><span class="chip">飞天诚信（300386）16.08元 <span class="mono up">+14.78%</span></span><span class="chip">中国长城（000066）13.32元 <span class="mono up">+9.99%</span></span></div><span style="font-size:11.5px;color:var(--dim)">（以上为 2026-12-29 收盘价与涨跌幅，非今日实时价；12-29收盘均经行情核对；关注高位分化与业绩兑现）</span></p>
+</div></article>
+<article class="lead-card side-mix"><div class="lead-top"><span class="lead-no">04</span><span class="lead-tag">产业 · 算力与存储分化</span><span class="lead-dir mix">结构分化</span><span class="stars" aria-label="强度★★★★☆">★★★★☆</span></div>
+<h3>摩尔线程发布旗舰GPU＋800G光模块涨价获证，但存储Q1涨价收敛、美股存储链重挫</h3><div class="lead-body">
+<p><span class="k k-ev">事件</span>12-29 摩尔线程发布旗舰GPU S6000、超节点C256并宣布全国产化“庐山”工程；多家A股光模块公司确认800G现货涨价、上游物料紧张。12-30早间消息称银行系金租全年扫货算力设备超600亿元，三大运营商明确2027年“人工智能+”重点任务；但TrendForce预计2027Q1 DRAM涨速放缓、NAND转跌，美股美光跌超4%、SK海力士跌超3%，纳指收跌0.61%。</p>
+<p><span class="k k-lg">传导逻辑</span>算力硬件内部出现景气分层：国产GPU、光模块与智算中心资本开支仍有产业催化与价格支撑；存储链则面临涨价斜率放缓与估值消化，开盘可能呈现“光模块/算力强、存储弱”的跷跷板，需防高位科技股跟随美股回调。</p>
+<p><span class="k k-rk">风险</span>美股科技与存储链走弱可能压制A股开盘情绪；光模块涨价尚未全面反映到报表，部分公司已澄清；半导体板块2026年波动率创2002年以来高位，日内振幅风险放大。</p>
+<p><span class="k k-st">相关个股</span><br><div class="stocks-line"><span class="chip">摩尔线程（688795）320.82元 <span class="mono up">+0.22%</span></span><span class="chip">中际旭创（300308）382.32元 <span class="mono up">+3.60%</span></span><span class="chip">天孚通信（300394）131.10元 <span class="mono up">+3.15%</span></span><span class="chip">海光信息（688041）184.00元 <span class="mono up">+4.48%</span></span><span class="chip">澜起科技（688008）136.10元 <span class="mono up">+2.18%</span></span><span class="chip">寒武纪（688256）841.47元 <span class="mono up">+0.18%</span></span></div><span style="font-size:11.5px;color:var(--dim)">（以上为 2026-12-29 收盘价与涨跌幅，非今日实时价；国产算力与光模块偏强，存储链短期承压）</span></p>
+</div></article>
+<article class="lead-card side-down"><div class="lead-top"><span class="lead-no">05</span><span class="lead-tag">海外 · 地缘与利率</span><span class="lead-dir down">向下 · 外部扰动</span><span class="stars" aria-label="强度★★★★☆">★★★★☆</span></div>
+<h3>美古谈判与霍尔木兹LNG船遇袭并存，中概金龙指数跌3.79%、1月加息概率升至85%</h3><div class="lead-body">
+<p><span class="k k-ev">事件</span>12-30早间特朗普称美古谈判进展“非常顺利”，但古巴称武装部队全面战备、中方在安理会强烈谴责美方军事行动；卡塔尔一艘LNG运输船在霍尔木兹海峡遭不明物体击中，伊朗称三艘油轮触雷。美股三大指数集体收跌，纳斯达克中国金龙指数跌3.79%，美元指数升至106.78创2025年3月以来新高，CME显示美联储1月加息25bp概率85%；WTI原油结算78.93美元跌1.20%，现货黄金失守3550美元。</p>
+<p><span class="k k-lg">传导逻辑</span>地缘风险未消但油价回落，说明市场更关注“冲突可控＋强美元/高利率”组合：外资风险偏好下移对A股尤其成长股估值形成压制，油气与油运或有避险脉冲，黄金与贵金属短线承压，人民币汇率与北向资金流向成为观察点。</p>
+<p><span class="k k-rk">风险</span>特朗普表态反复，美古谈判若破裂或霍尔木兹航道风险升级，油价与航运保费可能急升；1月加息预期若继续强化，将进一步压制全球风险资产与新兴市场流动性。</p>
+<p><span class="k k-st">相关个股</span><br><div class="stocks-line"><span class="chip">中国石油（601857）12.80元 <span class="mono down">-0.70%</span></span><span class="chip">中国海油（600938）31.09元 <span class="mono down">-0.16%</span></span><span class="chip">中远海能（600026）17.65元 <span class="mono up">+1.15%</span></span><span class="chip">招商轮船（601872）15.95元 <span class="mono up">+1.92%</span></span><span class="chip">紫金矿业（601899）24.50元 <span class="mono down">-0.33%</span></span></div><span style="font-size:11.5px;color:var(--dim)">（以上为 2026-12-29 收盘价与涨跌幅，非今日实时价；油气/油运为避险脉冲方向，贵金属与成长估值承压）</span></p>
+</div></article>
+<article class="lead-card side-down"><div class="lead-top"><span class="lead-no">06</span><span class="lead-tag">风险 · 向下异动与解禁</span><span class="lead-dir down">向下 · 避雷</span><span class="stars" aria-label="强度★★★★☆">★★★★☆</span></div>
+<h3>永信至诚实控人被留置、京东方A海外工厂火灾、今日222.06亿元限售股解禁</h3><div class="lead-body">
+<p><span class="k k-ev">事件</span>12-29 19:45 20CM涨停的永信至诚公告实控人、董事长蔡晶晶被监察机关留置；梦网科技子公司遭合同诈骗涉案预付款约2.34亿元；京东方A下属墨西哥工厂火灾预计直接财产损失不超6500万美元；天齐锂业遭合资方索赔税款最高6.77亿澳元；300430被证监会立案。12-30 共有12家公司限售股解禁，合计市值222.06亿元，其中强一股份193.9亿元。12-30 09:23集合竞价永信至诚参考价15.26元，较19.07元收盘价低19.98%。</p>
+<p><span class="k k-lg">传导逻辑</span>高位人气股突发治理风险会直接冲击连板梯队情绪，叠加大额解禁与个股业绩/资产损失，今日开盘相关题材易出现“高位杀跌、资金转向低位补涨”的切换；须区分事件性冲击与基本面永久损伤。</p>
+<p><span class="k k-rk">风险</span>集合竞价参考价并非最终成交价，盘中可能打开跌停；京东方A损失额为初步评估上限、保险理赔与停工影响未定；解禁实际减持节奏取决于股东意愿，不宜简单线性外推。</p>
+<p><span class="k k-st">相关个股</span><br><div class="stocks-line"><span class="chip">永信至诚（688244）19.07元 <span class="mono up">+20.01%</span></span><span class="chip">梦网科技（002123）6.35元 <span class="mono up">+2.09%</span></span><span class="chip">京东方A（000725）4.17元 <span class="mono up">+1.71%</span></span><span class="chip">天齐锂业（002466）30.70元 <span class="mono down">-1.70%</span></span><span class="chip">中公教育（002607）0.83元 <span class="mono down">-9.78%</span></span></div><span style="font-size:11.5px;color:var(--dim)">（以上为 2026-12-29 收盘价与涨跌幅，非今日实时价；12-29收盘价与涨跌幅已核对；永信至诚另附竞价参考）</span></p>
+</div></article>
+</div></section>
+<section class="sec" id="market"><div class="sec-head"><h2><span>01</span>第一部分 · 昨日盘面</h2><span class="sec-note">2026-12-29（周二）开市 · 收盘数据与资金流向</span></div>
+<div class="grid3">
+<div class="panel"><h3>指数与成交额</h3><div class="tbl-scroll"><table><thead><tr><th>指数</th><th>收盘</th><th>涨跌幅</th><th>备注</th></tr></thead><tbody>
+<tr><td>上证指数 <span class="tag mono">000001</span></td><td class="mono">3562.50</td><td class="mono up">+0.25%</td><td class="wrapcell" style="color:var(--muted)">开盘3554.26，最高3568.85</td></tr>
+<tr><td>深证成指 <span class="tag mono">399001</span></td><td class="mono">10317.81</td><td class="mono up">+0.42%</td><td class="wrapcell" style="color:var(--muted)">冲高回落</td></tr>
+<tr><td>创业板指 <span class="tag mono">399006</span></td><td class="mono">2199.48</td><td class="mono up">+0.23%</td><td class="wrapcell" style="color:var(--muted)">盘中一度涨超1.5%</td></tr>
+<tr><td>沪深300 <span class="tag mono">000300</span></td><td class="mono">3912.01</td><td class="mono up">+0.31%</td><td class="wrapcell" style="color:var(--muted)">成交额3235.17亿元</td></tr>
+<tr><td>科创50 <span class="tag mono">000688</span></td><td class="mono">1216.62</td><td class="mono up">+0.38%</td><td class="wrapcell" style="color:var(--muted)">半导体产业链催化</td></tr>
+</tbody></table></div><p style="font-size:12px;color:var(--muted);margin-top:9px">沪深两市成交额 <b class="mono">11644.38亿元</b>（1.1644万亿），三市合计不足1.2万亿；ETF两市成交4626.26亿元，较上日增114.09亿元。指数收盘点位经新浪/腾讯日K与证券时报交叉核对。</p></div>
+<div class="panel"><h3>主力资金流向（证券时报·数据宝口径）</h3>
+<ul class="news-list">
+<li>全天主力资金净流入 <b class="mono up">+96.08亿元</b>；创业板 <b class="mono up">+21.41亿元</b>、科创板 <b class="mono up">+8.95亿元</b>、沪深300成份股 <b class="mono up">+41.58亿元</b>。</li>
+<li>申万一级行业 13 个净流入、18 个净流出；流入前三：计算机 <b class="mono up">+52.21亿元</b>（+2.45%）、通信 <b class="mono up">+49.70亿元</b>（+1.87%）、电子 <b class="mono up">+22.20亿元</b>（+0.92%）。</li>
+<li>流出前三：电力设备 <b class="mono down">-20.75亿元</b>（-1.25%）、有色金属 <b class="mono down">-8.73亿元</b>、医药生物 <b class="mono down">-8.00亿元</b>。</li>
+<li>个股净流入居前：中际旭创 <b class="mono up">+15.67亿元</b>（+3.60%）、中国长城 +8.86亿元、紫光股份 +8.00亿元；净流出居前：招商银行 -3.78亿元、神州信息 -3.23亿元、阳光电源 -2.29亿元。</li>
+<li>Wind 实时监测口径（含大单差异）：申万计算机获逾146亿元主力净流入，5G应用概念逾95亿元；两口径统计方法不同。</li>
+</ul></div>
+<div class="panel"><h3>涨跌家数与市场宽度</h3>
+<ul class="news-list">
+<li>可交易A股：<b class="mono up">上涨 3472 只</b>（占比 62.27%）、<b class="mono down">下跌 1954 只</b>（证券时报·数据宝口径）。</li>
+<li>涨停 <b class="mono up">69 只</b>，盘中触板 21 只，封板率 76.67%；午间曾录得 52 只涨停、21 只跌停。</li>
+<li>11:30 全市场超 3400 股飘红；沪深两市成交额 14:16 突破 1 万亿元，较上日同时放量超 300 亿元。</li>
+<li>两市融资余额（截至12-29）21519.71亿元，较前一交易日减少 8.74 亿元；ETF两市融资融券余额 1287.76 亿元，增加 2.68 亿元。</li>
+</ul></div></div>
+<div class="grid2" style="margin-top:14px">
+<div class="panel"><h3>异动板块与板块表现</h3><ul class="news-list">
+<li><b>领涨主线 · 网络安全/信息安全掀涨停潮</b>：永信至诚、奇安信、飞天诚信、云涌科技、普联软件、盛邦安全等20cm涨停，天融信10天6板（连续第4日涨停），启明星辰3天2板，中国长城、中新赛克、海能达、航天信息批量涨停；信创ETF汇添富午盘领涨5.29%。</li>
+<li><b>算力硬件·CPO与交换机</b>：菲菱科思20cm涨停，恒为科技、星网锐捷、紫光股份冲击涨停，中际旭创、天孚通信涨超5%，摩尔线程涨超10%；半导体设备与科创200走强。</li>
+<li><b>商业航天与军工</b>：吉利星座一期72星组网收官，卫星ETF永赢盘中涨超2%；华曙高科涨超10%，天奥电子、海能达涨停；3D打印爱司凯20cm涨停。</li>
+<li><b>其他活跃</b>：软件开发、酒店餐饮、计算机设备、IT服务、军工电子、旅游景区、通信设备、航天装备涨幅居前；银行板块招商银行、宁波银行、沪农商行创阶段新高；乳业、黄酒、稀土永磁、可控核聚变盘中拉升。</li>
+<li><b>领跌方向</b>：医疗美容、航空机场、光伏设备、房地产、电池、乘用车表现不佳；深深房A、南山控股、栖霞建设、绿地控股、福星股份、荣盛发展等跌停；中公教育五连跌停，永泰能源、兴源环境收盘价0.95元跌破1元。</li>
+</ul></div>
+<div class="panel"><h3>申万一级行业涨跌幅与主力资金（12-29）</h3><div class="tbl-scroll"><table><thead><tr><th>行业</th><th>涨跌幅</th><th>主力净流入(亿元)</th><th>方向</th></tr></thead><tbody>
+<tr><td>计算机</td><td class="mono up">+2.45%</td><td class="mono up">+52.21%</td><td>净流入</td></tr>
+<tr><td>通信</td><td class="mono up">+1.87%</td><td class="mono up">+49.70%</td><td>净流入</td></tr>
+<tr><td>社会服务</td><td class="mono up">+1.35%</td><td class="mono up">+4.85%</td><td>净流入</td></tr>
+<tr><td>汽车</td><td class="mono up">+1.17%</td><td class="mono up">+12.96%</td><td>净流入</td></tr>
+<tr><td>机械设备</td><td class="mono up">+1.16%</td><td class="mono up">+15.83%</td><td>净流入</td></tr>
+<tr><td>电子</td><td class="mono up">+0.92%</td><td class="mono up">+22.20%</td><td>净流入</td></tr>
+<tr><td>银行</td><td class="mono up">+0.93%</td><td class="mono up">+1.08%</td><td>净流入</td></tr>
+<tr><td>国防军工</td><td class="mono up">+0.88%</td><td class="mono up">+2.65%</td><td>净流入</td></tr>
+<tr><td>房地产</td><td class="mono down">-1.02%</td><td class="mono down">-3.96%</td><td>净流出</td></tr>
+<tr><td>钢铁</td><td class="mono down">-1.08%</td><td class="mono down">-1.19%</td><td>净流出</td></tr>
+<tr><td>美容护理</td><td class="mono down">-1.37%</td><td class="mono up">+1.87%</td><td>净流入</td></tr>
+<tr><td>电力设备</td><td class="mono down">-1.25%</td><td class="mono down">-20.75%</td><td>净流出</td></tr>
+<tr><td>公用事业</td><td class="mono down">-0.77%</td><td class="mono down">-6.37%</td><td>净流出</td></tr>
+<tr><td>有色金属</td><td class="mono up">+0.02%</td><td class="mono down">-8.73%</td><td>净流出</td></tr>
+<tr><td>医药生物</td><td class="mono up">+0.25%</td><td class="mono down">-8.00%</td><td>净流出</td></tr>
+<tr><td>基础化工</td><td class="mono down">-0.14%</td><td class="mono down">-6.99%</td><td>净流出</td></tr>
+</tbody></table></div><p style="font-size:11.5px;color:var(--dim);margin-top:8px">来源：证券时报网·数据宝《12月29日主力资金流向日报》（2026-12-29 16:39）。表格可横向局部滚动。</p></div>
+</div></section>
+<section class="sec" id="news"><div class="sec-head"><h2><span>02</span>第二部分 · 跨日新闻</h2><span class="sec-note">窗口 2026-12-29 09:00 → 2026-12-30 09:22 · 811 条快讯 / 2389 条窗口内新增公告</span></div>
+<div class="grid2">
+<div class="panel"><h3>按小时分布（811 条，24 个小时段）</h3><div class="hours-box"><div class="hours-inner"><div class="hours">
+<div class="hcol"><span class="hval">50</span><div class="hbar peak" style="height:65px"></div><span class="hlab">29:09</span></div>
+<div class="hcol"><span class="hval">66</span><div class="hbar peak" style="height:86px"></div><span class="hlab">29:10</span></div>
+<div class="hcol"><span class="hval">54</span><div class="hbar peak" style="height:70px"></div><span class="hlab">29:11</span></div>
+<div class="hcol"><span class="hval">22</span><div class="hbar" style="height:29px"></div><span class="hlab">29:12</span></div>
+<div class="hcol"><span class="hval">39</span><div class="hbar" style="height:51px"></div><span class="hlab">29:13</span></div>
+<div class="hcol"><span class="hval">41</span><div class="hbar" style="height:53px"></div><span class="hlab">29:14</span></div>
+<div class="hcol"><span class="hval">44</span><div class="hbar" style="height:57px"></div><span class="hlab">29:15</span></div>
+<div class="hcol"><span class="hval">52</span><div class="hbar peak" style="height:68px"></div><span class="hlab">29:16</span></div>
+<div class="hcol"><span class="hval">50</span><div class="hbar peak" style="height:65px"></div><span class="hlab">29:17</span></div>
+<div class="hcol"><span class="hval">42</span><div class="hbar" style="height:55px"></div><span class="hlab">29:18</span></div>
+<div class="hcol"><span class="hval">39</span><div class="hbar" style="height:51px"></div><span class="hlab">29:19</span></div>
+<div class="hcol"><span class="hval">30</span><div class="hbar" style="height:39px"></div><span class="hlab">29:20</span></div>
+<div class="hcol"><span class="hval">17</span><div class="hbar" style="height:22px"></div><span class="hlab">29:21</span></div>
+<div class="hcol"><span class="hval">23</span><div class="hbar" style="height:30px"></div><span class="hlab">29:22</span></div>
+<div class="hcol"><span class="hval">30</span><div class="hbar" style="height:39px"></div><span class="hlab">29:23</span></div>
+<div class="hcol"><span class="hval">11</span><div class="hbar" style="height:14px"></div><span class="hlab">30:00</span></div>
+<div class="hcol"><span class="hval">12</span><div class="hbar" style="height:16px"></div><span class="hlab">30:01</span></div>
+<div class="hcol"><span class="hval">16</span><div class="hbar" style="height:21px"></div><span class="hlab">30:02</span></div>
+<div class="hcol"><span class="hval">10</span><div class="hbar" style="height:13px"></div><span class="hlab">30:03</span></div>
+<div class="hcol"><span class="hval">5</span><div class="hbar" style="height:7px"></div><span class="hlab">30:04</span></div>
+<div class="hcol"><span class="hval">10</span><div class="hbar" style="height:13px"></div><span class="hlab">30:05</span></div>
+<div class="hcol"><span class="hval">18</span><div class="hbar" style="height:23px"></div><span class="hlab">30:06</span></div>
+<div class="hcol"><span class="hval">56</span><div class="hbar peak" style="height:73px"></div><span class="hlab">30:07</span></div>
+<div class="hcol"><span class="hval">54</span><div class="hbar peak" style="height:70px"></div><span class="hlab">30:08</span></div>
+<div class="hcol"><span class="hval">20</span><div class="hbar" style="height:26px"></div><span class="hlab">30:09</span></div>
+</div></div></div><p style="font-size:12px;color:var(--muted);margin-top:6px">峰值：12-29 10时（66条）、07时（56条）、11时（54条）、08时（54条）；12-30 09时仅统计至 09:22（20条）。</p></div>
+<div class="panel"><h3>主题聚类（互斥归类，9 组）</h3>
+<div class="cluster-row c-0"><span class="cluster-name">AI安全与网络安全</span><div class="cluster-bar"><div class="cluster-fill" style="width:7.4%"></div></div><span class="cluster-num">60 条 · 7.4%</span></div>
+<div class="cluster-row c-1"><span class="cluster-name">2027两新与扩内需</span><div class="cluster-bar"><div class="cluster-fill" style="width:5.2%"></div></div><span class="cluster-num">42 条 · 5.2%</span></div>
+<div class="cluster-row c-2"><span class="cluster-name">地缘与海外市场</span><div class="cluster-bar"><div class="cluster-fill" style="width:34.8%"></div></div><span class="cluster-num">282 条 · 34.8%</span></div>
+<div class="cluster-row c-3"><span class="cluster-name">算力半导体与硬科技</span><div class="cluster-bar"><div class="cluster-fill" style="width:14.1%"></div></div><span class="cluster-num">114 条 · 14.1%</span></div>
+<div class="cluster-row c-4"><span class="cluster-name">能源电力与周期产业</span><div class="cluster-bar"><div class="cluster-fill" style="width:6.0%"></div></div><span class="cluster-num">49 条 · 6.0%</span></div>
+<div class="cluster-row c-5"><span class="cluster-name">医药消费与民生</span><div class="cluster-bar"><div class="cluster-fill" style="width:8.6%"></div></div><span class="cluster-num">70 条 · 8.6%</span></div>
+<div class="cluster-row c-6"><span class="cluster-name">地产金融与汇率</span><div class="cluster-bar"><div class="cluster-fill" style="width:3.9%"></div></div><span class="cluster-num">32 条 · 3.9%</span></div>
+<div class="cluster-row c-7"><span class="cluster-name">稳市政策与资本市场</span><div class="cluster-bar"><div class="cluster-fill" style="width:11.6%"></div></div><span class="cluster-num">94 条 · 11.6%</span></div>
+<div class="cluster-row c-8"><span class="cluster-name">公司公告与其他</span><div class="cluster-bar"><div class="cluster-fill" style="width:8.4%"></div></div><span class="cluster-num">68 条 · 8.4%</span></div>
+<p style="font-size:11.8px;color:var(--muted);margin-top:10px">按标题与摘要关键词优先级互斥归类；一条快讯仅计入一组，可能存在一词多义。公告侧：东方财富公告接口按 12-29 至 12-30 日期检索共 4369 条，按窗口 display_time 过滤后为 <b class="mono">2389 条</b>（集中于 12-29 15—20 时）。</p></div>
+</div>
+<div class="note-grid" style="margin-top:16px">
+<article class="note-card c-0"><div class="note-head"><h3>AI安全与网络安全</h3><span class="cnt">60 条</span></div><ul class="news-list">
+<li><span class="t">12-29 15:53</span><span class="ttl">公安部刑侦局：银企直联遭AI攻击 请企事业单位立即排查安全风险</span><br><span class="sm">公安部刑侦局微信公众号发文，近日，网络黑客借助AI攻击全球金融系统，多家支付机构的银企直联业务端口遭到入侵，已有企业账户资金被盗。黑客借助AI工具批量扫描企业OA、ERP系统，查找系统漏洞，获取控制权限，伪造付款指令，盗窃企业资金。犯罪分子往往在周末、节假日、夜间作案，受害单位发现报案不及时，资金拦截追缴难度大。不管是大企业还是小公司，只要使用了银企直联系统自动转账，就可能…</span></li>
+<li><span class="t">12-29 16:27</span><span class="ttl">周鸿祎：AI攻击智能体已基本全自动 入侵到资金转移以小时甚至分钟计</span><br><span class="sm">360集团就“银企支付ERP被攻击”事件举办媒体说明会。集团董事长周鸿祎表示，攻击智能体相当于蒸馏了高水平黑客的经验，借助AI提升了整个黑客的能力。他强调，不能仅将AI攻击视为帮助人找漏洞，目前这种攻击智能体的能力已非常完整，从规划方案、寻找突破点、扫描漏洞到利用漏洞编写代码，实现了基本全自动，人只需下达一个指令。</span></li>
+<li><span class="t">12-30 00:39</span><span class="ttl">谷歌两款Gemini 4模型代码失窃 尚未披露是否涉及模型权重</span><br><span class="sm">随着全球AI竞争日趋激烈，科技巨头的核心技术资产正成为黑客觊觎的目标。美国科技巨头谷歌当地时间周二确认，圣诞节期间公司遭遇网络入侵，两款Gemini 4模型代码失窃。</span></li>
+<li><span class="t">12-29 18:15</span><span class="ttl">AI攻击全球金融系统！“信”字辈股票火了</span><br><span class="sm">当下，AI所引发的安全风险正在资本市场刮起旋风。12月29日，A股网络安全、数据安全等题材走强。这些题材中，由于不少涨幅靠前的个股简称中含有“信”字，“信”字辈成为了市场焦点。比如永信至诚、奇安信、天融信、航天信息均是涨停收盘。</span></li>
+<li><span class="t">12-29 16:55</span><span class="ttl">10天6板天融信：公司暂未形成后量子密码相关产品收入</span><br><span class="sm">天融信(002212.SZ)公告称，公司注意到近期后量子密码相关报道引发市场大量关注和讨论，同时，AI安全亦受到市场持续关注。目前国内后量子密码算法标准尚未发布，公司暂未形成后量子密码相关产品收入；公司AI安全业务处于初期发展阶段，市场需求尚在发展过程中，暂未形成大规模收入，不会对公司当期经营业绩产生重大影响。上述业务存在市场发展节奏的不确定性，及公司拓展进度、盈利贡献不及…</span></li>
+<li><span class="t">12-29 19:45</span><span class="ttl">20CM涨停永信至诚：实际控制人、董事长蔡晶晶被留置</span><br><span class="sm">永信至诚(688244.SH)公告称，公司近日收到相关监察机关通知，公司实际控制人、董事长蔡晶晶被有关监察机关留置。公司控制权未发生变化，其他董事和高级管理人员均正常履职，生产经营管理情况正常，上述事项不会对公司生产经营管理产生重大影响。</span></li>
+</ul></article>
+<article class="note-card c-1"><div class="note-head"><h3>2027两新与扩内需</h3><span class="cnt">42 条</span></div><ul class="news-list">
+<li><span class="t">12-30 01:48</span><span class="ttl">2027年“两新”政策发布 新购新能源乘用车、家庭清洁机器人等纳入“国补”</span><br><span class="sm">12月29日，国家发展改革委、财政部印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》（以下简称《通知》），明确2027年“两新”政策的支持范围、补助标准、实施方式等。</span></li>
+<li><span class="t">12-30 08:33</span><span class="ttl">手机国补退出全国统一支持范围 2027年手机市场承压</span><br><span class="sm">新闻联播消息，明年，冰箱、电视、手机等品类不再进入补贴范围。“明年的补贴不再是广撒网的家电换新，而是精准落到了安全、适老和智能刚需上。比如厨房里的燃气安防配件、一级能效燃气灶具和热水器，卫生间的节水器具，还有给老人加装的扶手、淋浴椅等适老化改造，甚至是家庭清洁机器人全都纳入支持范围。”</span></li>
+<li><span class="t">12-30 08:37</span><span class="ttl">2027国补政策新增扫地机器人 板块有望迎来盈利改善周期</span><br><span class="sm">国家发展改革委、财政部近日印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》。2027年消费品以旧换新支持3个类别，家庭安全节能适老更新改造、家庭清洁机器人购置方面：支持居民家庭厨房燃气安防配件和燃烧器具安全节能改造。</span></li>
+<li><span class="t">12-29 16:28</span><span class="ttl">六部门出手！四类贷款贴息政策延至2027年底 财政金融促内需组合拳来了</span><br><span class="sm">财政部、国家发展改革委、工业和信息化部、商务部、中国人民银行、金融监管总局等多部门12月29日发布通知，延续并优化实施财政金融协同促内需政策，助力激发民间投资，促进居民消费。根据《通知》，政策在延长实施期限、增加经办机构、拓展支持范围等方面作出优化调整，自2027年1月1日起施行。</span></li>
+<li><span class="t">12-29 20:32</span><span class="ttl">6部门联合印发《全国城市基础设施建设“十五五”规划》</span><br><span class="sm">记者今天从住房城乡建设部获悉，住房城乡建设部、国家发展改革委、工业和信息化部、交通运输部、国家广播电视总局、国家能源局6部门近日联合印发《全国城市基础设施建设“十五五”规划》，这是住房城乡建设部连续编制的第三个全国城市基础设施建设五年规划，也是指导“十五五”时期城市基础设施建设的统领性文件。</span></li>
+<li><span class="t">12-30 08:13</span><span class="ttl">中信证券：看好乘用车内需企稳与盈利修复带来的板块性机会</span><br><span class="sm">中信证券研报称，12月29日，国家发改委、财政部发布2027年“两新”政策，在维持新能源汽车报废及置换更新补贴力度的基础上，新增新能源汽车新购补贴，单车最高补贴1.3万元。中信证券认为，此次政策由存量更新向新增消费延伸，有望激活潜在首购及增购需求，进一步提升财政资金的撬动效应。看好乘用车内需企稳与盈利修复带来的板块性机会，推荐新能源布局领先、产品覆盖全价格带的头部车企，此外…</span></li>
+</ul></article>
+<article class="note-card c-2"><div class="note-head"><h3>地缘与海外市场</h3><span class="cnt">282 条</span></div><ul class="news-list">
+<li><span class="t">12-30 05:05</span><span class="ttl">美股三大指数集体收跌 存储、加密矿企跌幅居前</span><br><span class="sm">美股三大指数集体收跌，道指跌0.05%，纳指跌0.61%，标普500指数跌0.34%，热门科技股普遍下跌，Anthropic跌超2%，英伟达、谷歌、博通跌超1%。存储、贵金属、加密矿企跌幅居前，美光科技跌超4%，SK海力士跌超3%，西部数据、Circle、Robinhood、泛美白银跌超2%。油气能源、稀土板块走高，埃尼石油、英国石油、康菲石油涨超1%。</span></li>
+<li><span class="t">12-30 05:05</span><span class="ttl">纳斯达克中国金龙指数收跌3.79%</span><br><span class="sm">MAAS跌40.19%，FXHO跌2.82%，世纪互联跌5.64%，哔哩哔哩跌5.37%，天演药业跌4.55%。</span></li>
+<li><span class="t">12-30 07:27</span><span class="ttl">美联储观察：明年1月加息25个基点的概率为85%</span><br><span class="sm">据CME“美联储观察”：美联储明年1月维持利率不变的概率为15%，加息25个基点的概率为85%。美联储到明年3月维持利率不变的概率为4%，累计加息25个基点的概率为33.6%，累计加息50个基点的概率为62.4%。</span></li>
+<li><span class="t">12-30 07:09</span><span class="ttl">卡塔尔一艘液化天然气运输船在霍尔木兹海峡遭袭</span><br><span class="sm">卡塔尔天然气运输公司29日发表声明说，该公司一艘液化天然气运输船28日在通过霍尔木兹海峡时被多个不明物体击中，船体受损，但未造成人员伤亡。</span></li>
+<li><span class="t">12-30 02:18</span><span class="ttl">美元指数扩大涨幅至106.78 续创2025年3月以来最高水平</span><br><span class="sm">美元指数扩大涨幅至106.78，续创2025年3月以来最高水平。</span></li>
+<li><span class="t">12-30 08:54</span><span class="ttl">特朗普称美古正在谈判 进展“非常顺利”</span><br><span class="sm">美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。特朗普称，鲁比奥向古巴方面提出了美方条件，“他一直在与他们沟通，每天、甚至每小时都在谈。我们保留所有选项……我们将采取一切必要措施”。</span></li>
+</ul></article>
+<article class="note-card c-3"><div class="note-head"><h3>算力半导体与硬科技</h3><span class="cnt">114 条</span></div><ul class="news-list">
+<li><span class="t">12-29 10:41</span><span class="ttl">摩尔线程发布旗舰级GPU S6000以及超节点C256</span><br><span class="sm">摩尔线程在MDC 2026上发布新一代旗舰级GPU MTT S6000以及基于其打造的服务器MTT SGX6000H、超节点MTT C256，夸娥（KUAE）十万卡级智算集群方案同步发布，可支撑十万亿参数大模型训练。其中，S6000原生支持FP4至FP64全精度计算，AI算力是上一代S5000的3倍。</span></li>
+<li><span class="t">12-30 05:54</span><span class="ttl">光模块涨价？多家A股公司回应！</span><br><span class="sm">针对近期光模块价格上涨消息，有光模块上市公司向记者承认涨价，近期上游物料持续紧张，同时正在推动国产芯片验证进程。</span></li>
+<li><span class="t">12-30 08:37</span><span class="ttl">存储热潮迎拐点！机构预测：明年Q1 DRAM合约价涨幅收敛 NAND转跌</span><br><span class="sm">2027年存储芯片市场将呈现分化趋势。市场研究机构集邦咨询（TrendForce）最新预计，明年第一季度DRAM价格将继续上涨但涨速有所放缓，而受供应过剩影响，NAND闪存价格或将回落。</span></li>
+<li><span class="t">12-30 00:15</span><span class="ttl">银行系金租狂买算力设备 一机构全年扫货超600亿元</span><br><span class="sm">在高端GPU供给受限的背景下，算力租赁正在放量。据记者统计，12月以来，国银金融租赁股份有限公司（1606.HK，下称国银金租）已披露7笔信息技术计算机设备采购，合计金额约156亿元。叠加此前采购，这家以飞机、船舶租赁起家的老牌金租公司，2026年全年公开披露的算力设备采购金额已超过660亿元。</span></li>
+<li><span class="t">12-30 06:25</span><span class="ttl">锚定“六张网”建设和“人工智能+” 三大电信运营商明确2027年重点任务</span><br><span class="sm">近日，中国联通、中国电信、中国移动相继召开2027年度工作会议。锚定国家“六张网”建设、“人工智能+”行动等顶层部署，三大运营商将2027年发展重心全面聚焦算力网络、人工智能与行业数智化，投资逻辑也进一步转向有效投资、提质增效。</span></li>
+<li><span class="t">12-29 10:01</span><span class="ttl">上海：实施前沿模型“攀峰”计划 攻关十万亿参数级基础模型</span><br><span class="sm">上海市人民政府办公厅印发《上海市关于深入推进“模塑申城”加快智能经济发展的实施方案》。其中提到，加速模型能力迭代提升。围绕模型长程任务推理、低精度训练、超大规模混合专家架构等关键技术，组织开展核心技术攻关工程。实施前沿模型“攀峰”计划，攻关十万亿参数级基础模型。</span></li>
+</ul></article>
+<article class="note-card c-4"><div class="note-head"><h3>能源电力与周期产业</h3><span class="cnt">49 条</span></div><ul class="news-list">
+<li><span class="t">12-30 08:14</span><span class="ttl">广东2027年度中长期电价同比上涨近25% 电力板块或迎基本面拐点</span><br><span class="sm">广发公用团队在2027年度策略中表示，电价面临周期拐点，电力基本面改善确定性强。在煤价上涨驱动电价回升的同时，供需格局也出现反转迹象，一方面需求端新兴产业如算力等有望带动用电量超预期增长，另一方面供给端装机增长放缓，火电核准量下降，风光新增装机大幅放缓，供给增速放缓电力供需反转在即，未来1-2年有望出现供需的明显改善，将支撑电价保持温和上涨。</span></li>
+<li><span class="t">12-30 08:13</span><span class="ttl">中信证券：2027年煤价中枢有望继续抬升 关注三条主线</span><br><span class="sm">中信证券发布煤炭板块2027年投资策略称，2027年行业供给或继续受到安监因素的约束，供给弹性受限，难以恢复到矿难前水平，需求虽缺乏增长动力，但行业供需基本平衡，煤价中枢有望继续抬升，利好板块估值改善及红利龙头稳健增长。建议沿三条主线寻找投资机会：一是红利龙头目前仍有估值提升空间，建议逢低配置、长期持有动力煤红利龙头；二是关注有产能扩张的Alpha公司；三是把握煤价预期差驱…</span></li>
+<li><span class="t">12-30 08:29</span><span class="ttl">华泰证券：电力短期承压 关注公用事业价格改革推进</span><br><span class="sm">华泰证券研报指出，10/11月火电发电量同比增速由降转增，煤价同环比增长，虽盈利受减值影响具有一定不确定性，但华泰证券认为主要火电公司4Q26归母净利或同比承压；10/11月水电发电量同比下滑，不同流域分化；核电稳健运行；1-11月装机增长支撑绿电公司电量同比提升；环保行业垃圾焚烧出海提速，中央经济工作会议明确提出渐进稳妥推进公用事业价格改革。</span></li>
+<li><span class="t">12-29 16:44</span><span class="ttl">国家能源局规范电力新业态并网 明确接入流程和投资运营管理要求</span><br><span class="sm">国家能源局印发《电力领域新业态并网技术经济规范（暂行）》，《规范》共分为6部分。</span></li>
+<li><span class="t">12-29 15:00</span><span class="ttl">国内商品期货收盘 主力合约跌多涨少</span><br><span class="sm">国内商品期货收盘，主力合约跌多涨少。跌幅方面，沪锡跌超5%，欧线集运跌近4%，红枣、多晶硅、苹果跌超3%，聚乙烯、铁矿石、焦煤、国际铜、瓦楞原纸等跌超2%，焦炭、聚丙烯跌近2%，菜粕、沪铜、豆一、沪铝、聚乙烯月均等跌超1%；涨幅方面，铂涨超2%，钯、纯苯、PVC、白糖、原油等涨超1%。</span></li>
+</ul></article>
+<article class="note-card c-5"><div class="note-head"><h3>医药消费与民生</h3><span class="cnt">70 条</span></div><ul class="news-list">
+<li><span class="t">12-29 15:24</span><span class="ttl">单抗联盟集采今日开标 24家企业45个产品拟中选</span><br><span class="sm">今天（29日），首次单克隆抗体类生物药全国集采在安徽合肥开标产生拟中选结果。7个通用名8个品种的单抗类注射剂品种全部采购成功，24家企业的45个产品获得拟中选资格，治疗领域覆盖结直肠癌、肺癌、骨巨细胞瘤、乳腺癌、慢性淋巴细胞白血病等重大疾病，以及类风湿关节炎、强直性脊柱炎、骨质疏松等需要长期用药的慢性疾病。后续中选企业将开展生产供应准备，预计相关患者2027年6月能够用上质…</span></li>
+<li><span class="t">12-30 08:56</span><span class="ttl">4+7扩围后化药国采品种最少！第13批仅28个品种 大幅“瘦身”释放什么信号？</span><br><span class="sm">第十三批国采正式采购目录昨日晚间正式官宣，最终纳入品种仅28个，较预填报阶段的54个近乎腰斩。而正式采购目录&quot;瘦身&quot;之后，正式竞价规则与最高有效申报价的设定，成为相关企业关注的下一个焦点。</span></li>
+<li><span class="t">12-29 15:08</span><span class="ttl">国家卫健委：2027年要全面加强中医药工作 进一步强化生育支持政策保障</span><br><span class="sm">全国卫生与健康工作会议2026年12月28日至29日在北京召开，国家卫生健康委党组书记、主任雷海潮出席会议并讲话。会议强调，2027年是党和国家政治生活中的重要一年。全国卫生健康系统要坚定实施健康优先发展战略，务实开展健康影响评估工作，完善资源投入配置机制，加大公益性投入，深化共建共享。</span></li>
+<li><span class="t">12-29 15:07</span><span class="ttl">国家统计局：2025年全国旅游及相关产业增加值占GDP比重为4.48%</span><br><span class="sm">国家统计局发布数据，经核算，2025年全国旅游及相关产业增加值为62714亿元，占国内生产总值（GDP）的比重为4.48%，比上年提高0.13个百分点。</span></li>
+<li><span class="t">12-30 07:42</span><span class="ttl">经济日报金观平：做强先进制造业这个骨干</span><br><span class="sm">先进制造业之所以先进，是因为其并非某个方面单点突破，而是技术、效率、生态等系统性领先。它既包括新技术催生的新赛道，也包含经过智能化、绿色化改造升级后的传统产业。发展先进制造业，高端化是前行方向，智能化是引擎工具，绿色化是发展底色，融合化是实现路径，四者环环相扣、协同发力形成系统优势。</span></li>
+</ul></article>
+<article class="note-card c-6"><div class="note-head"><h3>地产金融与汇率</h3><span class="cnt">32 条</span></div><ul class="news-list">
+<li><span class="t">12-29 16:31</span><span class="ttl">在岸人民币兑美元收盘报6.67220</span><br><span class="sm">12月29日消息，在岸人民币兑美元收盘报6.67220，较上一交易日上涨120.5点。</span></li>
+<li><span class="t">12-30 09:16</span><span class="ttl">人民币兑美元中间价报6.6998，上调4点</span><br><span class="sm">人民币兑美元中间价报6.6998，上调4点。</span></li>
+<li><span class="t">12-30 08:46</span><span class="ttl">两市融资余额减少8.74亿元</span><br><span class="sm">截至12月29日，上交所融资余额报11340.94亿元，较前一交易日减少2.61亿元；深交所融资余额报10178.77亿元，较前一交易日减少6.13亿元；两市合计21519.71亿元，较前一交易日减少8.74亿元。</span></li>
+<li><span class="t">12-29 16:10</span><span class="ttl">12月29日港股收盘：恒指涨0.5% 恒生科技指数涨0.48%</span><br><span class="sm">恒生指数收报22496.09点，涨112.54点，涨幅0.5%；恒生科技指数收报3512.56点，涨16.84点，涨幅0.48%。恒生指数成分股中联想集团、华虹宏力、潍柴动力涨幅居前，信义光能、美团-W、中国宏桥跌幅靠前。</span></li>
+<li><span class="t">12-30 07:38</span><span class="ttl">告别“躺赢”回归基本面 信用债定价逻辑重塑</span><br><span class="sm">2026年，信用债市场在流动性宽松、“资产荒”延续、信用风险持续重估的交织中走完了一年。全年行情主线呈现信用利差持续压缩至历史低位、主体资质定价显著分化、城投化债稳步推进但尾部风险扰动反复的特征。分析人士认为，当前信用债市场已经告别过去简单的“票息躺赢”逻辑，投资重心已转向精细化信用筛选、权衡收益与风险。</span></li>
+<li><span class="t">12-30 08:50</span><span class="ttl">从“救个股”到“稳指数”：股票ETF打开稳市新界面</span><br><span class="sm">数据显示，截至2026年12月25日，四季度以来股票型ETF净流入9908.14亿元，宽基ETF成为绝对主力，其中跟踪沪深300指数的ETF合计净流入4269.34亿元、占四季度净流入的43.1%，跟踪科创50指数的ETF净流入1577.15亿元，前六大宽基指数合计占比94.7%。</span></li>
+</ul></article>
+<article class="note-card c-7"><div class="note-head"><h3>稳市政策与资本市场</h3><span class="cnt">94 条</span></div><ul class="news-list">
+<li><span class="t">12-30 07:14</span><span class="ttl">呵护跨年流动性 央行开展两千亿元七天期逆回购</span><br><span class="sm">为保持银行体系流动性充裕，人民银行12月29日以固定数量、利率招标、多重价位中标方式开展2000亿元7天期逆回购操作。当天，央行还以固定利率、数量招标方式开展了1030亿元隔夜逆回购操作，全额满足了一级交易商需求。由于当天公开市场有560亿元隔夜逆回购和4000亿元14天期逆回购到期，央行在29日实现净回笼1530亿元。</span></li>
+<li><span class="t">12-29 18:30</span><span class="ttl">国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问</span><br><span class="sm">贯彻落实中央经济工作会议关于“完善资本市场稳市机制，促进资本市场平稳健康发展”要求和国务院常务会议工作部署，国务院国资委配合中国证监会等有关部门，建立健全中央企业常态化稳市机制，积极维护资本市场稳定。</span></li>
+<li><span class="t">12-29 16:31</span><span class="ttl">证监会：正在研究推出一批主动ETF联接基金 并研究推出第二批主动ETF</span><br><span class="sm">记者了解到，首批主动ETF上市首月以来运行平稳，市场认可度高，为后续产品扩容增量奠定了良好基础。据悉，近期证监会正在研究推出一批主动ETF联接基金，并在此基础上研究推出第二批主动ETF。</span></li>
+<li><span class="t">12-30 07:02</span><span class="ttl">创业板做市商制度落地 稳市力量进一步壮大 科创板优化做市商管理</span><br><span class="sm">业内人士看来，创业板引入做市商制度是深化创业板改革的重要举措，补齐了制度短板，进一步健全完善A股市场基础制度。创业板股票在竞价交易的基础上引入做市商机制，能够丰富市场参与主体，提升投资机构和交易策略多元化水平，有助于壮大稳市力量，提高定价效率，降低交易成本，减少股价波动，增强市场韧性。</span></li>
+<li><span class="t">12-30 07:30</span><span class="ttl">四季度以来宽基ETF累计净流入突破万亿元</span><br><span class="sm">数据显示，第四季度以来截至12月28日，宽基ETF累计净流入10144.80亿元，较去年同期（837.53亿元）显著增长。从单只产品来看，四季度以来，沪深300ETF华泰柏瑞、创业板ETF易方达、沪深300ETF易方达均获逾千亿元资金净流入，金额分别为1810.04亿元、1161.06亿元、1030.83亿元。</span></li>
+<li><span class="t">12-30 09:06</span><span class="ttl">12月29日ETF资金整体净申购189.06亿元</span><br><span class="sm">数据显示，2026年12月29日，ETF资金整体净申购189.06亿元，股票型净申购22.49亿元，宽基型净申购5.89亿元。</span></li>
+<li><span class="t">12-29 23:47</span><span class="ttl">人大常委会｜财政预算事项备案审查工作取得新进展</span><br><span class="sm">全国人大常委会预算工作委员会关于2026年财政预算事项备案审查工作情况的报告于12月29日提请全国人大常委会会议审议。根据报告，2026年，预算工委持续推动改进备案工作，努力提高备案的及时性和覆盖面，不断提高审查工作质量，推动改进预算管理、完善财税制度和政策措施，备案审查工作取得新进展新成效。</span></li>
+</ul></article>
+<article class="note-card c-8"><div class="note-head"><h3>公司公告与其他</h3><span class="cnt">68 条</span></div><ul class="news-list">
+<li><span class="t">12-30 09:16</span><span class="ttl">东软医疗启动IPO辅导</span><br><span class="sm">证监会网站披露，东软医疗系统股份有限公司于2026年12月29日在辽宁证监局办理辅导备案登记，拟首次公开发行股票并上市，辅导券商为中信证券。辅导备案报告显示，该公司无控股股东、实际控制人。</span></li>
+<li><span class="t">12-29 17:34</span><span class="ttl">梦网科技：子公司遭合同诈骗 涉案预付款约2.34亿元</span><br><span class="sm">梦网科技(002123.SZ)公告称，公司子公司鞍山市云数科技发展有限公司与山东民生集团、联陆智能科技(上海)、天津开发区中环系统电子工程三家交易对手方签署设备采购合同，并分别支付预付款1.96亿元、3149万元、711万元，合计约2.34亿元。三家交易对手方均未按合同约定时间交付设备，预付款项及相应违约金暂未退回。鉴于对方涉嫌合同诈骗，鞍山云数已向公安机关报案并收到《立案…</span></li>
+<li><span class="t">12-29 20:19</span><span class="ttl">京东方A：下属墨西哥工厂发生火灾事故 预计直接财产损失不超6500万美元</span><br><span class="sm">京东方A(000725.SZ)公告称，公司下属全资子公司京东方视讯科技墨西哥有限公司位于墨西哥下加利福尼亚州罗萨里托阿蒂萨工业区的二期整机工厂发生火灾，目前现场火情已扑灭，无人员伤亡。本次火灾预计对公司造成较大损失，经初步评估造成直接财产损失不超过6500万美元(最终以实际确认的结果为准)。</span></li>
+<li><span class="t">12-30 07:32</span><span class="ttl">A股限售股解禁一览：222.06亿元市值限售股今日解禁</span><br><span class="sm">数据显示，周三（12月30日），共有12家公司限售股解禁，合计解禁量为4.41亿股，按最新收盘价计算，合计解禁市值为222.06亿元。从解禁市值来看，强一股份、聆达股份、穗恒运A解禁市值居前，解禁市值分别为193.9亿元、9.24亿元、6.27亿元。</span></li>
+<li><span class="t">12-30 00:22</span><span class="ttl">天齐锂业遭合资方索赔 涉及税款最高6.77亿澳元</span><br><span class="sm">12月28日晚间，天齐锂业公告称，公司近期收到合资公司TLEA一方的两份税务索赔通知，涉及的税款按不同征税方案从2.39亿澳元到6.77亿澳元不等。公司还收到澳大利亚税务局的评税通知，应纳税款约3.54亿澳元。这些税款都源于2021年引入澳大利亚上市公司IGO的交易。</span></li>
+<li><span class="t">12-30 07:01</span><span class="ttl">300430被证监会立案</span><br><span class="sm">12月29日晚间，*ST益通（300430）公告称，公司收到中国证监会下发的《立案告知书》，因涉嫌信息披露违法违规，中国证监会决定对公司立案。公告显示，若后续经中国证监会行政处罚认定的事实，触及深交所创业板股票上市规则规定的重大违法强制退市情形，公司股票将被实施重大违法强制退市。</span></li>
+</ul></article>
+</div></section>
+<div class="panel" style="margin-top:16px"><h3>政策与权威来源一览（均落在新闻窗口内）</h3><div class="tbl-scroll"><table class="pol-table"><thead><tr><th>发布日期</th><th>机构 / 来源</th><th>政策或事项</th><th>窗口内快讯时间</th></tr></thead><tbody>
+<tr><td class="mono">2026-12-29</td><td>国家发改委、财政部</td><td class="wrapcell">《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》：超长期特别国债支持，新增新能源乘用车新购补贴（单车最高1.3万元）、家庭清洁机器人；手机退出全国统一支持</td><td class="mono" style="color:var(--muted)">12-29 18:52 / 12-30 01:48</td></tr>
+<tr><td class="mono">2026-12-29</td><td>财政部、发改委、工信部、商务部、央行、金融监管总局</td><td class="wrapcell">四类贷款贴息政策延续并优化至2027年底，2027年1月1日起施行</td><td class="mono" style="color:var(--muted)">12-29 16:28</td></tr>
+<tr><td class="mono">2026-12-29</td><td>住建部、发改委、工信部、交通运输部、广电总局、能源局</td><td class="wrapcell">六部门联合印发《全国城市基础设施建设“十五五”规划》</td><td class="mono" style="color:var(--muted)">12-29 20:32</td></tr>
+<tr><td class="mono">2026-12-29</td><td>中国人民银行</td><td class="wrapcell">开展2000亿元7天期逆回购＋1030亿元隔夜逆回购，当日净回笼1530亿元</td><td class="mono" style="color:var(--muted)">12-30 07:14</td></tr>
+<tr><td class="mono">2026-12-29</td><td>国务院国资委</td><td class="wrapcell">健全中央企业常态化稳市机制，指导中国诚通、中国国新回购增持，考核加分与容错免责</td><td class="mono" style="color:var(--muted)">12-29 18:30 / 18:37</td></tr>
+<tr><td class="mono">2026-12-29</td><td>中国证监会</td><td class="wrapcell">研究推出一批主动ETF联接基金，并研究推出第二批主动ETF</td><td class="mono" style="color:var(--muted)">12-29 16:31</td></tr>
+<tr><td class="mono">2026-12-29</td><td>深圳证券交易所 / 上交所</td><td class="wrapcell">发布创业板股票做市交易业务细则及指南；修订科创板做市指南</td><td class="mono" style="color:var(--muted)">12-29 17:25 / 19:21</td></tr>
+<tr><td class="mono">2026-12-29</td><td>公安部刑侦局 / 深圳市地方金融管理局</td><td class="wrapcell">通报银企直联业务端口遭AI攻击并发布风险提示</td><td class="mono" style="color:var(--muted)">12-29 15:53</td></tr>
+<tr><td class="mono">2026-12-29</td><td>国家能源局</td><td class="wrapcell">印发《电力领域新业态并网技术经济规范（暂行）》</td><td class="mono" style="color:var(--muted)">12-29 16:44</td></tr>
+<tr><td class="mono">2026-12-29</td><td>全国人大常委会预算工委</td><td class="wrapcell">2026年财政预算事项备案审查工作情况报告提请审议</td><td class="mono" style="color:var(--muted)">12-29 23:47</td></tr>
+<tr><td class="mono">2026-12-29</td><td>上海市</td><td class="wrapcell">《关于深入推进“模塑申城”加快智能经济发展的实施方案》，前沿模型“攀峰”计划</td><td class="mono" style="color:var(--muted)">12-29 10:01</td></tr>
+<tr><td class="mono">2026-12-29</td><td>国家卫健委 / 国家统计局</td><td class="wrapcell">2027年全面加强中医药工作；2025年旅游及相关产业增加值占GDP 4.48%、数字经济核心产业11.0%</td><td class="mono" style="color:var(--muted)">12-29 15:07 / 15:08</td></tr>
+</tbody></table></div></div>
+<section class="sec" id="extra"><div class="sec-head"><h2><span>03</span>已定价线索、向下异动股与板块关注度</h2><span class="sec-note">区分「昨日已反映」与「今日待检验」</span></div>
+<div class="grid3">
+<div class="panel"><h3>已定价线索（昨日盘面已反映）</h3><ul class="news-list">
+<li><b>AI攻击与网络安全</b>：12-29午后已掀涨停潮，20cm梯队与10天6板天融信已完成第一轮定价；今日新增公安部通报与Gemini事件属于二次强化，需看开盘承接。</li>
+<li><b>单抗全国集采</b>：24家企业45个产品拟中选（信达生物、百奥泰、复宏汉霖、罗氏等），结果已在12-29晚间落地，医药板块此前涨幅有限（医药生物+0.25%、主力净流出8.00亿）。</li>
+<li><b>商业航天与军工</b>：吉利星座72星组网、99次航天发射创纪录、可重复柔性太阳翼在轨试验成功，12-29板块已放量走高。</li>
+<li><b>银行与高股息</b>：招商银行、宁波银行、沪农商行创阶段新高，银行板块+0.93%，但招商银行主力净流出3.78亿元，呈现价涨资金分歧。</li>
+<li><b>人民币升值</b>：在岸人民币12-29收报6.67220，上涨120.5点；12-30中间价6.6998上调4点。</li>
+</ul></div>
+<div class="panel"><h3>向下异动股（12-29 收盘核对）</h3><div class="tbl-scroll"><table><thead><tr><th>个股</th><th>收盘价</th><th>涨跌幅</th><th>触发因素</th></tr></thead><tbody>
+<tr><td>兴源环境 <span class="tag mono">300266</span></td><td class="mono">0.95</td><td class="mono down">-11.21%</td><td class="wrapcell" style="color:var(--muted)">收盘价0.95元低于1元，提示终止上市风险</td></tr>
+<tr><td>永泰能源 <span class="tag mono">600157</span></td><td class="mono">0.95</td><td class="mono down">-10.38%</td><td class="wrapcell" style="color:var(--muted)">A股首次低于1元，提示交易类退市风险</td></tr>
+<tr><td>中公教育 <span class="tag mono">002607</span></td><td class="mono">0.83</td><td class="mono down">-9.78%</td><td class="wrapcell" style="color:var(--muted)">五连跌停，股价低于1元</td></tr>
+<tr><td>深深房A <span class="tag mono">000029</span></td><td class="mono">12.07</td><td class="mono down">-9.99%</td><td class="wrapcell" style="color:var(--muted)">房地产板块下挫跌停</td></tr>
+<tr><td>华侨城A <span class="tag mono">000069</span></td><td class="mono">1.01</td><td class="mono down">-8.18%</td><td class="wrapcell" style="color:var(--muted)">地产链走弱</td></tr>
+<tr><td>隆基绿能 <span class="tag mono">601012</span></td><td class="mono">9.62</td><td class="mono down">-3.80%</td><td class="wrapcell" style="color:var(--muted)">光伏设备领跌</td></tr>
+<tr><td>通威股份 <span class="tag mono">600438</span></td><td class="mono">11.09</td><td class="mono down">-3.73%</td><td class="wrapcell" style="color:var(--muted)">多晶硅期货主力日内跌4%</td></tr>
+<tr><td>阳光电源 <span class="tag mono">300274</span></td><td class="mono">62.37</td><td class="mono down">-2.85%</td><td class="wrapcell" style="color:var(--muted)">电力设备主力净流出居首，个股净流出2.29亿</td></tr>
+<tr><td>天齐锂业 <span class="tag mono">002466</span></td><td class="mono">30.70</td><td class="mono down">-1.70%</td><td class="wrapcell" style="color:var(--muted)">遭合资方索赔税款最高6.77亿澳元</td></tr>
+<tr><td>永信至诚 <span class="tag mono">688244</span></td><td class="mono">19.07</td><td class="mono up">+20.01%</td><td class="wrapcell" style="color:var(--muted)">12-29涨停后实控人被留置；12-30 09:23竞价参考15.26元(-19.98%)</td></tr>
+</tbody></table></div><p style="font-size:11px;color:var(--dim);margin-top:6px">永信至诚竞价参考价非收盘价，以12-29收盘19.07元/+20.01%列示。</p></div>
+<div class="panel"><h3>板块关注度矩阵（窗口关键词提及 × 昨日表现）</h3><div class="tbl-scroll"><table><thead><tr><th>板块</th><th>窗口提及</th><th>昨日表现 / 资金</th><th>关注度</th><th>次日方向</th></tr></thead><tbody>
+<tr><td>AI大模型/应用</td><td class="mono">138</td><td style="color:var(--muted)">计算机+2.45% / +52.21亿</td><td style="color:var(--gold)">★★★★★</td><td class="flat">高拥挤·分化</td></tr>
+<tr><td>地产金融与稳市</td><td class="mono">105</td><td style="color:var(--muted)">银行+0.93% / 地产-1.02%</td><td style="color:var(--gold)">★★★★★</td><td class="up">稳市偏多</td></tr>
+<tr><td>算力/半导体</td><td class="mono">72</td><td style="color:var(--muted)">电子+0.92% / +22.20亿</td><td style="color:var(--gold)">★★★★☆</td><td class="up">结构偏多</td></tr>
+<tr><td>网络安全/信创</td><td class="mono">41</td><td style="color:var(--muted)">涨停潮 / 计算机领涨</td><td style="color:var(--gold)">★★★★★</td><td class="up">事件强化·防退潮</td></tr>
+<tr><td>汽车/两新消费</td><td class="mono">41</td><td style="color:var(--muted)">汽车+1.17% / +12.96亿</td><td style="color:var(--gold)">★★★★☆</td><td class="flat">政策直接受益</td></tr>
+<tr><td>医药/集采</td><td class="mono">31</td><td style="color:var(--muted)">医药生物+0.25% / -8.00亿</td><td style="color:var(--gold)">★★★☆☆</td><td class="flat">结果落地</td></tr>
+<tr><td>光模块/CPO/通信</td><td class="mono">29</td><td style="color:var(--muted)">通信+1.87% / +49.70亿</td><td style="color:var(--gold)">★★★★☆</td><td class="flat">涨价支撑</td></tr>
+<tr><td>商业航天/军工</td><td class="mono">27</td><td style="color:var(--muted)">国防军工+0.88% / +2.65亿</td><td style="color:var(--gold)">★★★☆☆</td><td class="flat">高位轮动</td></tr>
+<tr><td>有色/锂电/光伏</td><td class="mono">23</td><td style="color:var(--muted)">电力设备-1.25% / -20.75亿</td><td style="color:var(--gold)">★★☆☆☆</td><td class="down">资金流出</td></tr>
+<tr><td>电力/能源</td><td class="mono">21</td><td style="color:var(--muted)">公用事业-0.77% / -6.37亿</td><td style="color:var(--gold)">★★★☆☆</td><td class="flat">电价拐点预期</td></tr>
+</tbody></table></div><p style="font-size:11px;color:var(--dim);margin-top:6px">提及数为标题+摘要非互斥关键词计数；关注度规则化打分，非投资建议。</p></div>
+</div></section>
+<section class="sec" id="schedule"><div class="sec-head"><h2><span>04</span>次日日程与关键节点</h2><span class="sec-note">以窗口内公开信息为准</span></div>
+<div class="sch-grid">
+<div class="sch-card"><div class="sch-date">12-30 周三 · 今日</div><ul>
+<li>12家公司限售股解禁，合计市值 222.06 亿元（强一股份193.9亿、聆达股份9.24亿、穗恒运A6.27亿）。</li>
+<li>ST诺泰撤销其他风险警示，简称变更为「诺泰生物」；*ST瑞和因转增股本停牌一日；盟升电子复牌。</li>
+<li>第13批化药国采仅28个品种，药企今日开始投标报名；45个单抗集采拟中选结果已公示。</li>
+<li>港股芯天下、曦华科技挂牌（暗盘均涨近100%）；豪特科技港交所招股定价25.46港元。</li>
+<li>关注永信至诚实控人被留置后的开盘表现、网安连板梯队承接及算力/存储分化。</li>
+</ul></div>
+<div class="sch-card"><div class="sch-date">12-31 周四 · 跨年前一日</div><ul>
+<li>俄乌新年停火拟于莫斯科时间12月31日00:01开始，双方交换1400名战俘。</li>
+<li>元旦前国债逆回购跨年窗口，1天期操作可覆盖多日计息；关注资金面波动。</li>
+<li>深圳新一轮汽车与电子产品补贴自2027年1月1日启动；天津积分落户新规同日施行。</li>
+<li>四类贷款贴息政策自2027年1月1日起施行；关注岁末机构调仓与成交能否放大。</li>
+</ul></div>
+<div class="sch-card"><div class="sch-date">2027年1月及以后</div><ul>
+<li>1月1日起：四类贷款贴息政策施行、老挝矿业新政与部分商品关税调整等持续跟踪。</li>
+<li>美联储1月议息：CME显示加息25bp概率85%（12-30 07:27口径）；高盛预计2027年加息两次。</li>
+<li>《2026年出口管制现代化法案》预计2027年1月1日自动成法，关注半导体代工涨价预期。</li>
+<li>2月9日：马斯克、奥尔特曼等美国五大科技企业CEO出席国会AI安全听证会。</li>
+<li>2027年春节档已有《流浪地球3》《人逢喜事》《熊出没·我们》3部影片定档。</li>
+</ul></div></div></section>
+<footer>
+<p>数据来源：东方财富 7×24 快讯接口、东方财富公告接口、新浪行情与日K接口、腾讯行情与日K接口；盘面资金与行业数据引自证券时报网·数据宝《12月29日主力资金流向日报》（2026-12-29 16:39）及《605398，秒速封板！这些板块，涨停潮！》（2026-12-29 16:29）；政策条目据央行、国家发改委、财政部、国务院国资委、证监会、深交所、公安部、国家能源局、全国人大常委会预算工委、上海市等官网公开信息的权威媒体转引，具体时间点见正文。</p>
+<p>统计窗口严格限定 2026-12-29 09:00 → 2026-12-30 09:22（北京时间），共 811 条快讯、2389 条窗口内新增公告；个股代码、名称、收盘价与涨跌幅均经行情接口核对；主题聚类、板块关注度为本简报基于关键词的规则化统计，可能存在一词多义。日历组件由发布流程注入 assets/calendar.js。</p>
+<p>本简报由自动化流程生成，仅供信息整理与盘前研究参考，不构成任何投资建议。市场有风险，决策需谨慎。</p>
+</footer></div><script src="../assets/calendar.js" defer></script>
+</body></html>
